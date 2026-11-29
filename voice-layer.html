@@ -26,7 +26,14 @@
   var R = window.SpeechRecognition || window.webkitSpeechRecognition;
   var support = !!R;
   /* 后端地址：本地服务留空；要指向远端后端，页面里先写 window.YU_API = 'https://xxx' */
-  var API = (window.YU_API || '').replace(/\/+$/, '');
+  var API = (function(){
+    var q = '';
+    try{ q = new URLSearchParams(location.search).get('api') || ''; }catch(e){}
+    if(q){ try{ localStorage.setItem('yu_api', q); }catch(e){} return q; }
+    var saved=''; try{ saved = localStorage.getItem('yu_api') || ''; }catch(e){}
+    if(saved) return saved;
+    return window.YU_API || '';
+  })().replace(/\/+$/, '');
   var listening=false, talking=false, auto=true, stopped=false, rec=null, currentAudio=null;
 
   function $(id){return document.getElementById(id);}
