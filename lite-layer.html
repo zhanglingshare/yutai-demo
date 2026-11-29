@@ -1,0 +1,124 @@
+<!-- 精简层（豆包注入）：默认收起多余按钮，右上角一键切回完整模式 -->
+<style id="lite-style">
+body.lite .lite-hidden{display:none!important}
+details.lite-more{margin-top:8px}
+details.lite-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8fd0ea;padding:4px 10px;border:1px dashed #2f6a8c;border-radius:7px;background:rgba(20,70,100,.25)}
+details.lite-more>summary::-webkit-details-marker{display:none}
+details.lite-more>summary:hover{color:#c8f0ff;border-color:#5ab8dd}
+details.lite-more[open]>summary{color:#c8f0ff}
+details.lite-more .lite-inner{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+details.lite-more .lite-inner button{padding:6px 9px;font-size:11px;border-radius:7px;background:#102f48;border:1px solid #285a78;color:#cceaf6;cursor:pointer}
+#liteToggle{margin-left:10px;font-size:11px;padding:4px 11px;border-radius:7px;border:1px solid #3f7fa6;background:rgba(30,110,160,.25);color:#bfe7ff;cursor:pointer;white-space:nowrap}
+#liteToggle:hover{background:rgba(40,140,200,.4);color:#ffffff}
+</style>
+<script id="lite-script">
+(function(){
+  if(window.__liteLoaded) return; window.__liteLoaded=true;
+  var KEEP_CMD=3, KEEP_NAV=5, KEEP_PRESET=4;
+
+  function $(id){return document.getElementById(id);}
+  document.body.classList.add('lite');
+
+  function makeMore(count, label){
+    var d=document.createElement('details');
+    d.className='lite-more';
+    var s=document.createElement('summary');
+    s.textContent=label+'（'+count+'）';
+    d.appendChild(s);
+    var box=document.createElement('div');
+    box.className='lite-inner';
+    d.appendChild(box);
+    return {root:d, box:box};
+  }
+
+  /* 1) 语音指令库：每组只留前 3 条 */
+  function packCommands(){
+    var groups=document.querySelectorAll('.voice-command-group');
+    groups.forEach(function(g){
+      if(g.dataset.liteDone) return;
+      var btns=g.querySelectorAll('.voice-command-buttons button');
+      if(btns.length<=KEEP_CMD) return;
+      var hidden=Array.prototype.slice.call(btns, KEEP_CMD);
+      var more=makeMore(hidden.length,'更多口令');
+      var holder=g.querySelector('.voice-command-buttons');
+      hidden.forEach(function(b){
+        b.classList.add('lite-hidden');
+        var c=b.cloneNode(true);
+        c.classList.remove('lite-hidden');
+        c.addEventListener('click', function(){ b.click(); });
+        more.box.appendChild(c);
+      });
+      if(holder) holder.parentNode.appendChild(more.root);
+      g.dataset.liteDone='1';
+    });
+  }
+
+  /* 2) 顶部导航：保留前 5 项 */
+  function packNav(){
+    var nav=document.querySelector('nav.nav')||document.querySelector('.nav');
+    if(!nav||nav.dataset.liteDone) return;
+    var items=nav.querySelectorAll('button[data-page],a[data-page]');
+    if(items.length<=KEEP_NAV){ addToggle(nav); nav.dataset.liteDone='1'; return; }
+    var hidden=Array.prototype.slice.call(items, KEEP_NAV);
+    var more=makeMore(hidden.length,'更多页面');
+    hidden.forEach(function(el){
+      el.classList.add('lite-hidden');
+      var c=el.cloneNode(true);
+      c.classList.remove('lite-hidden');
+      c.addEventListener('click', function(){ el.click(); });
+      more.box.appendChild(c);
+    });
+    nav.appendChild(more.root);
+    addToggle(nav);
+    nav.dataset.liteDone='1';
+  }
+
+  function addToggle(nav){
+    if($('liteToggle')) return;
+    var b=document.createElement('button');
+    b.id='liteToggle'; b.type='button'; b.textContent='完整模式';
+    b.addEventListener('click', function(){
+      var on=document.body.classList.toggle('lite');
+      b.textContent = on ? '完整模式' : '精简模式';
+      document.querySelectorAll('details.lite-more').forEach(function(d){ if(on){d.open=false;} });
+    });
+    nav.appendChild(b);
+  }
+
+  /* 3) 指挥台预设：只留前 4 条，其余折叠（页面会重绘，需要补） */
+  function packPresets(){
+    var box=$('xy13-presets');
+    if(!box) return;
+    var btns=box.querySelectorAll('[data-preset]');
+    Array.prototype.slice.call(btns, KEEP_PRESET).forEach(function(b){ b.classList.add('lite-hidden'); });
+    if(btns.length<=KEEP_PRESET){ var old=box.querySelector('.lite-presets-toggle'); if(old) old.remove(); return; }
+    if(box.querySelector('.lite-presets-toggle')) return;
+    var more=(btns.length-KEEP_PRESET);
+    var t=document.createElement('button');
+    t.type='button'; t.className='lite-presets-toggle';
+    t.style.cssText='margin-left:6px;font-size:11px;padding:5px 10px;border-radius:7px;border:1px dashed #2f6a8c;background:rgba(20,70,100,.25);color:#8fd0ea;cursor:pointer';
+    t.textContent='更多预设（'+more+'）';
+    t.addEventListener('click', function(){
+      var expanded=box.classList.toggle('show-all');
+      box.querySelectorAll('[data-preset]').forEach(function(b){ b.classList.toggle('lite-hidden', !expanded && b.dataset.expandedHide==='1'); });
+      t.textContent = expanded ? '收起预设' : '更多预设（'+more+'）';
+    });
+    Array.prototype.slice.call(btns, KEEP_PRESET).forEach(function(b){ b.dataset.expandedHide='1'; });
+    box.appendChild(t);
+  }
+
+  function runAll(){ packCommands(); packNav(); packPresets(); }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
+  var mo=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      if(t && (t.id==='xy13-presets' || (t.nodeType===1 && t.closest && t.closest('#xy13-presets'))) ) { packPresets(); break; }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    var box=$('xy13-presets');
+    if(box) mo.observe(box,{childList:true});
+  });
+})();
+</script>

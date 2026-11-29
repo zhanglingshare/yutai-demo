@@ -1239,4 +1239,345 @@ window.xy13={launch,determine,state,category};
   window.__xiaoyuVoiceV14={state,voiceHint,speak,stop,enableAndSpeak,checkBackend};
 })();
 
-</script></body></html>
+</script><!-- 精简层（豆包注入）：默认收起多余按钮，右上角一键切回完整模式 -->
+<style id="lite-style">
+body.lite .lite-hidden{display:none!important}
+details.lite-more{margin-top:8px}
+details.lite-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8fd0ea;padding:4px 10px;border:1px dashed #2f6a8c;border-radius:7px;background:rgba(20,70,100,.25)}
+details.lite-more>summary::-webkit-details-marker{display:none}
+details.lite-more>summary:hover{color:#c8f0ff;border-color:#5ab8dd}
+details.lite-more[open]>summary{color:#c8f0ff}
+details.lite-more .lite-inner{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+details.lite-more .lite-inner button{padding:6px 9px;font-size:11px;border-radius:7px;background:#102f48;border:1px solid #285a78;color:#cceaf6;cursor:pointer}
+#liteToggle{margin-left:10px;font-size:11px;padding:4px 11px;border-radius:7px;border:1px solid #3f7fa6;background:rgba(30,110,160,.25);color:#bfe7ff;cursor:pointer;white-space:nowrap}
+#liteToggle:hover{background:rgba(40,140,200,.4);color:#ffffff}
+</style>
+<script id="lite-script">
+(function(){
+  if(window.__liteLoaded) return; window.__liteLoaded=true;
+  var KEEP_CMD=3, KEEP_NAV=5, KEEP_PRESET=4;
+
+  function $(id){return document.getElementById(id);}
+  document.body.classList.add('lite');
+
+  function makeMore(count, label){
+    var d=document.createElement('details');
+    d.className='lite-more';
+    var s=document.createElement('summary');
+    s.textContent=label+'（'+count+'）';
+    d.appendChild(s);
+    var box=document.createElement('div');
+    box.className='lite-inner';
+    d.appendChild(box);
+    return {root:d, box:box};
+  }
+
+  /* 1) 语音指令库：每组只留前 3 条 */
+  function packCommands(){
+    var groups=document.querySelectorAll('.voice-command-group');
+    groups.forEach(function(g){
+      if(g.dataset.liteDone) return;
+      var btns=g.querySelectorAll('.voice-command-buttons button');
+      if(btns.length<=KEEP_CMD) return;
+      var hidden=Array.prototype.slice.call(btns, KEEP_CMD);
+      var more=makeMore(hidden.length,'更多口令');
+      var holder=g.querySelector('.voice-command-buttons');
+      hidden.forEach(function(b){
+        b.classList.add('lite-hidden');
+        var c=b.cloneNode(true);
+        c.classList.remove('lite-hidden');
+        c.addEventListener('click', function(){ b.click(); });
+        more.box.appendChild(c);
+      });
+      if(holder) holder.parentNode.appendChild(more.root);
+      g.dataset.liteDone='1';
+    });
+  }
+
+  /* 2) 顶部导航：保留前 5 项 */
+  function packNav(){
+    var nav=document.querySelector('nav.nav')||document.querySelector('.nav');
+    if(!nav||nav.dataset.liteDone) return;
+    var items=nav.querySelectorAll('button[data-page],a[data-page]');
+    if(items.length<=KEEP_NAV){ addToggle(nav); nav.dataset.liteDone='1'; return; }
+    var hidden=Array.prototype.slice.call(items, KEEP_NAV);
+    var more=makeMore(hidden.length,'更多页面');
+    hidden.forEach(function(el){
+      el.classList.add('lite-hidden');
+      var c=el.cloneNode(true);
+      c.classList.remove('lite-hidden');
+      c.addEventListener('click', function(){ el.click(); });
+      more.box.appendChild(c);
+    });
+    nav.appendChild(more.root);
+    addToggle(nav);
+    nav.dataset.liteDone='1';
+  }
+
+  function addToggle(nav){
+    if($('liteToggle')) return;
+    var b=document.createElement('button');
+    b.id='liteToggle'; b.type='button'; b.textContent='完整模式';
+    b.addEventListener('click', function(){
+      var on=document.body.classList.toggle('lite');
+      b.textContent = on ? '完整模式' : '精简模式';
+      document.querySelectorAll('details.lite-more').forEach(function(d){ if(on){d.open=false;} });
+    });
+    nav.appendChild(b);
+  }
+
+  /* 3) 指挥台预设：只留前 4 条，其余折叠（页面会重绘，需要补） */
+  function packPresets(){
+    var box=$('xy13-presets');
+    if(!box) return;
+    var btns=box.querySelectorAll('[data-preset]');
+    Array.prototype.slice.call(btns, KEEP_PRESET).forEach(function(b){ b.classList.add('lite-hidden'); });
+    if(btns.length<=KEEP_PRESET){ var old=box.querySelector('.lite-presets-toggle'); if(old) old.remove(); return; }
+    if(box.querySelector('.lite-presets-toggle')) return;
+    var more=(btns.length-KEEP_PRESET);
+    var t=document.createElement('button');
+    t.type='button'; t.className='lite-presets-toggle';
+    t.style.cssText='margin-left:6px;font-size:11px;padding:5px 10px;border-radius:7px;border:1px dashed #2f6a8c;background:rgba(20,70,100,.25);color:#8fd0ea;cursor:pointer';
+    t.textContent='更多预设（'+more+'）';
+    t.addEventListener('click', function(){
+      var expanded=box.classList.toggle('show-all');
+      box.querySelectorAll('[data-preset]').forEach(function(b){ b.classList.toggle('lite-hidden', !expanded && b.dataset.expandedHide==='1'); });
+      t.textContent = expanded ? '收起预设' : '更多预设（'+more+'）';
+    });
+    Array.prototype.slice.call(btns, KEEP_PRESET).forEach(function(b){ b.dataset.expandedHide='1'; });
+    box.appendChild(t);
+  }
+
+  function runAll(){ packCommands(); packNav(); packPresets(); }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
+  var mo=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var t=muts[i].target;
+      if(t && (t.id==='xy13-presets' || (t.nodeType===1 && t.closest && t.closest('#xy13-presets'))) ) { packPresets(); break; }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    var box=$('xy13-presets');
+    if(box) mo.observe(box,{childList:true});
+  });
+})();
+</script>
+
+<!-- 语音互动层（豆包注入）：点麦克风说话 → 小宇回答 → 自动执行 → 继续听 -->
+<style id="yuvoice-style">
+#yuvoice{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:inherit}
+#yuvoice-panel{background:rgba(12,22,34,.94);border:1px solid rgba(90,190,255,.35);border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.45);color:#cfe8ff;max-width:290px;backdrop-filter:blur(6px)}
+#yuvoice-panel.hide{display:none}
+#yuvoice-status{font-size:12px;line-height:1.5;color:#9fd0ff}
+#yuvoice-hear{font-size:13px;line-height:1.5;color:#eaf6ff;margin-top:4px;min-height:18px;word-break:break-all}
+#yuvoice-hear:empty{display:none}
+#yuvoice-row{display:flex;gap:8px;margin-top:8px;align-items:center}
+#yuvoice-auto{display:flex;align-items:center;gap:5px;font-size:12px;color:#9fd0ff;user-select:none;cursor:pointer}
+#yuvoice-auto input{accent-color:#3ea6ff;cursor:pointer}
+#yuvoice-stop{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(160,200,240,.3);color:#dceaff;border-radius:8px;font-size:12px;padding:3px 10px;cursor:pointer}
+#yuvoice-btn{width:66px;height:66px;border-radius:50%;border:1px solid rgba(90,190,255,.5);background:radial-gradient(circle at 35% 30%,#2b9dff,#0d5ed8 65%,#0a3f95);color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(11,94,216,.45);display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s}
+#yuvoice-btn:hover{transform:translateY(-2px)}
+#yuvoice-btn.listening{background:radial-gradient(circle at 35% 30%,#ff7a6b,#e0362a 65%,#a91f16);box-shadow:0 0 0 6px rgba(255,90,70,.18),0 10px 24px rgba(200,40,30,.5);animation:yuvoicePulse 1.6s infinite}
+#yuvoice-btn.talking{background:radial-gradient(circle at 35% 30%,#ffcf5a,#e39b12 65%,#a86a06)}
+@keyframes yuvoicePulse{0%,100%{box-shadow:0 0 0 6px rgba(255,90,70,.18)}50%{box-shadow:0 0 0 14px rgba(255,90,70,.06)}}
+#yuvoice-btn svg{width:30px;height:30px}
+#yuvoice-tip{position:fixed;right:22px;bottom:100px;z-index:9999;background:rgba(12,22,34,.95);border:1px solid rgba(90,190,255,.4);border-radius:12px;padding:10px 12px;color:#d8ecff;font-size:12px;line-height:1.6;max-width:260px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#yuvoice-tip.hide{display:none}
+</style>
+<script id="yuvoice-script">
+(function(){
+  if(window.__yuVoiceLoaded) return; window.__yuVoiceLoaded=true;
+
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var support = !!R;
+  /* 后端地址：本地服务留空；要指向远端后端，页面里先写 window.YU_API = 'https://xxx' */
+  var API = (window.YU_API || '').replace(/\/+$/, '');
+  var listening=false, talking=false, auto=true, stopped=false, rec=null, currentAudio=null;
+
+  function $(id){return document.getElementById(id);}
+
+  function expand(){ var p=$('yuvoice-panel'); if(p) p.classList.remove('hide'); }
+  function collapseSoon(){ setTimeout(function(){ if(!listening&&!talking){ var p=$('yuvoice-panel'); if(p) p.classList.add('hide'); } }, 1800); }
+
+  /* 接管页面播报：统一成一条声音，动作回放时静音 */
+  window.speak = function(text){
+    if(window.__yuSuppress) return Promise.resolve(false);
+    var t=String(text||'').replace(/<[^>]+>/g,'').trim();
+    if(!t) return Promise.resolve(false);
+    if(!window.speechSynthesis) return Promise.resolve(false);
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang='zh-CN'; u.rate=1.02;
+    var v=window.__yuVoicePick && window.__yuVoicePick();
+    if(v) u.voice=v;
+    talking=true; setState('speaking');
+    u.onend=function(){ talking=false; setState('idle'); collapseSoon(); if(auto&&!stopped) restart(); };
+    u.onerror=function(){ talking=false; setState('idle'); collapseSoon(); if(auto&&!stopped) restart(); };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    return Promise.resolve(true);
+  };
+
+  window.__yuVoicePick=function(){
+    var vs=window.speechSynthesis.getVoices()||[];
+    var zh=vs.filter(function(v){return /zh|Chinese|Xiaoxiao|Yunxi|Huihui|Tingting/i.test(v.lang+v.name);});
+    return zh.filter(function(v){return /Xiaoxiao|Yunxi|Huihui|Tingting|Yaoyao|Natural/i.test(v.name);})[0] || zh[0] || null;
+  };
+
+  function setState(mode){
+    var btn=$('yuvoice-btn'), st=$('yuvoice-status');
+    if(!btn||!st) return;
+    btn.classList.toggle('listening', mode==='listening');
+    btn.classList.toggle('talking', mode==='speaking');
+    var txt={idle:'待机 · 点一下麦克风就能说话',listening:'正在听 · 说完自动执行',speaking:'小宇正在回答 · 可以直接打断',thinking:'正在处理…'}[mode]||'';
+    st.textContent=txt;
+  }
+
+  function restart(){ setTimeout(function(){ if(auto&&!stopped&&!listening) start(); }, 260); }
+
+  function start(){
+    if(!support){ $('yuvoice-hear').textContent='当前浏览器不支持语音识别，请用 Chrome / Edge，或改用文本指令。'; return; }
+    if(!window.isSecureContext){ $('yuvoice-hear').textContent='麦克风需要 HTTPS 页面。请用 https 地址打开。'; return; }
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } }catch(e){}
+    stopped=false;
+    rec = new R();
+    rec.lang='zh-CN'; rec.continuous=!!auto; rec.interimResults=true; rec.maxAlternatives=1;
+    rec.onstart=function(){ listening=true; expand(); setState('listening'); };
+    rec.onresult=function(e){
+      var interim='', finalText='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var r=e.results[i];
+        if(r.isFinal) finalText+=r[0].transcript; else interim+=r[0].transcript;
+      }
+      var hear=$('yuvoice-hear');
+      if(interim) hear.textContent='“'+interim+'”';
+      if(finalText){
+        hear.textContent='“'+finalText.trim()+'”';
+        talk(finalText.trim());
+      }
+    };
+    rec.onerror=function(ev){
+      listening=false;
+      if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+        $('yuvoice-hear').textContent='麦克风被拒绝：请允许本页使用麦克风，并确认是 https 地址。';
+        auto=false; syncAuto(); setState('idle'); return;
+      }
+      if(ev.error==='no-speech'){ if(auto&&!stopped) restart(); return; }
+      setState('idle'); if(auto&&!stopped) restart();
+    };
+    rec.onend=function(){
+      listening=false;
+      if(talking) return;
+      if(auto&&!stopped){ restart(); } else { setState('idle'); }
+    };
+    try{ rec.start(); }catch(e){ setState('idle'); }
+  }
+
+  function stop(){
+    stopped=true; auto=false; syncAuto();
+    try{ if(rec) rec.stop(); }catch(e){}
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    try{ if(currentAudio){ currentAudio.pause(); currentAudio=null; } }catch(e){}
+    listening=false; talking=false; setState('idle');
+  }
+
+  function talk(text){
+    var hear=$('yuvoice-hear');
+    setState('thinking');
+    fetch(API+'/api/talk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})})
+      .then(function(r){ if(!r.ok) throw new Error('talk '+r.status); return r.json(); })
+      .then(function(d){
+        var reply=d.reply||'';
+        hear.textContent='“'+text+'” → '+reply;
+        if(d.action){
+          try{
+            window.__yuSuppress=true;
+            var b=document.querySelector('[data-preset="'+d.action+'"]');
+            if(b) b.click();
+            setTimeout(function(){ window.__yuSuppress=false; }, 900);
+          }catch(e){ window.__yuSuppress=false; }
+        }
+        playReply(reply);
+      })
+      .catch(function(){ hear.textContent='“'+text+'”（本地口令模式）'; submit(text); });
+  }
+
+  function playReply(text){
+    setState('speaking');
+    fetch(API+'/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})})
+      .then(function(r){ if(!r.ok) throw new Error('tts '+r.status); return r.blob(); })
+      .then(function(blob){
+        if(currentAudio){ try{ currentAudio.pause(); }catch(e){} }
+        var url=URL.createObjectURL(blob);
+        var a=new Audio(url); currentAudio=a;
+        a.onended=function(){ URL.revokeObjectURL(url); talking=false; setState('idle'); collapseSoon(); if(auto&&!stopped) restart(); };
+        a.play().catch(function(){ speechFallback(text); });
+      })
+      .catch(function(){ speechFallback(text); });
+  }
+
+  function speechFallback(text){
+    if(!window.speechSynthesis){ setState('idle'); if(auto&&!stopped) restart(); return; }
+    var u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=1.02;
+    var v=window.__yuVoicePick&&window.__yuVoicePick(); if(v) u.voice=v;
+    talking=true; setState('speaking');
+    u.onend=function(){ talking=false; setState('idle'); collapseSoon(); if(auto&&!stopped) restart(); };
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  }
+
+  function submit(text){
+    var input=$('xy13-input'), btn=$('xy13-submit');
+    if(!input||!btn){
+      var legacy=$('command'), legacyBtn=$('askBtn');
+      if(legacy&&legacyBtn){ legacy.value=text; legacyBtn.click(); return; }
+      $('yuvoice-hear').textContent='没有找到指令输入框，请先在页面里打开指挥台。';
+      return;
+    }
+    input.value=text;
+    try{ input.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    btn.click();
+    setState('thinking');
+  }
+
+  function syncAuto(){ var c=$('yuvoice-auto-check'); if(c) c.checked=auto; }
+
+  function mount(){
+    if($('yuvoice')) return;
+    var wrap=document.createElement('div'); wrap.id='yuvoice';
+    var tip=document.createElement('div'); tip.id='yuvoice-tip'; tip.className='hide';
+    tip.innerHTML='第一次用：点麦克风后浏览器会问是否允许麦克风，选“允许”。<br>说完直接说，不用按第二下；想停就点“停”。';
+    var panel=document.createElement('div'); panel.id='yuvoice-panel'; panel.className='hide';
+    panel.innerHTML='<div id="yuvoice-status">待机 · 点一下麦克风就能说话</div>'+
+      '<div id="yuvoice-hear"></div>'+
+      '<div id="yuvoice-row">'+
+        '<label id="yuvoice-auto"><input type="checkbox" id="yuvoice-auto-check" checked> 连续对话</label>'+
+        '<button id="yuvoice-stop" type="button">停</button>'+
+      '</div>';
+    var btn=document.createElement('button'); btn.id='yuvoice-btn'; btn.type='button';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/><path d="M8.5 21.5h7"/></svg>';
+    wrap.appendChild(panel); wrap.appendChild(btn); document.body.appendChild(wrap); document.body.appendChild(tip);
+
+    btn.addEventListener('click', function(){
+      expand();
+      if(listening){ stop(); return; }
+      if(!support || !window.isSecureContext){
+        panel.querySelector('#yuvoice-hear').textContent = support ? '麦克风需要在 https 页面里使用' : '当前浏览器不支持语音识别，请用 Chrome / Edge';
+        return;
+      }
+      var seen=localStorage.getItem('yuvoiceTipSeen');
+      if(!seen){ tip.classList.remove('hide'); localStorage.setItem('yuvoiceTipSeen','1'); setTimeout(function(){tip.classList.add('hide');},9000); }
+      auto=$('yuvoice-auto-check').checked;
+      start();
+    });
+    $('yuvoice-stop').addEventListener('click', stop);
+    $('yuvoice-auto-check').addEventListener('change', function(e){ auto=e.target.checked; if(auto){ stop(); auto=true; syncAuto(); start(); } else { stop(); auto=false; syncAuto(); } });
+    syncAuto();
+  }
+
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&listening) stop(); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
+</script>
+
+</body></html>
