@@ -84,3 +84,14 @@ Linux / macOS：
 - 真实内网集成、专业数据校准、生产级权限治理均未实现
 
 详细升级记录见 [UPGRADE.md](UPGRADE.md)。
+
+---
+
+## VANO 000 · 董事长工作台（vano/）
+
+新增 `vano/` 子站：VANO 品牌门户（000）与 002 李国强董事长工作台（00 首页 / 01 晨报 / 02 观察台）。
+
+- VANO 000 品牌门户：https://zhanglingshare.github.io/yutai-demo/vano/000.html
+- 002 董事长工作台：https://zhanglingshare.github.io/yutai-demo/vano/
+
+静态部署时前端会自动回退读取 `vano/data/snapshot.json` 与 `vano/data/evaluation.json`，不依赖本地 Python 服务。

@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>宇泰高科云谷 · 董事长工作台</title>
+<style>
+:root{
+  --bg:#05090f;
+  --bg-2:#08121c;
+  --panel:rgba(11,22,35,.88);
+  --panel-2:rgba(13,27,43,.72);
+  --line:rgba(125,178,208,.15);
+  --line-strong:rgba(125,205,235,.30);
+  --text:#e9f3f8;
+  --muted:#8298a8;
+  --faint:#506476;
+  --cyan:#65e4ff;
+  --cyan-2:#2aa7d9;
+  --amber:#ffb45c;
+  --red:#ff6e6e;
+  --green:#58e4a8;
+  --blue:#8bb7ff;
+  --mono:"Bahnschrift","DIN Alternate","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Inter","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);
+  background:
+    radial-gradient(ellipse 80% 50% at 78% -8%,rgba(39,117,173,.22),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 8% 100%,rgba(0,150,160,.10),transparent 70%),
+    linear-gradient(120deg,#05090f 0%,#07101a 55%,#05090f 100%);
+  font-size:15px;line-height:1.6;letter-spacing:.01em;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.38;
+  background-image:
+    linear-gradient(rgba(125,178,208,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(125,178,208,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 100% 85% at 50% 15%,#000 15%,transparent 82%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+::selection{background:rgba(101,228,255,.25);color:#fff}
+
+.app{position:relative;z-index:1;min-height:100vh}
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:76px;z-index:20;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:24px 0 20px;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(5,11,18,.94),rgba(5,10,17,.80));
+  backdrop-filter:blur(18px);
+}
+.rail-mark{
+  width:40px;height:40px;border:1px solid rgba(101,228,255,.45);border-radius:13px;
+  display:grid;place-items:center;color:var(--cyan);font-family:var(--mono);font-size:13px;letter-spacing:.06em;
+  background:linear-gradient(145deg,rgba(101,228,255,.13),rgba(101,228,255,.02));
+  box-shadow:0 0 28px rgba(101,228,255,.10), inset 0 0 18px rgba(101,228,255,.04);
+}
+.rail-word{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:#6d8798}
+.rail-bottom{display:flex;flex-direction:column;align-items:center;gap:10px;color:#648093;font-size:11px;writing-mode:vertical-rl}
+.rail-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(88,228,168,.75)}
+
+.shell{margin-left:76px;min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px 34px;border-bottom:1px solid var(--line);
+  background:rgba(5,10,17,.78);backdrop-filter:blur(20px);
+}
+.brandline{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-copy{white-space:nowrap;color:#dbeaf2;font-size:13px;letter-spacing:.02em}
+.brand-copy b{font-weight:600;color:#fff}
+.brand-copy span{color:#6f8b9d;margin-left:8px;font-size:12px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.top-pill{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;background:rgba(10,20,31,.66);font-size:12px;color:#9eb5c2;white-space:nowrap;
+}
+.top-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(88,228,168,.7)}
+.top-pill.readonly .dot{background:var(--cyan);box-shadow:0 0 10px rgba(101,228,255,.6)}
+.top-pill button{padding:0;border:0;background:transparent;color:var(--cyan);font-size:12px}
+.top-pill button:hover{color:#fff}
+
+.tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(7,14,24,.85);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 15px;border:0;border-radius:999px;background:transparent;color:#7892a2;font-size:12px;transition:.22s}
+.tab:hover{color:#d8edf5}
+.tab.active{color:#06141d;background:linear-gradient(135deg,var(--cyan),#9befff);font-weight:700;box-shadow:0 0 18px rgba(101,228,255,.22)}
+.tab-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#8fa8b7}
+.tab-link:hover{color:#fff}
+.tab-link:after{content:"↗";font-size:10px;opacity:.65}
+
+.page{max-width:1440px;margin:0 auto;padding:42px 34px 54px}
+.view{display:none;animation:rise .42s ease both}
+.view.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.kicker{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:#6c98ae;font-family:var(--mono)}
+.kicker .slash{color:var(--cyan);margin:0 7px;opacity:.7}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.hr{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:26px 0}
+
+.pill{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 9px;font-size:11px;line-height:1.35;white-space:nowrap;
+}
+.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.pill.ok{color:var(--green);border-color:rgba(88,228,168,.26);background:rgba(88,228,168,.065)}
+.pill.review{color:var(--amber);border-color:rgba(255,180,92,.28);background:rgba(255,180,92,.07)}
+.pill.missing{color:var(--blue);border-color:rgba(139,183,255,.26);background:rgba(139,183,255,.07)}
+.pill.error{color:var(--red);border-color:rgba(255,110,110,.3);background:rgba(255,110,110,.07)}
+.pill.neutral{color:#91aaba}
+
+/* ===== 00 首页 ===== */
+.home-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:34px;align-items:stretch;padding:10px 0 22px}
+.home-copy{display:flex;flex-direction:column;justify-content:center;padding:8px 0}
+.home-copy h1{margin:16px 0 18px;font-size:clamp(46px,6.1vw,88px);line-height:.98;letter-spacing:-.05em;font-weight:660;color:#f3fbff}
+.home-copy h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 36px rgba(101,228,255,.22)}
+.home-lead{max-width:640px;margin:0;color:#a6bcc9;font-size:17px;line-height:1.8}
+.home-lead strong{color:#dff3fa;font-weight:600}
+.home-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.home-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(8,18,30,.62);color:#91aaba;font-size:11px}
+.home-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(101,228,255,.5)}
+.home-tag.warm:before{background:var(--amber);box-shadow:0 0 8px rgba(255,180,92,.5)}
+.home-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.home-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:rgba(8,18,30,.55);color:#c6dde8;font-size:12px;text-decoration:none;transition:.2s}
+.home-btn:hover{border-color:rgba(101,228,255,.35);color:#fff;transform:translateY(-1px)}
+.home-btn.primary{border-color:transparent;background:linear-gradient(135deg,var(--cyan),#a8f0ff);color:#06141d;font-weight:700;box-shadow:0 0 26px rgba(101,228,255,.16)}
+.home-btn.primary:hover{color:#06141d;box-shadow:0 0 34px rgba(101,228,255,.24)}
+.home-quote{max-width:610px;margin:26px 0 0;padding:2px 0 2px 16px;border-left:2px solid rgba(101,228,255,.38);color:#8199a9;font-size:13px;line-height:1.8}
+.home-portrait{position:relative;min-height:545px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#07121d;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.home-portrait:before{content:"";position:absolute;inset:0;background:url("assets/portal/campus-night.jpg") center/cover;opacity:.44;filter:saturate(.68) brightness(.72);transform:scale(1.02)}
+.home-portrait:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 72% 20%,rgba(101,228,255,.16),transparent 65%),linear-gradient(180deg,rgba(5,10,17,.1),rgba(5,10,17,.14) 42%,rgba(5,10,17,.92) 100%);pointer-events:none}
+.home-portrait img{position:absolute;right:0;bottom:0;width:80%;height:90%;object-fit:cover;object-position:50% 18%;filter:saturate(.78) brightness(.88) contrast(1.04);mask-image:linear-gradient(90deg,transparent 0,#000 16%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+.home-portrait .p-badge{position:absolute;left:22px;top:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(101,228,255,.28);border-radius:999px;background:rgba(5,12,20,.65);color:#bde9f4;font-family:var(--mono);font-size:10px;letter-spacing:.08em;backdrop-filter:blur(12px)}
+.home-portrait .p-badge i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(101,228,255,.7)}
+.home-portrait .p-name{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+.home-portrait .p-name b{display:block;color:#f3fbff;font-size:30px;letter-spacing:-.02em;line-height:1.15}
+.home-portrait .p-name span{display:block;margin-top:7px;color:#9bb3c1;font-size:12px;letter-spacing:.02em}
+.home-portrait .p-name small{display:block;margin-top:10px;color:#6f8b9d;font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.home-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.home-fact{position:relative;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,rgba(13,29,45,.84),rgba(7,15,25,.72));overflow:hidden}
+.home-fact:after{content:"";position:absolute;right:-42px;top:-52px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(101,228,255,.11),transparent 68%)}
+.home-fact:nth-child(2):after{background:radial-gradient(circle,rgba(255,180,92,.12),transparent 68%)}
+.home-fact:nth-child(3):after{background:radial-gradient(circle,rgba(139,183,255,.12),transparent 68%)}
+.home-fact .hf-label{color:#7f99a9;font-size:11px;letter-spacing:.03em}
+.home-fact .hf-val{margin-top:7px;font-family:var(--mono);font-size:32px;line-height:1;letter-spacing:-.04em;color:#eaf9ff}
+.home-fact .hf-val small{margin-left:5px;font-size:12px;letter-spacing:0;color:#7d99aa}
+.home-fact .hf-sub{margin-top:9px;color:#7f99a9;font-size:11px;line-height:1.55}
+.home-section{margin-top:42px}
+.home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.home-section-head h2{margin:8px 0 0;font-size:22px;letter-spacing:-.025em;font-weight:600;color:#e9f7fc}
+.home-section-head p{margin:0;color:#748e9f;font-size:12px;text-align:right}
+.home-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-q{position:relative;padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(158deg,rgba(12,26,40,.9),rgba(7,14,23,.76));color:inherit;text-align:left;transition:.22s;overflow:hidden}
+.home-q:hover{border-color:rgba(101,228,255,.28);transform:translateY(-2px)}
+.home-q:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),transparent 78%)}
+.home-q:nth-child(2):before{background:linear-gradient(180deg,var(--amber),transparent 78%)}
+.home-q:nth-child(3):before{background:linear-gradient(180deg,var(--blue),transparent 78%)}
+.home-q .q-no{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#6c8da1}
+.home-q h3{margin:10px 0 8px;font-size:16px;line-height:1.45;font-weight:600;color:#e0f3fa}
+.home-q p{margin:0;color:#869faf;font-size:12px;line-height:1.7}
+.home-q .q-go{display:block;margin-top:14px;color:var(--cyan);font-size:11px}
+.home-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-entry{position:relative;display:flex;flex-direction:column;min-height:186px;padding:22px 21px 19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(12,26,41,.86),rgba(6,13,22,.76));color:inherit;text-align:left;font:inherit;text-decoration:none;overflow:hidden;transition:.22s}
+.home-entry:hover{border-color:rgba(101,228,255,.3);transform:translateY(-2px);background:linear-gradient(155deg,rgba(15,33,51,.92),rgba(7,15,25,.8))}
+.home-entry .he-no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--cyan)}
+.home-entry h3{margin:12px 0 7px;font-size:18px;line-height:1.25;letter-spacing:-.015em;color:#e8f7fc;font-weight:600}
+.home-entry p{margin:0;color:#829bab;font-size:12px;line-height:1.7}
+.home-entry .he-arrow{margin-top:auto;padding-top:16px;color:#9ec9d9;font-size:11px;letter-spacing:.02em}
+.home-entry.portal{background:linear-gradient(155deg,rgba(28,26,22,.72),rgba(9,12,17,.82));border-color:rgba(232,201,160,.18)}
+.home-entry.portal .he-no{color:#e8c9a0}
+.home-entry.portal:hover{border-color:rgba(232,201,160,.42)}
+.home-boundary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:30px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.home-boundary div{padding:15px 17px;background:rgba(8,17,28,.88);color:#8fa8b7;font-size:11px;line-height:1.55}
+.home-boundary b{display:block;margin-bottom:4px;color:#d8edf5;font-size:12px;font-weight:600}
+.home-foot{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);color:#60798a;font-size:11px;line-height:1.7}
+
+/* ===== 01 晨报 ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:36px;align-items:end;padding:16px 0 34px}
+.hero h1{margin:14px 0 18px;font-size:clamp(42px,5.6vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:650;color:#f3fbff}
+.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 34px rgba(101,228,255,.22)}
+.hero-lead{max-width:720px;margin:0;color:#a6bcc9;font-size:16px;line-height:1.85}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;color:#708899;font-size:12px}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--cyan);display:inline-block}
+.hero-card{
+  position:relative;padding:23px 24px 21px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(150deg,rgba(16,34,51,.78),rgba(7,14,23,.72));
+  box-shadow:0 22px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+  overflow:hidden;
+}
+.hero-card:after{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-95px;border-radius:50%;background:radial-gradient(circle,rgba(101,228,255,.15),transparent 66%);pointer-events:none}
+.hero-card .clock{font-family:var(--mono);font-size:52px;line-height:1;letter-spacing:-.04em;color:#f1fbff}
+.hero-card .date{margin-top:8px;color:#8ca7b7;font-size:12px}
+.hero-card .snap-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line);color:#7e98a8;font-size:12px}
+.hero-card .snap-line b{color:#cfe8f3;font-weight:600}
+
+.briefing-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:14px 0 18px}
+.briefing-head h2{margin:0;font-size:20px;letter-spacing:-.02em;font-weight:600}
+.briefing-head p{margin:0;color:#708899;font-size:12px}
+.brief-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+.brief-card{
+  position:relative;display:flex;flex-direction:column;min-height:270px;padding:22px 22px 20px;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(158deg,rgba(12,26,40,.92),rgba(7,14,23,.78));
+  overflow:hidden;transition:border-color .25s,transform .25s;
+}
+.brief-card:hover{border-color:rgba(101,228,255,.28);transform:translateY(-2px)}
+.brief-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),transparent 75%);opacity:.85}
+.brief-card:nth-child(2):before{background:linear-gradient(180deg,var(--amber),transparent 75%)}
+.brief-card:nth-child(3):before{background:linear-gradient(180deg,var(--blue),transparent 75%)}
+.brief-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brief-eyebrow{font-family:var(--mono);color:#6d8ea1;font-size:10px;letter-spacing:.12em}
+.brief-metric-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:7px}
+.brief-metric{font-family:var(--mono);font-size:58px;line-height:.9;letter-spacing:-.045em;color:#effbff}
+.brief-unit{padding-bottom:6px;color:#7895a7;font-size:11px;line-height:1.35}
+.brief-title{margin:10px 0 8px;font-size:17px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:#dff3fa}
+.brief-copy{margin:0;color:#8da7b7;font-size:12.5px;line-height:1.75}
+.brief-visual{margin-top:auto;padding-top:15px}
+.brief-card .micro-line{height:76px;margin-top:4px;position:relative}
+.brief-card .micro-line svg{width:100%;height:100%;display:block}
+.alarm-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.alarm-stat{padding:9px 10px;border:1px solid rgba(255,180,92,.17);border-radius:10px;background:rgba(255,180,92,.035)}
+.alarm-stat b{display:block;font-family:var(--mono);font-size:20px;line-height:1;color:#ffce91}
+.alarm-stat span{display:block;margin-top:5px;color:#8b9eab;font-size:10px}
+.scope-mini{display:flex;align-items:flex-end;gap:8px;min-height:58px}
+.scope-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.scope-bar .bar{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),rgba(101,228,255,.15))}
+.scope-bar.b2 .bar{background:linear-gradient(90deg,var(--amber),rgba(255,180,92,.15))}
+.scope-bar.b3 .bar{background:linear-gradient(90deg,var(--blue),rgba(139,183,255,.15))}
+.scope-bar b{font-family:var(--mono);font-size:15px;color:#e4f3f8}
+.scope-bar span{color:#6f8999;font-size:10px}
+
+.rule-ribbon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.rule-chip{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:14px;background:rgba(8,17,28,.64);color:#b9ced9;text-align:left;transition:.2s;
+}
+.rule-chip:hover{border-color:rgba(101,228,255,.25);background:rgba(12,24,38,.8)}
+.rule-chip .rid{font-family:var(--mono);font-size:10px;color:#607c8f;letter-spacing:.08em}
+.rule-chip .rname{display:block;margin-top:3px;font-size:12px;color:#c6dde8}
+.rule-chip .pill{font-size:10px;padding:3px 7px}
+
+.quote-band{
+  display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:28px;padding:18px 22px;
+  border:1px solid rgba(101,228,255,.14);border-radius:18px;background:linear-gradient(90deg,rgba(24,66,91,.22),rgba(7,15,25,.38));
+}
+.quote-mark{font-family:var(--mono);font-size:36px;line-height:1;color:rgba(101,228,255,.55)}
+.quote-band p{margin:0;color:#a6c0ce;font-size:13px;line-height:1.75}
+.quote-band strong{color:#e0f4fb;font-weight:600}
+.quote-band .api-mini{font-family:var(--mono);font-size:10px;color:#6c91a6;white-space:nowrap}
+
+/* ===== 01 观察台 ===== */
+.obs-head{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:6px 0 26px}
+.obs-head h2{margin:12px 0 8px;font-size:clamp(32px,4.2vw,56px);line-height:1.03;letter-spacing:-.045em;font-weight:650}
+.obs-head p{margin:0;max-width:620px;color:#8ea6b5;font-size:14px}
+.obs-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.section{margin-top:38px}
+.section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.section-title{display:flex;align-items:baseline;gap:13px;min-width:0}
+.section-index{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.1em}
+.section-title h3{margin:0;font-size:20px;letter-spacing:-.02em;font-weight:600}
+.section-note{color:#728c9d;font-size:12px;text-align:right}
+
+.scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scope-card{position:relative;padding:19px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,rgba(13,29,45,.84),rgba(7,15,25,.74));overflow:hidden}
+.scope-card:after{content:"";position:absolute;right:-40px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(101,228,255,.11),transparent 68%)}
+.scope-card.amber:after{background:radial-gradient(circle,rgba(255,180,92,.12),transparent 68%)}
+.scope-card.blue:after{background:radial-gradient(circle,rgba(139,183,255,.12),transparent 68%)}
+.scope-card .label{color:#8099a9;font-size:12px}
+.scope-card .number{margin-top:5px;font-family:var(--mono);font-size:39px;line-height:1;letter-spacing:-.04em;color:#e9f9ff}
+.scope-card .number small{font-size:13px;letter-spacing:0;color:#7f9cad;margin-left:5px}
+.scope-card .sub{margin-top:10px;color:#6f8999;font-size:11px;line-height:1.55}
+.scope-card .hint{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:#8fa8b7;font-size:11px}
+.add-warning{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;color:#7893a3;font-size:11px}
+.add-warning span{padding:4px 10px;border:1px dashed rgba(255,180,92,.28);border-radius:99px;color:#cfaa7d;background:rgba(255,180,92,.04)}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,rgba(12,26,41,.88),rgba(6,13,22,.78));overflow:hidden}
+.panel-pad{padding:22px}
+.energy-layout{display:grid;grid-template-columns:1.55fr .95fr;gap:14px}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:4px}
+.chart-head .chart-title{font-size:14px;font-weight:600;color:#d8edf6}
+.chart-head .chart-sub{margin-top:3px;color:#718a9b;font-size:11px}
+.chart-stat-row{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap}
+.chart-stat{min-width:76px}
+.chart-stat b{display:block;font-family:var(--mono);font-size:21px;line-height:1;color:#dff6fd}
+.chart-stat span{display:block;margin-top:5px;color:#6f8999;font-size:10px}
+.chart-box{position:relative;height:210px;margin-top:12px}
+.chart-box svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-axis{display:flex;justify-content:space-between;margin-top:7px;color:#587183;font-size:10px;font-family:var(--mono)}
+.meter-list{display:flex;flex-direction:column;gap:15px;margin-top:4px}
+.meter-row .mr-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px}
+.meter-row .mr-name{color:#b9cfda;font-size:12px}
+.meter-row .mr-val{font-family:var(--mono);color:#cfeaf4;font-size:12px}
+.meter-track{height:6px;border-radius:99px;background:rgba(115,167,190,.12);overflow:hidden}
+.meter-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(101,228,255,.42),var(--cyan))}
+.meter-row:nth-child(4) .meter-fill{background:linear-gradient(90deg,rgba(255,180,92,.42),var(--amber))}
+.meter-note{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);color:#7e97a6;font-size:11px;line-height:1.7}
+.meter-note b{color:#e3b47b;font-weight:500}
+
+.after-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+.do-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.do-count{font-family:var(--mono);font-size:28px;color:#ffce91;letter-spacing:-.03em}
+.do-count small{font-size:12px;color:#7d96a4;letter-spacing:0}
+.do-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:17px}
+.do-cell{position:relative;height:34px;border:1px solid rgba(125,178,208,.14);border-radius:8px;background:rgba(10,22,34,.7);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:#526a7b}
+.do-cell.on{border-color:rgba(255,180,92,.38);background:linear-gradient(145deg,rgba(255,180,92,.18),rgba(255,180,92,.04));color:#ffd8a9;box-shadow:0 0 16px rgba(255,180,92,.08)}
+.do-cell.office{border-style:dashed;color:#7e9fb1}
+.do-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:#6f8999;font-size:10px}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:#ffb45c}
+.legend-dot.off{background:rgba(125,178,208,.16)}
+.legend-dot.office{background:transparent;border:1px dashed #6f9fb6}
+.scene-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.scene-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:rgba(8,18,29,.65);color:#859eae;font-size:10px}
+.scene-chip b{font-family:var(--mono);color:#cfe8f2;font-weight:500}
+.insight-list{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.insight{display:grid;grid-template-columns:8px 1fr;gap:10px;color:#a4bcc9;font-size:12px;line-height:1.6}
+.insight i{width:5px;height:5px;border-radius:50%;margin-top:7px;background:var(--cyan);opacity:.7}
+.insight b{color:#d9edf5;font-weight:600}
+.insight.warn i{background:var(--amber)}
+.insight.muted i{background:#6b8799}
+.big-verdict{font-family:var(--mono);font-size:42px;line-height:1;letter-spacing:-.04em;color:#9db8ca}
+.big-verdict small{font-size:12px;font-family:var(--sans);letter-spacing:0;color:#708797;margin-left:6px}
+.verdict-copy{margin:10px 0 0;color:#8ea6b5;font-size:12px;line-height:1.7}
+
+.dc-layout{display:grid;grid-template-columns:.9fr 1.25fr 1fr;gap:14px}
+.dc-big{display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
+.dc-big .temp{font-family:var(--mono);font-size:67px;line-height:.85;letter-spacing:-.06em;color:#dff8ff}
+.dc-big .temp small{font-size:18px;letter-spacing:0;color:#7c9bac;margin-left:4px}
+.dc-big .temp-label{color:#8ba4b3;font-size:12px;margin-top:8px}
+.dc-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.dc-fact{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(7,16,26,.58)}
+.dc-fact b{display:block;font-family:var(--mono);font-size:20px;color:#dff0f7;line-height:1}
+.dc-fact span{display:block;margin-top:5px;color:#748d9d;font-size:10px}
+.dc-checks{display:flex;flex-direction:column;gap:0;margin-top:2px}
+.dc-check{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(125,178,208,.10)}
+.dc-check:last-child{border-bottom:0}
+.dc-check .dc-check-label{color:#a8c0cc;font-size:12px;line-height:1.55}
+.dc-check .dc-check-sub{color:#698393;font-size:10px;margin-top:3px;line-height:1.5}
+.dc-check .pill{flex:none;margin-top:2px;font-size:10px;padding:3px 7px}
+.panel-foot{padding:14px 22px;border-top:1px solid var(--line);color:#6f8999;font-size:11px;background:rgba(5,12,20,.35)}
+
+/* ===== 规则 API ===== */
+.rules-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:14px}
+.rules-intro{padding:22px}
+.rules-intro h3{margin:0 0 10px;font-size:20px;letter-spacing:-.02em}
+.rules-intro p{margin:0;color:#8fa8b7;font-size:12.5px;line-height:1.75}
+.rules-intro .endpoint{display:block;margin-top:16px;padding:10px 12px;border:1px solid rgba(101,228,255,.18);border-radius:10px;background:rgba(101,228,255,.04);font-family:var(--mono);font-size:11px;color:#9de7f6;word-break:break-all}
+.rules-intro .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(101,228,255,.24);border-radius:9px;background:rgba(101,228,255,.06);color:#c5f2fc;font-size:11px;transition:.2s}
+.btn:hover{background:rgba(101,228,255,.13);border-color:rgba(101,228,255,.43);color:#fff}
+.btn.ghost{border-color:var(--line);background:rgba(8,17,28,.6);color:#9cb4c2}
+.btn.ghost:hover{border-color:var(--line-strong);color:#e0f4fa}
+.rule-list{display:flex;flex-direction:column;gap:10px}
+.rule-item{border:1px solid var(--line);border-radius:16px;background:rgba(8,17,28,.65);overflow:hidden}
+.rule-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;cursor:pointer}
+.rule-item summary::-webkit-details-marker{display:none}
+.rule-summary-left{display:flex;align-items:center;gap:11px;min-width:0}
+.rule-id{font-family:var(--mono);font-size:10px;color:var(--cyan);padding:4px 6px;border:1px solid rgba(101,228,255,.2);border-radius:6px;background:rgba(101,228,255,.05)}
+.rule-name{color:#d2e8f2;font-size:13px;font-weight:600}
+.rule-conclusion{color:#829baa;font-size:11px;margin-top:2px}
+.rule-body{padding:0 16px 15px;color:#8ea6b5;font-size:12px;line-height:1.75}
+.rule-body p{margin:0 0 10px}
+.evidence-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.evidence-list li{display:grid;grid-template-columns:88px 1fr;gap:10px;padding-top:7px;border-top:1px solid rgba(125,178,208,.10)}
+.evidence-list b{color:#6f899a;font-weight:500;font-size:11px}
+.evidence-list span{color:#aec5d1}
+.rule-next{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(125,178,208,.16);color:#b4a180;font-size:11px}
+
+.api-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:25px;padding:15px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(7,15,25,.55);color:#6f8999;font-size:11px}
+.api-foot code{font-family:var(--mono);color:#8adcef;font-size:10px}
+.footer-note{margin:22px 0 0;color:#536d7f;font-size:10px;line-height:1.7}
+
+.toast{position:fixed;right:24px;bottom:24px;z-index:50;padding:10px 14px;border:1px solid rgba(101,228,255,.3);border-radius:10px;background:rgba(7,17,28,.95);color:#dff7fd;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none}
+.loading{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:60;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(7,15,25,.92);color:#9bb5c3;font-size:11px;opacity:0;pointer-events:none;transition:.2s}
+.loading.show{opacity:1}
+
+@media (max-width:1180px){
+  .home-hero{grid-template-columns:1fr;gap:24px}
+  .home-portrait{min-height:500px}
+  .home-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brief-grid{grid-template-columns:1fr 1fr}
+  .brief-card:first-child{grid-column:span 2}
+  .rule-ribbon{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dc-layout{grid-template-columns:1fr 1fr}
+  .dc-layout .panel:first-child{grid-column:span 2}
+  .rules-layout{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .rail{display:none}
+  .shell{margin-left:0}
+  .topbar{padding:13px 18px;align-items:flex-start}
+  .brand-copy span{display:none}
+  .page{padding:28px 18px 42px}
+  .home-hero{grid-template-columns:1fr;gap:24px}
+  .home-facts{grid-template-columns:1fr}
+  .home-questions,.home-entry-grid{grid-template-columns:1fr}
+  .home-boundary{grid-template-columns:1fr 1fr}
+  .home-section-head{display:block}
+  .home-section-head p{margin-top:7px;text-align:left}
+  .home-portrait{min-height:470px}
+  .home-copy h1{font-size:clamp(42px,10vw,62px)}
+  .hero{grid-template-columns:1fr;gap:24px}
+  .hero-card{max-width:480px}
+  .briefing-head{display:block}
+  .briefing-head p{margin-top:8px}
+  .energy-layout,.after-layout{grid-template-columns:1fr}
+  .scope-grid{grid-template-columns:1fr}
+  .brief-grid{grid-template-columns:1fr}
+  .brief-card:first-child{grid-column:auto}
+  .rule-ribbon{grid-template-columns:1fr 1fr}
+  .dc-layout{grid-template-columns:1fr}
+  .dc-layout .panel:first-child{grid-column:auto}
+  .topbar{flex-wrap:wrap}
+  .top-actions{width:100%;justify-content:flex-start}
+}
+@media (max-width:560px){
+  .hero h1{font-size:37px;letter-spacing:-.04em}
+  .home-copy h1{font-size:39px;letter-spacing:-.045em}
+  .home-lead{font-size:15px}
+  .home-portrait{min-height:420px;border-radius:22px}
+  .home-portrait img{width:92%;height:84%}
+  .home-portrait .p-name b{font-size:25px}
+  .home-boundary{grid-template-columns:1fr}
+  .home-fact .hf-val{font-size:29px}
+  .tab{padding:7px 5px;font-size:11px;flex:1;text-align:center;white-space:nowrap}
+  .brandline{flex-wrap:wrap;width:100%}
+  .tabs{width:100%;justify-content:space-between;overflow:visible}
+  .topbar{gap:10px}
+  .top-pill{padding:6px 9px;font-size:11px}
+  .top-pill button{font-size:11px}
+  .top-actions{gap:7px}
+  .briefing-head p{font-size:11px}
+  .brief-metric{font-size:51px}
+  .rule-ribbon{grid-template-columns:1fr}
+  .quote-band{grid-template-columns:auto 1fr;gap:10px}
+  .quote-band .api-mini{grid-column:2;white-space:normal}
+  .obs-head{display:block}
+  .obs-tags{justify-content:flex-start;margin-top:14px}
+  .section-top{display:block}
+  .section-note{text-align:left;margin-top:6px}
+  .do-grid{grid-template-columns:repeat(5,1fr)}
+  .api-foot{display:block}
+  .api-foot code{display:block;margin-top:7px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="工作台侧边标识">
+    <div class="rail-mark">UT</div>
+    <div class="rail-word">YUTAI · CHAIRMAN WORKBENCH</div>
+    <div class="rail-bottom"><span class="rail-dot"></span><span>READ ONLY</span></div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brandline">
+        <div class="brand-copy"><b>宇泰高科云谷</b><span>/ 002 李国强工作台</span></div>
+        <nav class="tabs" aria-label="页面切换">
+          <button class="tab active" data-tab="home">00 首页</button>
+          <button class="tab" data-tab="brief">01 晨报</button>
+          <button class="tab" data-tab="observe">02 观察台</button>
+          <a class="tab tab-link" href="000.html">000 门户</a>
+        </nav>
+      </div>
+      <div class="top-actions">
+        <div class="top-pill readonly"><span class="dot"></span>只读快照</div>
+        <div class="top-pill"><span id="topStateText">读取中</span></div>
+        <div class="top-pill"><span id="snapshotTime">—</span><button id="refreshBtn" type="button">刷新</button></div>
+      </div>
+    </header>
+
+    <div class="page">
+      <!-- ===== 视图：00 首页 ===== -->
+      <section id="view-home" class="view active">
+        <div class="home-hero">
+          <div class="home-copy">
+            <div class="kicker">002 <span class="slash">/</span> 董事长工作台 <span class="slash">/</span> 宇泰高科云谷</div>
+            <h1>你好，我是<br><em>李国强</em>。</h1>
+            <p class="home-lead">把复杂的园区运行，收进一个<strong>看得懂、能核实、能追问</strong>的界面。</p>
+            <div class="home-tags">
+              <span class="home-tag">002 现场</span>
+              <span class="home-tag">只读观察</span>
+              <span class="home-tag warm">不控制设备</span>
+            </div>
+            <div class="home-cta">
+              <button class="home-btn primary" data-home-jump="brief" type="button">看今天的晨报 <span>→</span></button>
+              <button class="home-btn" data-home-jump="observe" type="button">进观察台 <span>→</span></button>
+              <a class="home-btn" href="000.html">看 000 门户 <span>↗</span></a>
+            </div>
+            <p class="home-quote">这不是把 PEMS 仪表盘搬过来。先把事实、口径和边界说清，再决定今天要问哪三个问题。</p>
+          </div>
+          <figure class="home-portrait">
+            <span class="p-badge"><i></i>002 / 李国强</span>
+            <img src="assets/people/li-guoqiang-cutout.webp" alt="李国强，宇泰科技董事长">
+            <figcaption class="p-name">
+              <b>李国强</b>
+              <span>宇泰科技董事长</span>
+              <small>宇泰高科云谷 · 董事长工作台</small>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="home-facts" id="homeFacts">
+          <div class="home-fact"><div class="hf-label">8F 微模块 · UPS/IT 侧</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
+          <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
+          <div class="home-fact"><div class="hf-label">规则评估</div><div class="hf-val">—</div><div class="hf-sub">正在读取规则服务</div></div>
+        </div>
+
+        <section class="home-section">
+          <div class="home-section-head">
+            <div>
+              <div class="kicker">TODAY <span class="slash">/</span> 今天的三个问题</div>
+              <h2>先问对问题，再看数字。</h2>
+            </div>
+            <p>每个问题都能在 01 晨报和 02 观察台里找到证据。</p>
+          </div>
+          <div class="home-questions" id="homeQuestions"></div>
+        </section>
+
+        <section class="home-section">
+          <div class="home-section-head">
+            <div>
+              <div class="kicker">WORKBENCH <span class="slash">/</span> 我的工作台</div>
+              <h2>三个入口，不堆功能。</h2>
+            </div>
+            <p>首页看方向，晨报看结论，观察台看证据。</p>
+          </div>
+          <div class="home-entry-grid">
+            <button class="home-entry" data-home-jump="brief" type="button">
+              <span class="he-no">01</span>
+              <h3>晨报</h3>
+              <p>三条值得先看的信号。先给结论，再给证据。</p>
+              <span class="he-arrow">进入 01 晨报 →</span>
+            </button>
+            <button class="home-entry" data-home-jump="observe" type="button">
+              <span class="he-no">02</span>
+              <h3>观察台</h3>
+              <p>能耗边界、下班后状态、数据中心运行。能看见什么，和还不能下什么结论。</p>
+              <span class="he-arrow">进入 02 观察台 →</span>
+            </button>
+            <a class="home-entry portal" href="000.html">
+              <span class="he-no">000</span>
+              <h3>VANO 门户</h3>
+              <p>品牌与产品展览：一套系统，不同世界。</p>
+              <span class="he-arrow">进入 000 门户 ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="home-boundary">
+          <div><b>只观察，不控制</b>当前页面不执行任何设备控制。</div>
+          <div><b>提醒 ≠ 报警</b>工作台提醒不替代正式告警系统。</div>
+          <div><b>数据留内网</b>快照脱敏，本页不连接生产控制接口。</div>
+          <div><b>规则可解释</b>规则解释器与跨客户规则库留在凌哥侧。</div>
+        </div>
+        <p class="home-foot" id="homeFoot">数据来源：PEMS 只读快照（普通成员视角），已脱敏；工作台仅用于观察与核对建议。</p>
+      </section>
+
+      <!-- ===== 视图：01 晨报 ===== -->
+      <section id="view-brief" class="view">
+        <div class="hero">
+          <div>
+            <div class="kicker">YUTAI GAOKE CLOUD VALLEY<span class="slash">/</span>CHAIRMAN BRIEF<span class="slash">/</span>2026.12.23</div>
+            <h1>今天，先看<em>三件事</em>。</h1>
+            <p class="hero-lead" id="heroLead">正在读取宇泰 PEMS 只读快照与规则评估。</p>
+            <div class="hero-meta">
+              <span><i></i>PEMS 普通成员视角</span>
+              <span><i></i>未执行任何设备控制</span>
+              <span><i></i>本地部署 · 127.0.0.1:8765</span>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <div class="kicker">SNAPSHOT / READ ONLY</div>
+            <div class="clock" id="heroClock">19:48</div>
+            <div class="date" id="heroDate">2026-12-23 · Asia/Shanghai</div>
+            <div class="snap-line"><span id="heroStateLabel">规则评估</span><b id="heroState">读取中</b></div>
+            <div class="snap-line"><span>数据口径</span><b>8F 微模块 + 1F 配电 + A 栋环境</b></div>
+          </aside>
+        </div>
+
+        <div class="briefing-head">
+          <div>
+            <div class="kicker">MORNING BRIEF / 董事长晨报</div>
+            <h2>三条值得先看的信号</h2>
+          </div>
+          <p>先给结论，再给证据；不是把 PEMS 仪表盘搬过来。</p>
+        </div>
+
+        <div class="brief-grid" id="briefGrid"></div>
+
+        <div class="rule-ribbon" id="ruleRibbon" aria-label="规则评估摘要"></div>
+
+        <div class="quote-band">
+          <div class="quote-mark">“</div>
+          <p><strong>这套工作台的卖点不是“接入了多少点位”，而是把 11,635 个点位翻译成董事长敢拿去问人的三句话。</strong> 判断规则留在凌哥一侧，界面与接入适配可以给客户；先只观察，不控制。</p>
+          <div class="api-mini">RULESET v0.1<br>LOCAL API / 8765</div>
+        </div>
+      </section>
+
+      <!-- ===== 视图：01 观察台 ===== -->
+      <section id="view-observe" class="view">
+        <div class="obs-head">
+          <div>
+            <div class="kicker">OBSERVATION DECK<span class="slash">/</span>园区观察台</div>
+            <h2>三个窗，不是三张仪表盘。</h2>
+            <p>能耗、下班后状态、数据中心运行——每个窗都标出“能看见什么”和“还不能下什么结论”。</p>
+          </div>
+          <div class="obs-tags">
+            <span class="pill neutral">只读</span>
+            <span class="pill neutral">不控制</span>
+            <span class="pill neutral">提醒 ≠ 报警</span>
+          </div>
+        </div>
+
+        <section class="section" id="energy">
+          <div class="section-top">
+            <div class="section-title"><span class="section-index">01</span><h3>能耗边界</h3></div>
+            <div class="section-note">同一张图上，先说清三个口径；不把 5.09kW 当园区总能耗。</div>
+          </div>
+          <div class="scope-grid" id="scopeGrid"></div>
+          <div class="add-warning"><span>口径不可直接相加</span><span>8F / 1F / 办公分表是三套计量边界</span></div>
+          <div class="energy-layout" style="margin-top:14px">
+            <div class="panel panel-pad">
+              <div class="chart-head">
+                <div>
+                  <div class="chart-title">8F 微模块 · 24 小时有功功率</div>
+                  <div class="chart-sub" id="meterChartSub">5 分钟粒度 · 仅 8F UPS/IT 侧</div>
+                </div>
+                <span class="pill neutral">24h</span>
+              </div>
+              <div class="chart-box" id="meterChart"></div>
+              <div class="chart-axis"><span id="meterStart">—</span><span>过去 24 小时</span><span id="meterEnd">—</span></div>
+              <div class="chart-stat-row" id="meterStats"></div>
+            </div>
+            <div class="panel panel-pad">
+              <div class="chart-head">
+                <div>
+                  <div class="chart-title">A 栋 8F · 办公 5 块分表</div>
+                  <div class="chart-sub">接口单位已按 W 修正为 kW · 19:48 快照</div>
+                </div>
+              </div>
+              <div class="meter-list" id="meterList"></div>
+              <div class="meter-note"><b>单位 Bug：</b>接口把合相有功功率标成 kW，按电流×电压×功率因数反算实际是 W。若不修正，12,668 会被读成“12,668kW”。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="after-hours">
+          <div class="section-top">
+            <div class="section-title"><span class="section-index">02</span><h3>下班后状态</h3></div>
+            <div class="section-note">系统能看到机房和园林的负载；看不到办公室灯和人员。</div>
+          </div>
+          <div class="after-layout">
+            <div class="panel panel-pad">
+              <div class="do-head">
+                <div>
+                  <div class="chart-title">A 栋 8F · 25 路 DO</div>
+                  <div class="chart-sub">鱼缸 / 接待室 / 电梯前厅 / 营销中心 / 董事长办公室园林 / 办公室</div>
+                </div>
+                <div class="do-count" id="doCount">—</div>
+              </div>
+              <div class="do-grid" id="doGrid"></div>
+              <div class="do-legend">
+                <span><i class="legend-dot"></i>开启</span>
+                <span><i class="legend-dot off"></i>关闭</span>
+                <span><i class="legend-dot office"></i>办公室 5 路（备用 / 告警提示）</span>
+              </div>
+              <div class="scene-chips" id="sceneChips"></div>
+              <div class="quote-band" style="margin-top:18px;grid-template-columns:1fr;padding:13px 14px;gap:0">
+                <p style="font-size:12px"><strong>这些开启不是“忘关灯”：</strong>当前 10 路开启主要来自前台鱼缸、董事长办公室园林与植物补光灯；属于程序负载，不能直接当异常。</p>
+              </div>
+            </div>
+            <div class="panel panel-pad">
+              <div class="chart-title">办公室是否关灯 / 是否有人？</div>
+              <div class="chart-sub">PEMS 当前没有支撑“自动结论”的数据</div>
+              <div class="big-verdict" style="margin-top:20px">数据不足<small>R02</small></div>
+              <p class="verdict-copy">没有办公照明回路，也没有办公区门禁/人体感应。现有 5 路办公室 DO 是备用 1–4 与告警提示，全部关闭。</p>
+              <div class="insight-list">
+                <div class="insight warn"><i></i><div><b>能看见：</b>8F 机房前门 / 冷热通道门禁，今日通行 2 次，开门超时 45 次（前门 37 / 后门 8）。</div></div>
+                <div class="insight warn"><i></i><div><b>不能推断：</b>办公室最后离开人员、办公室灯是否关闭、是否有人员遗留。</div></div>
+                <div class="insight muted"><i></i><div><b>要接入：</b>办公照明回路、办公区门禁/人体感应，或明确采用人工巡查确认。</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="datacenter">
+          <div class="section-top">
+            <div class="section-title"><span class="section-index">03</span><h3>8F 数据中心运行</h3></div>
+            <div class="section-note">温度稳定是事实；“冷却 0/2 运行”和“烟感 0/2 启用”需要宇泰确认。</div>
+          </div>
+          <div class="dc-layout">
+            <div class="panel panel-pad dc-big">
+              <div>
+                <div class="kicker">COLD AISLE / 冷通道</div>
+                <div class="temp" id="dcTemp">—</div>
+                <div class="temp-label">当前冷通道温度 · 14 个温湿度传感器</div>
+              </div>
+              <div class="dc-facts" id="dcFacts"></div>
+            </div>
+            <div class="panel panel-pad">
+              <div class="chart-head">
+                <div>
+                  <div class="chart-title">8F 机房 · 24 小时前后通道温度</div>
+                  <div class="chart-sub">5 分钟粒度 · 两条曲线都稳定在约 22–23℃</div>
+                </div>
+                <div class="chart-legend" style="display:flex;gap:12px;font-size:10px;color:#7892a2">
+                  <span><i style="display:inline-block;width:12px;height:2px;background:var(--cyan);vertical-align:middle;margin-right:4px"></i>前通道</span>
+                  <span><i style="display:inline-block;width:12px;height:2px;background:var(--amber);vertical-align:middle;margin-right:4px"></i>后通道</span>
+                </div>
+              </div>
+              <div class="chart-box" id="tempChart"></div>
+              <div class="chart-axis"><span id="tempStart">—</span><span>过去 24 小时</span><span id="tempEnd">—</span></div>
+            </div>
+            <div class="panel panel-pad">
+              <div class="chart-title" style="margin-bottom:4px">运行检查</div>
+              <div class="chart-sub">只观察，不执行控制</div>
+              <div class="dc-checks" id="dcChecks"></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <div class="panel-pad" style="display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start">
+              <div>
+                <div class="chart-title">告警质量 · 把“条数”拆成“事件”</div>
+                <div class="chart-sub">500 条历史告警里，当前待确认 1 条；最近 19 条重要离线集中在同一分钟级窗口。</div>
+              </div>
+              <div id="alarmFacts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
+            </div>
+            <div class="panel-foot">当前唯一待确认：<span class="mono" style="color:#e7c08c">PWR-005</span> · “0.95 &lt; 0.95”重复 162 次，疑似规则边界 Bug，不应直接呈现为真实故障。告警归并属于规则 API 的核心能力，不依赖大模型。</div>
+          </div>
+        </section>
+
+        <section class="section" id="rules">
+          <div class="section-top">
+            <div class="section-title"><span class="section-index">04</span><h3>规则 API</h3></div>
+            <div class="section-note">界面可以给客户；规则解释器、跨客户规则库与校准方法留在凌哥一侧。</div>
+          </div>
+          <div class="rules-layout">
+            <div class="panel rules-intro">
+              <div class="kicker">LOCAL RULE ENGINE / 本地服务</div>
+              <h3>四态输出，不做“假概率”。</h3>
+              <p>每条规则只返回：<b>未发现规则异常 / 需要核查 / 数据不足 / 数据或服务异常</b>。没有证据就写“数据不足”，不编造异常概率，不替代正式告警系统。</p>
+              <code class="endpoint">GET /api/workbench/evaluate</code>
+              <code class="endpoint">POST /api/workbench/feedback</code>
+              <div class="actions">
+                <button class="btn" id="refreshRules" type="button">刷新规则评估</button>
+                <button class="btn ghost" id="copyRules" type="button">复制结果 JSON</button>
+              </div>
+              <div class="quote-band" style="grid-template-columns:1fr;padding:13px 14px;margin-top:18px">
+                <p style="font-size:11px">当前快照是本地演示快照；正式接入时，建议只把必要的结构化事实发送到规则 API，原始工业数据留在宇泰内网。</p>
+              </div>
+            </div>
+            <div class="rule-list" id="ruleList"></div>
+          </div>
+          <div class="api-foot">
+            <span>边界：只观察 · 只研判 · 不控制设备 · 提醒与正式报警分开 · 不擅自判断风险已排除</span>
+            <code>ruleset yutai.rules.v0.1 · local 127.0.0.1:8765</code>
+          </div>
+        </section>
+
+        <p class="footer-note" id="footerNote">数据来源：PEMS 只读快照（普通成员视角），2026-12-23 19:48:38；已脱敏，未包含人员姓名、IP、摄像头流地址或登录凭据。工作台仅用于观察与核对建议。</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="loading" id="loading">正在刷新规则评估…</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+const state = { snapshot: null, evaluation: null, route: 'home' };
+
+const STATE_CLASS = {
+  '未发现规则异常': 'ok',
+  '需要核查': 'review',
+  '数据不足': 'missing',
+  '数据或服务异常': 'error'
+};
+
+function stateClass(s){ return STATE_CLASS[s] || 'neutral'; }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmt(v, digits=1){ const n = Number(v); return Number.isFinite(n) ? n.toFixed(digits) : '—'; }
+function pill(s){ return `<span class="pill ${stateClass(s)}">${esc(s)}</span>`; }
+function sample(arr, n=100){ if(!Array.isArray(arr) || arr.length <= n) return arr || []; const step = (arr.length - 1) / (n - 1); return Array.from({length:n}, (_, i) => arr[Math.round(i*step)]); }
+
+function chartSvg(series, opts={}){
+  const width = opts.width || 640, height = opts.height || 200;
+  const padL = opts.padL ?? 8, padR = opts.padR ?? 8, padT = opts.padT ?? 12, padB = opts.padB ?? 12;
+  const all = series.flatMap(s => s.values || []).filter(Number.isFinite);
+  if(!all.length) return '<div class="muted" style="padding:24px">暂无曲线数据</div>';
+  let min = opts.min ?? Math.min(...all), max = opts.max ?? Math.max(...all);
+  if(min === max){ min -= 1; max += 1; }
+  const span = max - min;
+  const innerW = width - padL - padR, innerH = height - padT - padB;
+  const uid = 'g' + Math.random().toString(36).slice(2, 9);
+  const grid = [0,.25,.5,.75,1].map(t => {
+    const y = padT + innerH * t;
+    return `<line x1="${padL}" x2="${width-padR}" y1="${y}" y2="${y}" stroke="rgba(125,178,208,.12)" stroke-width="1"/>`;
+  }).join('');
+  const threshold = opts.threshold != null ? (() => {
+    const y = padT + innerH * (1 - (opts.threshold - min) / span);
+    if(y < padT || y > padT + innerH) return '';
+    return `<line x1="${padL}" x2="${width-padR}" y1="${y}" y2="${y}" stroke="rgba(255,180,92,.45)" stroke-dasharray="4 5" stroke-width="1"/><text x="${width-padR-2}" y="${y-5}" text-anchor="end" fill="#b48d65" font-size="9" font-family="Bahnschrift, monospace">${opts.threshold}℃</text>`;
+  })() : '';
+  const defs = series.map((s,i) => `<linearGradient id="${uid}-${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${s.color}" stop-opacity=".23"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`).join('');
+  const paths = series.map((s,i) => {
+    const vals = sample(s.values, 120);
+    if(!vals.length) return '';
+    const pts = vals.map((v,j) => {
+      const x = padL + (vals.length === 1 ? 0 : j * innerW / (vals.length - 1));
+      const y = padT + (1 - (v - min) / span) * innerH;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const d = 'M' + pts.join(' L');
+    const area = `${d} L ${(padL+innerW).toFixed(1)},${(padT+innerH).toFixed(1)} L ${padL.toFixed(1)},${(padT+innerH).toFixed(1)} Z`;
+    return `<path d="${area}" fill="url(#${uid}-${i})"/><path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }).join('');
+  const lastDots = series.map(s => {
+    const vals = s.values || []; if(!vals.length) return '';
+    const v = vals[vals.length-1];
+    const y = padT + (1 - (v - min) / span) * innerH;
+    return `<circle cx="${width-padR}" cy="${y.toFixed(1)}" r="3.2" fill="${s.color}" stroke="#07111b" stroke-width="2"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="趋势图"><defs>${defs}</defs>${grid}${threshold}${paths}${lastDots}</svg>`;
+}
+
+function setRoute(route){
+  state.route = (route === 'observe' || route === 'brief') ? route : 'home';
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + state.route));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.route));
+  if(location.hash !== '#/' + state.route) history.replaceState(null, '', '#/' + state.route);
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function renderHome(){
+  const snap = state.snapshot, ev = state.evaluation;
+  if(!snap || !ev) return;
+  const e = snap.energy, dc = snap.datacenter, alarms = dc.alarms || {};
+  const ratio = e.datacenter.total_power_kw ? Math.round(Number(e.power_room.p_total_kw) / Number(e.datacenter.total_power_kw)) : '—';
+  $('#homeFacts').innerHTML = `
+    <div class="home-fact"><div class="hf-label">8F 微模块 · UPS/IT 侧</div><div class="hf-val">${fmt(e.datacenter.total_power_kw,2)}<small>kW</small></div><div class="hf-sub">IT ${fmt(e.datacenter.it_power_kw,2)} kW · PUE ${fmt(e.datacenter.pue,2)} · 冷通道 ${fmt(dc.cold_temp,1)}℃</div></div>
+    <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">${fmt(e.power_room.p_total_kw,1)}<small>kW</small></div><div class="hf-sub">${esc(e.power_room.devices_online)} / ${esc(e.power_room.devices_total)} 表在线 · 瞬时值会波动</div></div>
+    <div class="home-fact"><div class="hf-label">规则评估 · ${esc(ev.rules.length)} 条</div><div class="hf-val">${esc(ev.overall_state)}</div><div class="hf-sub">${esc(snap.summary.online_devices)} / ${esc(snap.summary.total_devices)} 设备在线 · ${Number(snap.summary.points_count).toLocaleString()} 点位</div></div>`;
+
+  const activeAlarms = Array.isArray(alarms.active) ? alarms.active.length : 0;
+  const pendingAlarms = Number(alarms.stats?.pending ?? activeAlarms);
+  const questions = [
+    {no:'01', title:`${fmt(e.datacenter.total_power_kw,2)} kW 不是园区总能耗；1F 为什么是它的 ${ratio} 倍？`, body:'8F 微模块、1F 配电房、A 栋办公分表是三套计量边界，不能直接相加。', jump:'observe'},
+    {no:'02', title:`列间空调 ${dc.crac.running}/${dc.crac.total} 在运，是策略，还是需要确认？`, body:`当前冷通道 ${fmt(dc.cold_temp,1)}℃ 温度稳定；冷却运行状态与烟感启用情况需要宇泰确认。`, jump:'brief'},
+    {no:'03', title:`${esc(alarms.total)} 条告警里，有多少其实是同一个原因？`, body:`当前待确认 ${pendingAlarms} 条；PWR-005 重复 162 次，疑似规则 Bug；另有 3 条列间空调告警需核对策略。`, jump:'observe'}
+  ];
+  $('#homeQuestions').innerHTML = questions.map(q => `<button class="home-q" type="button" data-home-jump="${q.jump}">
+    <span class="q-no">问题 ${q.no}</span>
+    <h3>${esc(q.title)}</h3>
+    <p>${esc(q.body)}</p>
+    <span class="q-go">去看证据 →</span>
+  </button>`).join('');
+  $('#homeFoot').textContent = `数据来源：${snap.meta.source}，${snap.meta.captured_at}；${snap.meta.scope_note} 已脱敏，未包含人员姓名、IP、摄像头流地址或登录凭据。工作台仅用于观察与核对建议。`;
+}
+
+function renderHeader(){
+  const snap = state.snapshot, ev = state.evaluation;
+  if(!snap || !ev) return;
+  const m = snap.meta;
+  const t = m.captured_at || '';
+  const time = t.match(/\d{2}:\d{2}/)?.[0] || '19:48';
+  const date = (t.match(/\d{4}-\d{2}-\d{2}/)?.[0] || '2026-12-23');
+  $('#heroClock').textContent = time;
+  $('#heroDate').textContent = date + ' · Asia/Shanghai';
+  $('#snapshotTime').textContent = t.slice(5,16);
+  $('#topStateText').innerHTML = pill(ev.overall_state);
+  $('#heroState').textContent = ev.overall_state;
+  $('#heroStateLabel').textContent = '规则评估 · ' + ev.rules.length + ' 条';
+  $('#footerNote').textContent = `数据来源：${m.source}，${m.captured_at}；${m.scope_note} 已脱敏，未包含人员姓名、IP、摄像头流地址或登录凭据。工作台仅用于观察与核对建议。`;
+  $('#heroLead').innerHTML = `8F 微模块温度稳定，但告警中心、能耗边界和下班判断里，各有一个必须先说清的缺口。 <span class="mono" style="color:#a9c6d3">${snap.summary.online_devices}/${snap.summary.total_devices} 设备在线 · ${Number(snap.summary.points_count).toLocaleString()} 点位</span>`;
+}
+
+function renderBrief(){
+  const snap = state.snapshot, ev = state.evaluation;
+  if(!snap || !ev) return;
+  const b = ev.briefing || [];
+  const tempSeries = (snap.datacenter.temp_24h?.front || []).filter(Number.isFinite);
+  const html = b.map((item, i) => {
+    const cls = ['', '', ''].join(' ');
+    let visual = '';
+    if(i === 0){
+      visual = `<div class="brief-visual"><div class="micro-line">${chartSvg([{values: tempSeries, color:'#65e4ff', width:1.8}], {width:560,height:78,padT:4,padB:4,padL:0,padR:4})}</div><div class="chart-axis"><span>24h 前</span><span>温度前通道 · 稳定</span><span>现在</span></div></div>`;
+    } else if(i === 1){
+      visual = `<div class="brief-visual"><div class="alarm-strip"><div class="alarm-stat"><b>500</b><span>历史告警总数</span></div><div class="alarm-stat"><b>19</b><span>同一分钟离线事件</span></div><div class="alarm-stat"><b>1</b><span>当前待确认（疑似 Bug）</span></div><div class="alarm-stat"><b>0/2</b><span>烟感启用</span></div></div></div>`;
+    } else {
+      visual = `<div class="brief-visual"><div class="scope-mini"><div class="scope-bar"><div class="bar" style="width:9%"></div><b>${fmt(snap.energy.datacenter.total_power_kw,2)}</b><span>8F 微模块 kW</span></div><div class="scope-bar b2"><div class="bar" style="width:78%"></div><b>${fmt(snap.energy.power_room.p_total_kw,1)}</b><span>1F 1P01 kW</span></div><div class="scope-bar b3"><div class="bar" style="width:22%"></div><b>${fmt(snap.energy.office.corrected_kw,1)}</b><span>办公分表 kW</span></div></div></div>`;
+    }
+    return `<article class="brief-card ${cls}">
+      <div class="brief-top"><span class="brief-eyebrow">${esc(item.eyebrow)}</span>${pill(item.state)}</div>
+      <div class="brief-metric-row"><div class="brief-metric">${esc(item.metric)}</div><div class="brief-unit">${esc(item.metric_unit)}</div></div>
+      <div class="brief-title">${esc(item.title)}</div>
+      <p class="brief-copy">${esc(item.summary)}</p>
+      ${visual}
+    </article>`;
+  }).join('');
+  $('#briefGrid').innerHTML = html;
+
+  $('#ruleRibbon').innerHTML = ev.rules.map(r => `<button class="rule-chip" data-rule-jump="${esc(r.id)}" type="button"><span><span class="rid">${esc(r.id)}</span><span class="rname">${esc(r.name)}</span></span>${pill(r.state)}</button>`).join('');
+  $$('[data-rule-jump]').forEach(btn => btn.addEventListener('click', () => {
+    setRoute('observe');
+    setTimeout(() => document.getElementById('rule-' + btn.dataset.ruleJump)?.scrollIntoView({behavior:'smooth', block:'center'}), 80);
+  }));
+}
+
+function renderObserve(){
+  const snap = state.snapshot, ev = state.evaluation;
+  if(!snap || !ev) return;
+  const e = snap.energy, dc = snap.datacenter, after = snap.after_hours;
+
+  // ---- 能耗 scope ----
+  $('#scopeGrid').innerHTML = `
+    <div class="scope-card"><div class="label">8F 微模块 · UPS/IT 侧</div><div class="number">${fmt(e.datacenter.total_power_kw,2)}<small>kW</small></div><div class="sub">IT 负载 ${fmt(e.datacenter.it_power_kw,2)} kW · PUE ${fmt(e.datacenter.pue,2)}</div><div class="hint">只覆盖 8F 微模块，不是全园区总能耗。</div></div>
+    <div class="scope-card amber"><div class="label">1F 配电房 · 1P01 进线</div><div class="number">${fmt(e.power_room.p_total_kw,1)}<small>kW</small></div><div class="sub">19:35 快照约 ${fmt(e.power_room.previous_snapshot_kw,1)} kW · 瞬时值在波动</div><div class="hint">91 块表 · ${e.power_room.devices_online}/${e.power_room.devices_total} 在线 · 11 离线多为备用/未命名/电容柜</div></div>
+    <div class="scope-card blue"><div class="label">A 栋 8F · 办公 5 块分表</div><div class="number">${fmt(e.office.corrected_kw,2)}<small>kW</small></div><div class="sub">单位修正后合计 · 原始数值 ${Number(e.office.raw_sum_value).toLocaleString()}</div><div class="hint">接口标 kW，实际按 W 换算；未修正会误读成“12,668kW”。</div></div>`;
+
+  // ---- meter chart ----
+  const m = e.datacenter.meter_24h;
+  $('#meterChart').innerHTML = chartSvg([{values:m.values, color:'#65e4ff', width:2.2}], {width:720,height:220,padT:18,padB:16,padL:2,padR:4});
+  $('#meterStart').textContent = m.times?.[0] || '—';
+  $('#meterEnd').textContent = m.times?.[m.times.length-1] || '—';
+  $('#meterChartSub').textContent = `5 分钟粒度 · ${m.values.length} 点 · 仅 8F UPS/IT 侧`;
+  $('#meterStats').innerHTML = `
+    <div class="chart-stat"><b>${fmt(m.min,2)}</b><span>最低 kW · ${esc(m.min_at)}</span></div>
+    <div class="chart-stat"><b>${fmt(m.avg,2)}</b><span>均值 kW</span></div>
+    <div class="chart-stat"><b>${fmt(m.max,2)}</b><span>最高 kW · ${esc(m.max_at)}</span></div>
+    <div class="chart-stat"><b>${fmt(m.last,2)}</b><span>最新 kW</span></div>`;
+  const maxMeter = Math.max(...e.office.meters.map(x => x.corrected_kw), 1);
+  $('#meterList').innerHTML = e.office.meters.map(x => `<div class="meter-row"><div class="mr-top"><span class="mr-name">${esc(x.name)}</span><span class="mr-val">${fmt(x.corrected_kw,2)} kW</span></div><div class="meter-track"><div class="meter-fill" style="width:${Math.max(4, x.corrected_kw / maxMeter * 100).toFixed(1)}%"></div></div></div>`).join('');
+
+  // ---- after hours ----
+  const a8 = after.a8_do;
+  const onTotal = Number(a8.on || 0), totalDo = Number(a8.total || 0);
+  $('#doCount').innerHTML = `${onTotal}<small> / ${totalDo} 路开启</small>`;
+  const cells = Array.from({length: totalDo}, (_, i) => `<div class="do-cell ${i < onTotal ? 'on' : ''}" title="${i < onTotal ? '开启' : '关闭'}">${String(i+1).padStart(2,'0')}</div>`).join('');
+  const officeCells = Array.from({length: after.office_do.count}, (_, i) => `<div class="do-cell office" title="${esc(after.office_do.names[i] || '办公室 DO')}">办${i+1}</div>`).join('');
+  $('#doGrid').innerHTML = cells + officeCells;
+  $('#sceneChips').innerHTML = a8.scenes.map(s => `<span class="scene-chip">${esc(s.project_name.replace('云谷A栋八楼',''))} <b>${s.switch_on_count}/${s.switch_count}</b></span>`).join('');
+
+  // ---- dc ----
+  $('#dcTemp').innerHTML = `${fmt(dc.cold_temp,1)}<small>℃</small>`;
+  $('#dcFacts').innerHTML = `
+    <div class="dc-fact"><b>${esc(dc.devices_online)}</b><span>8F 设备在线</span></div>
+    <div class="dc-fact"><b>${fmt(dc.humidity,1)}%</b><span>机房湿度</span></div>
+    <div class="dc-fact"><b>${fmt(dc.temp_avg,1)}℃</b><span>14 点平均温度</span></div>
+    <div class="dc-fact"><b>${fmt(dc.temp_range,1)}℃</b><span>温度极差</span></div>`;
+  const t24 = dc.temp_24h;
+  $('#tempChart').innerHTML = chartSvg([{values:t24.front,color:'#65e4ff',width:2},{values:t24.rear,color:'#ffb45c',width:1.8}], {width:720,height:220,padT:18,padB:16,padL:2,padR:4,threshold:27});
+  $('#tempStart').textContent = t24.times?.[0] || '—';
+  $('#tempEnd').textContent = t24.times?.[t24.times.length-1] || '—';
+  const checks = [
+    ['列间空调', `${dc.crac.running} / ${dc.crac.total} 在运`, '回风 27.0–27.1℃ · 出风 23.6–23.7℃；温度稳定，但 0/2 运行需确认策略', dc.crac.running === 0 ? '需要核查' : '未发现规则异常'],
+    ['烟感', `${dc.security.smoke.enabled} / ${dc.security.smoke.total} 启用`, '当前状态：未启用；需确认正式消防覆盖', dc.security.smoke.enabled === 0 ? '需要核查' : '未发现规则异常'],
+    ['前门温感', `${dc.security.temp.enabled} / ${dc.security.temp.total} 启用`, '后门已启用，前门未启用', dc.security.temp.enabled < dc.security.temp.total ? '需要核查' : '未发现规则异常'],
+    ['漏水检测', `${dc.security.leak.enabled} / ${dc.security.leak.total} 启用`, '当前正常，近 30 天无事件', '未发现规则异常'],
+    ['摄像头', `${dc.cameras.total} / ${dc.cameras.total} 报在线`, '流地址在内网，页面显示“正在连接摄像头…”，外部不可看', '数据不足'],
+    ['UPS', `${fmt(dc.ups.load_rate_pct,1)}% 负载`, `${fmt(dc.ups.output_power_kw,2)} kW · 电池 ${fmt(dc.ups.battery_capacity_pct,0)}% · 后备 999min 像占位值`, '需要核查'],
+    ['BMS', `压差 ${dc.bms.delta_mv} mV`, `${dc.bms.groups} 组 ${dc.bms.cells} 节 · SOC ${dc.bms.soc}% · SOH ${dc.bms.soh}%`, '需要核查']
+  ];
+  $('#dcChecks').innerHTML = checks.map(([label, value, sub, st]) => `<div class="dc-check"><div><div class="dc-check-label">${esc(label)} <span class="mono" style="color:#d9edf4;margin-left:8px">${esc(value)}</span></div><div class="dc-check-sub">${esc(sub)}</div></div>${pill(st)}</div>`).join('');
+
+  $('#alarmFacts').innerHTML = `
+    <div class="dc-fact"><b>500</b><span>历史告警</span></div>
+    <div class="dc-fact"><b>1</b><span>当前待确认</span></div>
+    <div class="dc-fact"><b>19</b><span>同一分钟离线</span></div>`;
+
+  // ---- rules ----
+  $('#ruleList').innerHTML = ev.rules.map(r => `<details class="rule-item" id="rule-${esc(r.id)}" ${r.id === 'R05' ? 'open' : ''}>
+    <summary><div class="rule-summary-left"><span class="rule-id">${esc(r.id)}</span><span><span class="rule-name">${esc(r.name)}</span><span class="rule-conclusion">${esc(r.conclusion)}</span></span></div>${pill(r.state)}</summary>
+    <div class="rule-body"><p>${esc(r.conclusion)}</p>
+      <ul class="evidence-list">${r.evidence.map(x => `<li><b>${esc(x.label)}</b><span>${esc(x.value)}</span></li>`).join('')}</ul>
+      <div class="rule-next">下一步：${esc(r.next_check)}</div>
+    </div>
+  </details>`).join('');
+}
+
+function renderAll(){
+  renderHeader();
+  renderHome();
+  renderBrief();
+  renderObserve();
+  setRoute(state.route);
+}
+
+async function loadData(manual=false){
+  const loading = $('#loading');
+  if(manual) loading.classList.add('show');
+  try{
+    let snap, ev, staticMode = false;
+    try{
+      const [snapRes, evalRes] = await Promise.all([
+        fetch('/api/workbench/snapshot', {cache:'no-store'}),
+        fetch('/api/workbench/evaluate', {cache:'no-store'})
+      ]);
+      if(!snapRes.ok || !evalRes.ok) throw new Error('本地 API 返回异常');
+      [snap, ev] = await Promise.all([snapRes.json(), evalRes.json()]);
+    }catch(apiErr){
+      staticMode = true;
+      const [snapRes, evalRes] = await Promise.all([
+        fetch('data/snapshot.json', {cache:'no-store'}),
+        fetch('data/evaluation.json', {cache:'no-store'})
+      ]);
+      if(!snapRes.ok || !evalRes.ok) throw new Error('静态演示数据读取失败');
+      [snap, ev] = await Promise.all([snapRes.json(), evalRes.json()]);
+    }
+    if(!snap.meta || !ev.rules) throw new Error('数据不完整');
+    state.snapshot = snap; state.evaluation = ev; state.staticMode = staticMode;
+    renderAll();
+    if(manual) toast(staticMode ? '已刷新静态演示数据' : '已刷新规则评估');
+  }catch(err){
+    console.error(err);
+    if(!state.snapshot){
+      $('#heroLead').textContent = '无法连接本地规则服务，也未找到静态演示数据。请先运行 server.py，然后刷新本页。';
+      $('#topStateText').innerHTML = pill('数据或服务异常');
+    } else if(manual){
+      toast('刷新失败：' + err.message);
+    }
+  }finally{
+    if(manual) loading.classList.remove('show');
+  }
+}
+
+$$('.tab[data-tab]').forEach(tab => tab.addEventListener('click', () => setRoute(tab.dataset.tab)));
+document.addEventListener('click', (e) => {
+  const jump = e.target.closest('[data-home-jump]');
+  if(jump) setRoute(jump.dataset.homeJump);
+});
+window.addEventListener('hashchange', () => {
+  const r = location.hash.replace('#/','');
+  if(r === 'home' || r === 'brief' || r === 'observe') setRoute(r);
+});
+$('#refreshBtn').addEventListener('click', () => loadData(true));
+$('#refreshRules').addEventListener('click', () => loadData(true));
+$('#copyRules').addEventListener('click', async () => {
+  try{
+    await navigator.clipboard.writeText(JSON.stringify(state.evaluation, null, 2));
+    toast('规则评估 JSON 已复制');
+  }catch(e){
+    toast('复制失败，请检查浏览器权限');
+  }
+});
+
+const initialRoute = location.hash.replace('#/','');
+state.route = (initialRoute === 'brief' || initialRoute === 'observe') ? initialRoute : 'home';
+loadData();
+</script>
+</body>
+</html>
