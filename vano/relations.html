@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关系图谱 · 设备 SNA 与能耗流向 · 李国强工作台</title>
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/relations.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="工作台侧边标识">
+    <div class="rail-mark">UT</div>
+    <div class="rail-word">YUTAI · CHAIRMAN WORKBENCH</div>
+    <div class="rail-bottom"><span class="rail-dot"></span><span>READ ONLY</span></div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brandline">
+        <div class="brand-copy"><b>宇泰高科云谷</b><span>/ 002 李国强工作台</span></div>
+        <nav class="tabs" aria-label="页面切换">
+          <a class="tab tab-link" href="index.html">00 首页</a>
+          <a class="tab tab-link" href="index.html#/brief">01 晨报</a>
+          <a class="tab tab-link" href="index.html#/observe">02 观察台</a>
+          <a class="tab tab-link" href="capability.html">能力画像</a>
+          <a class="tab tab-link" href="explore.html">探索空间</a>
+          <a class="tab tab-link active" href="relations.html">关系图谱</a>
+          <a class="tab tab-link" href="000.html">000 门户</a>
+        </nav>
+      </div>
+      <div class="top-actions">
+        <div class="top-pill readonly"><span class="dot"></span>只读快照</div>
+        <div class="top-pill">逻辑关系 · 非接线图</div>
+      </div>
+    </header>
+
+    <div class="page">
+      <section class="page-hero rel-hero">
+        <a class="back" href="index.html">返回 00 首页</a>
+        <div class="kicker">RELATION ATLAS <span class="slash">/</span> 关系图谱</div>
+        <h1>把设备连起来看，<br><em>把每一度电拆开看。</em></h1>
+        <p class="lead">设备 SNA 与能耗流向，不是两张新仪表盘：它们把快照里的边界、读数、告警与缺测，翻译成能追问的关系。点选任一节点，直接看到它的证据、邻居和还不能下的结论。</p>
+        <div class="meta">
+          <span>28 个关系节点</span>
+          <span>29 条逻辑关系</span>
+          <span class="warm">三套计量边界 · 不直接相加</span>
+        </div>
+        <div class="rel-switch" role="tablist" aria-label="切换关系视图">
+          <button id="btnDevices" type="button" class="on" data-rel-view="devices"><b>01</b>设备关系 SNA</button>
+          <button id="btnEnergy" type="button" data-rel-view="energy"><b>02</b>能耗关系 FLOW</button>
+        </div>
+      </section>
+
+      <!-- ===== 01 设备 SNA ===== -->
+      <section id="view-devices" class="rel-view on">
+        <div class="rel-head">
+          <div>
+            <div class="kicker">DEVICE TOPOLOGY <span class="slash">/</span> 谁在供电，谁在采集，谁在告警</div>
+            <h2>设备不是孤岛，关系才是证据。</h2>
+            <p>节点大小按直接关系数量（度）变化；按边界筛选，或点选节点查看它在供电、采集、告警链条中的位置。</p>
+          </div>
+        </div>
+        <div class="rel-caveat">关系由 PEMS 快照中的供配电、采集、告警字段重建，为逻辑关系示意，不等同于现场物理接线图；带虚线的跨边界关系均标注“待确认”。</div>
+
+        <div class="sna-toolbar">
+          <div class="sna-filters" id="snaFilters">
+            <button type="button" class="on" data-group="all">全部边界</button>
+            <button type="button" data-group="dc"><i style="background:#65e4ff"></i>8F 微模块</button>
+            <button type="button" data-group="power"><i style="background:#ffb45c"></i>1F 配电房</button>
+            <button type="button" data-group="office"><i style="background:#73e2b0"></i>A 栋办公</button>
+            <button type="button" data-group="garden"><i style="background:#b79aff"></i>户外园林</button>
+          </div>
+          <div class="sna-legend">
+            <span><i class="power"></i>供电 / 计量</span>
+            <span><i class="sense"></i>采集监测</span>
+            <span><i class="alarm"></i>告警关联</span>
+            <span><i class="logic"></i>逻辑支撑</span>
+            <span><i class="pending"></i>待确认</span>
+          </div>
+        </div>
+
+        <div class="sna-layout">
+          <div class="panel sna-panel">
+            <div class="sna-wrap">
+              <svg id="snaSvg" viewBox="0 0 980 620" role="img" aria-label="设备关系网络图"></svg>
+            </div>
+            <div class="sna-hint">
+              <span>节点大小 = 度（直接关系数） · 点击节点选中，再点一次取消</span>
+              <span id="snaCount">—</span>
+            </div>
+          </div>
+          <div class="sna-side">
+            <div class="panel sna-readout" id="snaReadout"></div>
+            <div class="panel sna-central">
+              <h4>度中心性 TOP 6 <span>度 / 中心性</span></h4>
+              <div class="central-list" id="centralList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 02 能耗 FLOW ===== -->
+      <section id="view-energy" class="rel-view">
+        <div class="rel-head">
+          <div>
+            <div class="kicker">ENERGY FLOW <span class="slash">/</span> 三套边界，三本账</div>
+            <h2>不把三本账加成一个漂亮数字。</h2>
+            <p>1F 进线、8F 微模块、A 栋办公分表各自独立比例尺；谁和谁可比、哪里不守恒，在图上直接说清。</p>
+          </div>
+        </div>
+        <div class="rel-caveat">三套计量边界不可直接相加；8F 微模块的 PUE 与 UPS 损耗口径不自洽，1F 分路读数和大于进线读数——以下按原始读数展示，不做强行配平。</div>
+
+        <div class="energy-top">
+          <div class="panel energy-panel">
+            <div class="energy-panel-head">
+              <div>
+                <div class="chart-title">能耗流向 · 三个边界分开走</div>
+                <div class="chart-sub">带形宽度按 kW 绘制 · 同一带内同比例尺 · 跨带不比较</div>
+              </div>
+              <span class="pill neutral">3 × 独立比例尺</span>
+            </div>
+            <div class="sankey-wrap">
+              <svg id="sankeySvg" viewBox="0 0 980 500" role="img" aria-label="三个计量边界的能耗流向图"></svg>
+            </div>
+            <div class="sna-hint"><span>每一带是一本独立账；悬停带形可高亮。</span></div>
+          </div>
+
+          <div class="panel energy-panel">
+            <div class="energy-panel-head">
+              <div>
+                <div class="chart-title">8F · PUE 仪表</div>
+                <div class="chart-sub">IT 3.09 kW / 总 5.09 kW</div>
+              </div>
+              <span class="pill review">口径待核</span>
+            </div>
+            <div class="gauge-wrap">
+              <div id="pueGauge"></div>
+              <div class="gauge-breakdown">
+                <div class="gb-row"><span>IT 负载</span><div><i style="width:60.7%"></i></div><b>3.09 kW</b></div>
+                <div class="gb-row"><span>制冷与配套</span><div><i class="warm" style="width:39.3%"></i></div><b>2.00 kW</b></div>
+              </div>
+              <div class="gauge-side">
+                <div class="boundary-row"><span>1F 1P01 进线</span><b>162.4 kW</b></div>
+                <div class="boundary-row amber"><span>8F 微模块</span><b>5.09 kW</b></div>
+                <div class="boundary-row green"><span>A 栋办公（修正后）</span><b>12.67 kW</b></div>
+                <div class="gauge-warn">PUE 1.65 可由 5.09 / 3.09 反推；但 UPS 损耗 4.3 kW、整流效率 15.7% 与总量不能互相解释，需宇泰确认真实口径。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="energy-bottom">
+          <div class="panel energy-panel">
+            <div class="energy-panel-head">
+              <div>
+                <div class="chart-title">8F 微模块 · 24H 功率热力</div>
+                <div class="chart-sub">5 分钟粒度 · 横轴 24 小时，纵轴每小时 12 格</div>
+              </div>
+              <div class="hm-readout" id="heatReadout">读取快照中…</div>
+            </div>
+            <div class="hm-wrap"><div class="heat-map" id="powerHeat"></div></div>
+            <div class="hm-legend">
+              <span class="hm-scale"><i></i>4.16 kW → 6.72 kW</span>
+              <span>每格 5 分钟 · 点击查看读数</span>
+            </div>
+          </div>
+
+          <div class="panel energy-panel">
+            <div class="energy-panel-head">
+              <div>
+                <div class="chart-title">1F 配电房 · 分路读数</div>
+                <div class="chart-sub">按进线 1P01 的 7 个具名分路</div>
+              </div>
+              <span class="pill neutral">1P01 = 162.4 kW</span>
+            </div>
+            <div class="circuit-list" id="circuitList"></div>
+            <div class="circuit-foot"><b>不守恒提示：</b>具名分路合计 <b>225.2 kW</b>，比进线 162.4 kW 高 <b>62.8 kW</b>。另有 11 台离线设备（备用 4 / 电容柜 2 / 未命名 5）。<br>这些读数不能直接相加；需要宇泰确认分路归属、变比与采集口径。</div>
+            <div class="circuit-extra">
+              <div class="ce-head"><span>1P01 瞬时波动 / 13 MIN</span><b>+53.2%</b></div>
+              <div class="ce-stats">
+                <div><span>19:35</span><b>106.0 kW</b></div>
+                <div><span>19:48</span><b>162.4 kW</b></div>
+                <div><span>当前离线</span><b>11 台</b></div>
+              </div>
+              <div class="ce-spark">
+                <svg viewBox="0 0 300 42" role="img" aria-label="1P01 从 19:35 的 106.0 kW 上升到 19:48 的 162.4 kW">
+                  <defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb45c" stop-opacity=".32"/><stop offset="100%" stop-color="#ffb45c" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M8 33 L292 8 L292 42 L8 42 Z" fill="url(#sparkFill)"/>
+                  <path d="M8 33 L292 8" fill="none" stroke="#ffb45c" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="8" cy="33" r="3" fill="#0b1622" stroke="#ffb45c" stroke-width="1.6"/>
+                  <circle cx="292" cy="8" r="3.4" fill="#ffc98a" stroke="#0b1622" stroke-width="1.4"/>
+                  <text x="9" y="41" fill="#6f8b9d" font-family="Bahnschrift,monospace" font-size="7">19:35 · 106.0</text>
+                  <text x="291" y="20" fill="#ffc98a" text-anchor="end" font-family="Bahnschrift,monospace" font-size="7">19:48 · 162.4</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>RELATION ATLAS · 李国强工作台 / 002 李国强工作台</span>
+        <a href="explore.html">继续看：李国强的探索空间 →</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ---------- 设备 SNA 数据：由 PEMS 快照字段重建 ---------- */
+const GROUPS = {
+  dc:    {name:'8F 微模块', color:'#65e4ff', box:[20,25,460,320],  sub:'24/24 在线 · 11,635 点位'},
+  power: {name:'1F 配电房', color:'#ffb45c', box:[500,25,450,320], sub:'91 设备 · 80 在线'},
+  office:{name:'A 栋 8F 办公', color:'#73e2b0', box:[20,365,460,240], sub:'5 块分表 · 单位已校正'},
+  garden:{name:'户外园林', color:'#b79aff', box:[500,365,450,240], sub:'6 路 DO · 9 传感器'}
+};
+const NODES = [
+  {id:'dc_root', label:'8F 微模块', sub:'24/24 在线', group:'dc', kind:'边界', pos:[235,170], r:24, value:'5.09 kW · 24/24 设备', desc:'8F 微模块观察边界：总功率、IT 负载、温度、UPS、列间空调与告警都在这一套账内；不是园区总能耗。', evidence:'快照 summary / datacenter；三套计量口径之一，与 1F 进线、A 栋办公分表不可直接相加。'},
+  {id:'pdm', label:'精密配电 2#', sub:'PF 0.95', group:'dc', kind:'配电', pos:[120,85], r:12, value:'主路 2 · PWR-005', desc:'精密配电 2# 主路 2 的功率因数 0.95，触发 PWR-005“0.95 < 0.95”边界告警，当前重复 162 次。', evidence:'快照 alarms.active：PWR-005，count 162；规则边界疑似 Bug，不应直接呈现为真实故障。'},
+  {id:'alarm', label:'告警规则', sub:'500 条 · 待确认 1', group:'dc', kind:'规则', pos:[235,65], r:12, labelPos:'top', value:'500 条 · 待确认 1', desc:'告警中心保留 500 条历史记录；当前待确认 1 条。列间空调与 PWR-005 都汇总到这里，需要先归并再升级。', evidence:'快照 datacenter.alarms：all 500 / pending 1；PWR-005 重复 162 次；另有 CRAC-002 告警。'},
+  {id:'crac1', label:'列间空调1', sub:'关机', group:'dc', kind:'设备', pos:[375,78], r:12, value:'关机 · 停止', desc:'列间空调 1 当前关机、冷却停止，但冷通道仍维持约 23℃；这组事实需要宇泰确认是策略还是异常。', evidence:'快照 datacenter.crac：running 0 / total 2；alarms CRAC-002 “机组不制冷 / 关机”。'},
+  {id:'crac2', label:'列间空调2', sub:'关机', group:'dc', kind:'设备', pos:[435,158], r:12, value:'关机 · 停止', desc:'列间空调 2 同样关机；0/2 在运与“冷通道 23℃稳定”同时成立，不能直接下结论说制冷正常或异常。', evidence:'快照 datacenter.crac.items[1]；需结合现场策略与烟感启用状态核对。'},
+  {id:'ups', label:'UPS', sub:'0.8 kW · 4.1%', group:'dc', kind:'设备', pos:[85,225], r:12, value:'输出 0.8 kW · 负载率 4.1%', desc:'UPS 当前逆变供电，输出功率 0.8 kW，负载率 4.1%；电池容量 100%，后备时间 999 min 像占位值。', evidence:'快照 datacenter.ups：output_power_kw 0.8 / load_rate_pct 4.1 / backup_time_min 999。'},
+  {id:'bms', label:'电池 BMS', sub:'SOC 100%', group:'dc', kind:'设备', pos:[180,300], r:12, value:'2 组 / 80 cell · SOH 90%', desc:'电池 BMS 显示 2 组 80 节，SOC 100%、SOH 90%，压差 1020mV、温度 16.9℃；可观察电池健康，但不替代正式告警。', evidence:'快照 datacenter.bms：groups 2 / cells 80 / delta_mv 1020 / soh 90。'},
+  {id:'temp', label:'温湿度', sub:'14 只 · 22.8℃', group:'dc', kind:'传感', pos:[300,300], r:12, value:'14 只 · 均温 22.8℃', desc:'14 个温湿度传感器分布在冷/热通道，当前均温 22.8℃、最大 24.4℃、范围 2.5℃；是“温度稳定”的直接证据。', evidence:'快照 datacenter：temp_sensors 14 / temp_avg 22.8 / temp_max 24.4 / temp_range 2.5。'},
+  {id:'envsec', label:'水浸 / 烟感', sub:'烟感 0/2', group:'dc', kind:'安全', pos:[420,290], r:12, value:'水浸 2/2 · 烟感 0/2', desc:'水浸 2/2 启用；烟感 0/2 启用，前门温感也未启用。温度稳定不等于消防配置完整，这是需要宇泰确认的高优先级缺口。', evidence:'快照 datacenter.security：leak 2/2 enabled、smoke 0/2 enabled、temp 1/2 enabled；数据质量 smoke_disabled。'},
+  {id:'cam', label:'摄像头', sub:'3/3 在线', group:'dc', kind:'设备', pos:[345,210], r:10, value:'3/3 在线 · 无外部流', desc:'3 路摄像头均报在线，但流地址为内网，外部不可看；只能确认“在线”，不能确认画面内容。', evidence:'快照 datacenter.cameras：total 3 / online 3 / stream_available false。'},
+
+  {id:'pr_root', label:'1F 1P01 进线', sub:'162.4 kW', group:'power', kind:'边界', pos:[710,170], r:24, value:'162.4 kW · 91 设备', desc:'1F 配电房 1P01 进线，19:48 快照 162.4 kW；19:35 为 106.0 kW，不宜用单点当稳定基线。', evidence:'快照 energy.power_room：p_total_kw 162.4 / previous 106.0 @19:35；91 台设备 80 在线。'},
+  {id:'p1', label:'1P06-1', sub:'90.6 kW', group:'power', kind:'计量', pos:[585,80], r:11, value:'90.6 kW', desc:'1P06-1“#1变#2变联络开关”当前读数 90.6 kW，是具名分路中最高的一条。', evidence:'快照 energy.power_room.named_circuits：1P06-1 / 90.6 kW / online true。'},
+  {id:'p2', label:'2P04-1', sub:'24.2 kW', group:'power', kind:'计量', pos:[790,75], r:11, value:'24.2 kW', desc:'2P04-1 当前标为“备用”，读数 24.2 kW；备用回路仍带负荷，需要确认回路命名与现场一致性。', evidence:'快照 energy.power_room.named_circuits：2P04-1 / 备用 / 24.2 kW。'},
+  {id:'p3', label:'2P04-2', sub:'61.0 kW', group:'power', kind:'计量', pos:[870,150], r:11, value:'61.0 kW', desc:'2P04-2 当前标为“备用”，读数 61.0 kW，是第二条高读数分路；与 2P04-1 一样需要核对命名。', evidence:'快照 energy.power_room.named_circuits：2P04-2 / 备用 / 61.0 kW。'},
+  {id:'p4', label:'3P01', sub:'39.0 kW', group:'power', kind:'计量', pos:[850,245], r:11, value:'39.0 kW', desc:'3P01“#2变低压总开关”读数 39.0 kW。快照中 2P01 也标为“#2变低压总开关”但功率为空，命名重复/空值需核实。', evidence:'快照 energy.power_room.named_circuits：3P01 / 39.0 kW；2P01 / null。'},
+  {id:'p5', label:'3P05-8', sub:'10.4 kW', group:'power', kind:'计量', pos:[685,290], r:11, value:'10.4 kW', desc:'3P05-8 当前“未命名”，读数 10.4 kW；未命名回路带负荷，是数据治理候选。', evidence:'快照 energy.power_room.named_circuits：3P05-8 / 未命名 / 10.4 kW。'},
+  {id:'pr_off', label:'离线设备', sub:'11 台', group:'power', kind:'设备', pos:[565,250], r:11, value:'11 台离线', desc:'1F 配电房 91 台设备中 11 台离线：备用 4、电容柜 2、未命名 5。离线不等于故障，但需要核对台账。', evidence:'快照 energy.power_room.offline_breakdown：备用 4 / 电容柜 2 / 未命名 5。'},
+
+  {id:'of_root', label:'A 栋办公', sub:'12.67 kW', group:'office', kind:'边界', pos:[205,485], r:22, value:'12.67 kW · 5 块分表', desc:'A 栋 8F 5 块办公分表，接口原值 12,668 标成 kW，按 W 修正后为 12.668 kW；5 块表之和严格等于该值。', evidence:'快照 energy.office：corrected_kw 12.668；unit_issue true；meters 5 条。'},
+  {id:'m1', label:'1# 弱电井', sub:'1.92 kW', group:'office', kind:'计量', pos:[75,420], r:10, value:'1.92 kW', desc:'1# 电能表（弱电井）修正后 1.92 kW，PF 0.65，累计电量 3,989.2 kWh。', evidence:'快照 energy.office.meters[0]：raw 1920 W / corrected 1.92 kW。'},
+  {id:'m2', label:'2# 弱电井', sub:'0.48 kW', group:'office', kind:'计量', pos:[165,400], r:10, value:'0.48 kW', desc:'2# 电能表（弱电井）修正后 0.476 kW，PF 0.56，是 5 块表中负荷最低的一块。', evidence:'快照 energy.office.meters[1]：raw 476 W / corrected 0.476 kW。'},
+  {id:'m3', label:'3# 弱电井', sub:'3.97 kW', group:'office', kind:'计量', pos:[285,410], r:10, value:'3.97 kW', desc:'3# 电能表（弱电井）修正后 3.972 kW，PF 0.74，累计电量 8,542.8 kWh。', evidence:'快照 energy.office.meters[2]：raw 3972 W / corrected 3.972 kW。'},
+  {id:'m4', label:'4# 数据机房', sub:'4.98 kW', group:'office', kind:'计量', pos:[415,455], r:11, value:'4.98 kW', desc:'4# 电能表（数据机房）修正后 4.976 kW，与 8F 微模块总功率 5.09 kW 接近，但两个口径是否同一计量尚未确认。', evidence:'快照 energy.office.meters[3]：raw 4976 W / corrected 4.976 kW；与 8F 5.09 kW 是否同一表计待核。'},
+  {id:'m5', label:'5# 设备房', sub:'1.32 kW', group:'office', kind:'计量', pos:[395,545], r:10, value:'1.32 kW', desc:'5# 电能表（设备房）修正后 1.324 kW，PF 0.77，累计电量 3,047.6 kWh。', evidence:'快照 energy.office.meters[4]：raw 1324 W / corrected 1.324 kW。'},
+  {id:'oenv', label:'办公环境', sub:'18 只 · 17.5℃', group:'office', kind:'传感', pos:[270,565], r:10, value:'18 只 · 湿度 69.9%', desc:'办公区 18 个温湿度屏：温度均 17.53℃、湿度均 69.91%，与 8F 微模块冷通道（23℃ / 53.3%）不是同一环境。', evidence:'快照 after_hours.office_env：sensor_count 18 / temp_avg 17.53 / hum_avg 69.91。'},
+  {id:'access', label:'门禁 / 照明', sub:'无数据', group:'office', kind:'缺口', pos:[95,540], r:10, value:'无数据', desc:'PEMS 没有办公区门禁与办公照明回路；无法判断“办公室是否关灯/有人”。这是观察边界，不是异常。', evidence:'快照 after_hours.office_access / office_lighting available false；5 路办公 DO 为备用与告警提示。'},
+
+  {id:'garden', label:'户外园林', sub:'0 / 6 开启', group:'garden', kind:'边界', pos:[660,470], r:18, value:'6 路 DO · 9 只传感', desc:'户外园林 6 路 DO 当前 0 路开启，9 个传感器在线；这是一个独立的园区边界，不并入 8F 或办公。', evidence:'快照 after_hours.outdoor_garden：do_count 6 / on 0 / sensor_count 9。'},
+  {id:'g_sensor', label:'环境传感', sub:'9 只', group:'garden', kind:'传感', pos:[570,555], r:10, value:'9 个传感点', desc:'户外园林 9 个环境传感点，当前无开启回路；数据只用于环境观察，不控制。', evidence:'快照 after_hours.outdoor_garden.sensor_count 9。'},
+  {id:'g_do', label:'回路 DO', sub:'6 路', group:'garden', kind:'控制', pos:[770,520], r:10, value:'6 路 DO · 0 开启', desc:'户外园林 6 路 DO 全部关闭；属于程序负载/策略范围，不能直接当作“忘关”异常。', evidence:'快照 after_hours.outdoor_garden：do_count 6 / on 0。'}
+];
+const EDGES = [
+  ['dc_root','pdm','power'],['dc_root','ups','power'],['ups','bms','power'],
+  ['dc_root','crac1','power'],['dc_root','crac2','power'],['dc_root','temp','sense'],
+  ['dc_root','envsec','sense'],['dc_root','cam','sense'],['dc_root','alarm','alarm'],
+  ['pdm','alarm','alarm'],['crac1','alarm','alarm'],['crac2','alarm','alarm'],
+  ['pr_root','p1','power'],['pr_root','p2','power'],['pr_root','p3','power'],['pr_root','p4','power'],['pr_root','p5','power'],['pr_root','pr_off','logic'],
+  ['of_root','m1','power'],['of_root','m2','power'],['of_root','m3','power'],['of_root','m4','power'],['of_root','m5','power'],['of_root','oenv','sense'],['of_root','access','pending'],
+  ['garden','g_sensor','sense'],['garden','g_do','power'],
+  ['pr_root','dc_root','pending'],['m4','dc_root','pending']
+];
+const EK = {
+  power:{label:'供电/计量', color:'#ffb45c'},
+  sense:{label:'采集监测', color:'#65e4ff'},
+  alarm:{label:'告警关联', color:'#ff6f91'},
+  logic:{label:'逻辑支撑', color:'#8fa8ff'},
+  pending:{label:'待确认', color:'#8ba6b8'}
+};
+const NODE_BY_ID = Object.fromEntries(NODES.map(n => [n.id, n]));
+const NEIGHBORS = Object.fromEntries(NODES.map(n => [n.id, []]));
+EDGES.forEach(([a,b,k]) => { NEIGHBORS[a].push({id:b, kind:k}); NEIGHBORS[b].push({id:a, kind:k}); });
+const DEG = Object.fromEntries(NODES.map(n => [n.id, NEIGHBORS[n.id].length]));
+
+let snaFilter = 'all';
+let snaSel = null;
+
+function edgePath(a, b){
+  const x1=a.pos[0], y1=a.pos[1], x2=b.pos[0], y2=b.pos[1];
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+  const mx=(x1+x2)/2 - dy/len*10, my=(y1+y2)/2 + dx/len*10;
+  return `M${x1},${y1} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2},${y2}`;
+}
+
+function buildSna(){
+  const svg = $('#snaSvg');
+  if(!svg) return;
+  const clusters = Object.entries(GROUPS).map(([key,g]) => {
+    const [x,y,w,h] = g.box;
+    return `<g class="sna-cluster" data-cluster="${key}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${g.color}" fill-opacity=".028" stroke="${g.color}" stroke-opacity=".18" stroke-dasharray="3 6"/>
+      <text class="ct" x="${x+14}" y="${y+21}" fill="${g.color}" fill-opacity=".85">${esc(g.name)}</text>
+      <text x="${x+14}" y="${y+34}" fill="#648293">${esc(g.sub)}</text>
+    </g>`;
+  }).join('');
+  const edges = EDGES.map(([a,b,k],i) => {
+    const A=NODE_BY_ID[a], B=NODE_BY_ID[b], col=EK[k].color;
+    const d=edgePath(A,B);
+    const dash = k==='pending' ? ' stroke-dasharray="4 5"' : '';
+    return `<g class="sna-edge" data-source="${a}" data-target="${b}" data-kind="${k}" data-edge="${i}">
+      <path class="edge-base" d="${d}" stroke="${col}" stroke-opacity=".34"${dash}/>
+      <path class="edge-flow" d="${d}" stroke="${col}" stroke-opacity=".72"${k==='pending'?' opacity=".28"':''}/>
+    </g>`;
+  }).join('');
+  const nodes = NODES.map(n => {
+    const g=GROUPS[n.group], root = n.r >= 17;
+    const top = n.labelPos === 'top';
+    const ly = top ? n.pos[1]-n.r-17 : n.pos[1]+n.r+15;
+    const sy = top ? n.pos[1]-n.r-6 : n.pos[1]+n.r+27;
+    return `<g class="sna-node${root?' root':''}" data-id="${n.id}" style="color:${g.color}" tabindex="0" role="button" aria-label="${esc(n.label)}">
+      ${root ? `<circle class="pulse" cx="${n.pos[0]}" cy="${n.pos[1]}" r="${n.r+9}" fill="none" stroke="${g.color}" stroke-opacity=".35" stroke-dasharray="2 5"/>` : ''}
+      <circle class="halo" cx="${n.pos[0]}" cy="${n.pos[1]}" r="${n.r+8}"/>
+      <circle class="ring" cx="${n.pos[0]}" cy="${n.pos[1]}" r="${n.r+4}" stroke="${g.color}"/>
+      <circle class="core" cx="${n.pos[0]}" cy="${n.pos[1]}" r="${n.r}" fill="${g.color}" fill-opacity=".16" stroke="${g.color}" stroke-width="${root?2.2:1.5}"/>
+      <circle cx="${n.pos[0]}" cy="${n.pos[1]}" r="${root?3.4:2.3}" fill="${g.color}"/>
+      <text class="lbl" x="${n.pos[0]}" y="${ly}">${esc(n.label)}</text>
+      <text class="lbl-sub" x="${n.pos[0]}" y="${sy}">${esc(n.sub)}</text>
+    </g>`;
+  }).join('');
+  svg.innerHTML = `<defs>
+      <pattern id="snaGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(125,178,208,.07)" stroke-width=".7"/></pattern>
+    </defs>
+    <rect width="980" height="620" fill="url(#snaGrid)"/>
+    ${clusters}${edges}${nodes}`;
+  $$('.sna-node', svg).forEach(el => {
+    el.addEventListener('click', () => selectSna(el.dataset.id));
+    el.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectSna(el.dataset.id); } });
+  });
+  buildCentral();
+  applySna();
+}
+
+function buildCentral(){
+  const list = $('#centralList'); if(!list) return;
+  const sorted = [...NODES].sort((a,b) => DEG[b.id]-DEG[a.id] || NODES.indexOf(a)-NODES.indexOf(b)).slice(0,6);
+  list.innerHTML = sorted.map((n,i) => `<button class="central-row" type="button" data-central="${n.id}">
+    <span class="cr-no">0${i+1}</span>
+    <span class="cr-name">${esc(n.label)}</span>
+    <span class="cr-deg">${DEG[n.id]}</span>
+    <span class="cr-c">${(DEG[n.id]/(NODES.length-1)*100).toFixed(1)}%</span>
+  </button>`).join('');
+  $$('.central-row', list).forEach(b => b.addEventListener('click', () => selectSna(b.dataset.central)));
+}
+
+function selectSna(id){
+  snaSel = snaSel === id ? null : id;
+  applySna();
+}
+
+function setSnaFilter(g){
+  snaFilter = g; snaSel = null;
+  $$('#snaFilters button').forEach(b => b.classList.toggle('on', b.dataset.group === g));
+  applySna();
+}
+
+function applySna(){
+  const sel = snaSel;
+  const neighborIds = sel ? new Set(NEIGHBORS[sel].map(x => x.id)) : null;
+  if(sel) neighborIds.add(sel);
+  $$('.sna-node').forEach(el => {
+    const n = NODE_BY_ID[el.dataset.id];
+    let dim = snaFilter !== 'all' && n.group !== snaFilter;
+    let on = false;
+    if(sel){
+      if(!neighborIds.has(n.id)) dim = true;
+      on = n.id === sel || (neighborIds.has(n.id) && n.id !== sel);
+    }
+    el.classList.toggle('dim', dim);
+    el.classList.toggle('on', on);
+  });
+  $$('.sna-edge').forEach(el => {
+    const a = NODE_BY_ID[el.dataset.source], b = NODE_BY_ID[el.dataset.target];
+    let dim = snaFilter !== 'all' && (a.group !== snaFilter || b.group !== snaFilter);
+    let on = false;
+    if(sel){
+      const adj = (el.dataset.source === sel || el.dataset.target === sel);
+      if(!adj) dim = true;
+      on = adj;
+    }
+    el.classList.toggle('dim', dim);
+    el.classList.toggle('on', on);
+  });
+  $$('#centralList .central-row').forEach(b => b.classList.toggle('on', b.dataset.central === sel));
+  const count = $('#snaCount');
+  if(count){
+    if(snaFilter === 'all' && !sel) count.textContent = `${NODES.length} 个节点 · ${EDGES.length} 条逻辑关系`;
+    else if(snaFilter !== 'all' && !sel){
+      const inGroup = NODES.filter(n => n.group === snaFilter).length;
+      const inEdges = EDGES.filter(([a,b]) => NODE_BY_ID[a].group === snaFilter && NODE_BY_ID[b].group === snaFilter).length;
+      count.textContent = `${inGroup} 个节点 · ${inEdges} 条组内关系`;
+    } else count.textContent = `已选：${NODE_BY_ID[sel].label} · ${DEG[sel]} 条直接关系`;
+  }
+  renderReadout(sel);
+}
+
+function renderReadout(id){
+  const box = $('#snaReadout'); if(!box) return;
+  if(!id){
+    box.innerHTML = `<div class="sr-kicker">RELATION READOUT <span>/</span> 点选节点</div>
+      <div class="sr-badge"><i style="background:#65e4ff"></i>4 套观察边界 · 28 个节点</div>
+      <h3>关系，是把读数变成证据的中间层。</h3>
+      <div class="sr-val">度中心性最高：8F 微模块 · 10 条</div>
+      <p>先按边界筛选，再点选任一节点：右侧会列出它的直接邻居、关系类型和对应的快照证据。跨边界虚线只表示“待确认”，不当作事实。</p>
+      <div class="sr-evidence">口径：PEMS 只读快照 2026-12-23 19:48:38。关系为逻辑重建，不是现场接线图。</div>`;
+    return;
+  }
+  const n = NODE_BY_ID[id], g = GROUPS[n.group];
+  const nbs = NEIGHBORS[id].map(x => {
+    const t = NODE_BY_ID[x.id];
+    return `<button class="sr-chip" type="button" data-node-link="${t.id}">${esc(t.label)}<i>${esc(EK[x.kind].label)}</i></button>`;
+  }).join('');
+  box.innerHTML = `<div class="sr-kicker">RELATION READOUT <span>/</span> ${esc(g.name)}</div>
+    <div class="sr-badge"><i style="background:${g.color}"></i>${esc(n.kind)} · 度 ${DEG[id]} · 中心性 ${(DEG[id]/(NODES.length-1)*100).toFixed(1)}%</div>
+    <h3>${esc(n.label)}</h3>
+    <div class="sr-val">${esc(n.value)}</div>
+    <p>${esc(n.desc)}</p>
+    <div class="sr-chips">${nbs}</div>
+    <div class="sr-evidence">证据：${esc(n.evidence)}</div>`;
+  $$('[data-node-link]', box).forEach(b => b.addEventListener('click', () => selectSna(b.dataset.nodeLink)));
+}
+
+$('#snaFilters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-group]'); if(b) setSnaFilter(b.dataset.group);
+});
+
+/* ---------- 能耗流向 ---------- */
+function ribbonPath(x1, ya, yb, x2, yc, yd){
+  const mx=(x1+x2)/2;
+  return `M${x1},${ya} C${mx},${ya} ${mx},${yc} ${x2},${yc} L${x2},${yd} C${mx},${yd} ${mx},${yb} ${x1},${yb} Z`;
+}
+
+function renderSankey(){
+  const svg = $('#sankeySvg'); if(!svg) return;
+  const lanes = [
+    {
+      id:'l1', color:'#ffb45c', titleY:28, title:'01 / 1F 配电房 · 1P01 进线', rootX:40, rootW:12, rootY:62, rootH:58,
+      rootLabel:'1F 1P01 进线', rootVal:'162.4 kW', rootLabelY:50,
+      branches:[
+        {name:'1P06-1 联络', val:90.6},
+        {name:'2P04-2 备用', val:61.0},
+        {name:'3P01 总开关', val:39.0},
+        {name:'2P04-1 备用', val:24.2},
+        {name:'3P05-8 未命名', val:10.4}
+      ],
+      branchX:808, branchW:12, startY:52, gap:7, scaleVal:162.4, scaleH:44, minH:4,
+      note:'分路读数合计 225.2 kW > 进线 162.4 kW；不守恒，仅作关系展示。', noteY:158
+    },
+    {
+      id:'l2', color:'#65e4ff', titleY:186, title:'02 / 8F 微模块 · 总功率', rootX:40, rootW:12, rootY:220, rootH:58,
+      rootLabel:'8F 微模块', rootVal:'5.09 kW', rootLabelY:208,
+      branches:[
+        {name:'IT 负载 · 60.7%', val:3.09},
+        {name:'制冷与配套（反算）', val:2.00}
+      ],
+      branchX:808, branchW:12, startY:214, gap:16, scaleVal:5.09, scaleH:58, minH:4,
+      note:'PUE 1.65；UPS 损耗 4.3 kW 与 5.09 kW 总功率口径不自洽，需核实。', noteY:306
+    },
+    {
+      id:'l3', color:'#73e2b0', titleY:340, title:'03 / A 栋 8F 办公 · 5 块分表（单位修正后）', rootX:40, rootW:12, rootY:374, rootH:58,
+      rootLabel:'A 栋办公', rootVal:'12.67 kW', rootLabelY:362,
+      branches:[
+        {name:'4# 数据机房', val:4.976},
+        {name:'3# 弱电井', val:3.972},
+        {name:'1# 弱电井', val:1.92},
+        {name:'5# 设备房', val:1.324},
+        {name:'2# 弱电井', val:0.476}
+      ],
+      branchX:808, branchW:12, startY:352, gap:7, scaleVal:12.668, scaleH:58, minH:4,
+      note:'5 块分表修正后合计 12.67 kW；与 8F 微模块是否同一计量待宇泰确认。', noteY:474
+    }
+  ];
+  let html = `<defs>
+    <pattern id="skGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(125,178,208,.05)" stroke-width=".7"/></pattern>
+    <linearGradient id="skg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffb45c" stop-opacity=".16"/><stop offset="100%" stop-color="#ffb45c" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="skg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#65e4ff" stop-opacity=".14"/><stop offset="100%" stop-color="#65e4ff" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="skg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#73e2b0" stop-opacity=".14"/><stop offset="100%" stop-color="#73e2b0" stop-opacity=".58"/></linearGradient>
+  </defs>
+  <rect width="980" height="500" fill="url(#skGrid)"/>`;
+  lanes.forEach((lane, li) => {
+    const grad = `skg${li+1}`;
+    const total = lane.branches.reduce((s,b) => s+b.val, 0);
+    let cursor = lane.startY;
+    let rootCursor = lane.rootY;
+    const items = lane.branches.map((b, bi) => {
+      const h = Math.max(lane.minH, b.val / lane.scaleVal * lane.scaleH);
+      const cy = cursor + h/2;
+      const rootH = b.val / total * lane.rootH;
+      const rya = rootCursor, ryb = rootCursor + rootH;
+      rootCursor += rootH;
+      const d = ribbonPath(lane.rootX + lane.rootW, rya, ryb, lane.branchX, cursor, cursor + h);
+      const item = `<g class="sk-item">
+        <path class="sk-ribbon" d="${d}" fill="url(#${grad})"/>
+        <rect x="${lane.branchX}" y="${cursor.toFixed(1)}" width="${lane.branchW}" height="${h.toFixed(1)}" rx="3" fill="${lane.color}"/>
+        <text class="sk-label" x="${lane.branchX + lane.branchW + 10}" y="${(cy+3.2).toFixed(1)}">${esc(b.name)}</text>
+        <text class="sk-val" x="972" y="${(cy+3.2).toFixed(1)}" text-anchor="end">${b.val < 10 ? b.val.toFixed(2) : b.val.toFixed(1)} kW</text>
+      </g>`;
+      cursor += h + lane.gap;
+      return item;
+    }).join('');
+    html += `<g class="sankey-lane">
+      <text class="sk-title" x="18" y="${lane.titleY}">${esc(lane.title)}</text>
+      <line x1="18" y1="${lane.titleY+9}" x2="962" y2="${lane.titleY+9}" stroke="rgba(125,178,208,.10)" stroke-width="1"/>
+      <text class="sk-root-label" x="${lane.rootX}" y="${lane.rootLabelY}">${esc(lane.rootLabel)}</text>
+      <text class="sk-root-val" x="${lane.rootX + 118}" y="${lane.rootLabelY}">${esc(lane.rootVal)}</text>
+      ${items}
+      <rect x="${lane.rootX}" y="${lane.rootY}" width="${lane.rootW}" height="${lane.rootH}" rx="4" fill="${lane.color}"/>
+      <text class="sk-note" x="${lane.rootX}" y="${lane.noteY}">${esc(lane.note)}</text>
+      ${li < lanes.length-1 ? `<line x1="18" y1="${lane.noteY+14}" x2="962" y2="${lane.noteY+14}" stroke="rgba(125,178,208,.08)" stroke-dasharray="2 6"/>` : ''}
+    </g>`;
+  });
+  svg.innerHTML = html;
+}
+
+function renderGauge(){
+  const host = $('#pueGauge'); if(!host) return;
+  const v = 1.65, min = 1.0, max = 2.5, frac = Math.min(1, Math.max(0, (v-min)/(max-min)));
+  const cx = 120, cy = 118, r = 92;
+  const ticks = [0, .333, .667, 1].map((t,i) => {
+    const a = Math.PI * t;
+    const x1 = cx - (r-9)*Math.cos(a), y1 = cy - (r-9)*Math.sin(a);
+    const x2 = cx - (r+6)*Math.cos(a), y2 = cy - (r+6)*Math.sin(a);
+    const lx = cx - (r+20)*Math.cos(a), ly = cy - (r+20)*Math.sin(a) + 3;
+    const vals = ['1.0','1.5','2.0','2.5'];
+    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(125,178,208,.32)" stroke-width="1"/>
+      <text class="g-mark" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${vals[i]}</text>`;
+  }).join('');
+  const a = Math.PI * frac;
+  const dotX = cx - r*Math.cos(a), dotY = cy - r*Math.sin(a);
+  host.innerHTML = `<svg class="gauge-svg" viewBox="0 0 240 152" role="img" aria-label="PUE 1.65，范围 1.0 到 2.5">
+    <defs><linearGradient id="pueGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#65e4ff"/><stop offset="68%" stop-color="#bfeeff"/><stop offset="100%" stop-color="#ffb45c"/></linearGradient></defs>
+    <path class="g-bg" d="M 28 118 A 92 92 0 0 1 212 118"/>
+    <path class="g-val" d="M 28 118 A 92 92 0 0 1 212 118" pathLength="100" stroke-dasharray="${(frac*100).toFixed(1)} 100"/>
+    ${ticks}
+    <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="4.2" fill="#f0fbff" stroke="#07111b" stroke-width="2"/>
+    <text class="g-num" x="120" y="108" text-anchor="middle">${v.toFixed(2)}</text>
+    <text class="g-unit" x="120" y="130" text-anchor="middle">PUE · 8F 微模块</text>
+  </svg>`;
+}
+
+function heatColor(v, min, max){
+  const t = Math.max(0, Math.min(1, (v-min)/(max-min)));
+  const stops = [
+    [12, 42, 62],
+    [18, 96, 128],
+    [26, 167, 201],
+    [101, 228, 255],
+    [255, 180, 92]
+  ];
+  const p = t * (stops.length - 1);
+  const i = Math.floor(p), j = Math.min(stops.length-1, i+1), f = p - i;
+  const c = stops[i].map((c0,k) => Math.round(c0 + (stops[j][k]-c0)*f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function renderHeat(values, times){
+  const host = $('#powerHeat'); if(!host) return;
+  const min = Math.min(...values), max = Math.max(...values);
+  const vals = [];
+  values.forEach((v,i) => {
+    const t = times[i] || '';
+    const [hh, mm] = t.split(':').map(Number);
+    if(Number.isFinite(hh) && Number.isFinite(mm)) vals.push({h:hh, m:Math.floor(mm/5), v:Number(v), t});
+  });
+  const cell = 11, gap = 2.4, x0 = 30, y0 = 22;
+  const w = x0 + 24*(cell+gap) + 6, h = y0 + 12*(cell+gap) + 14;
+  let cells = '';
+  vals.forEach((p, i) => {
+    const x = x0 + p.h*(cell+gap), y = y0 + p.m*(cell+gap);
+    const col = heatColor(p.v, min, max);
+    const delay = ((p.h*12 + p.m) * 0.55).toFixed(0);
+    cells += `<rect class="hm-cell" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.2" fill="${col}" data-t="${p.t}" data-v="${p.v}" style="animation-delay:${delay}ms"/>`;
+  });
+  let axisX = '';
+  [0,3,6,9,12,15,18,21,23].forEach(h => {
+    axisX += `<text class="hm-axis" x="${x0 + h*(cell+gap) + cell/2}" y="${y0 + 12*(cell+gap) + 12}" text-anchor="middle">${String(h).padStart(2,'0')}</text>`;
+  });
+  let axisY = '';
+  [[0,':00'],[3,':15'],[6,':30'],[9,':45']].forEach(([m,lbl]) => {
+    axisY += `<text class="hm-axis" x="${x0-5}" y="${y0 + m*(cell+gap) + cell}" text-anchor="end">${lbl}</text>`;
+  });
+  host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="24 小时功率热力图">${cells}${axisX}${axisY}</svg>`;
+  const read = $('#heatReadout');
+  const upd = (t, v) => { if(read) read.innerHTML = `巡检读数 <b>${esc(t)}</b> · <b>${Number(v).toFixed(2)} kW</b>`; };
+  const last = vals[vals.length-1];
+  if(last) upd(last.t, last.v);
+  $$('rect.hm-cell', host).forEach(r => {
+    r.addEventListener('mouseenter', () => upd(r.dataset.t, r.dataset.v));
+    r.addEventListener('click', () => upd(r.dataset.t, r.dataset.v));
+  });
+}
+
+const CIRCUITS = [
+  {name:'1P06-1 联络', val:90.6},
+  {name:'2P04-2 备用', val:61.0},
+  {name:'3P01 #2变总开关', val:39.0},
+  {name:'2P04-1 备用', val:24.2},
+  {name:'3P05-8 未命名', val:10.4}
+];
+function renderCircuits(){
+  const host = $('#circuitList'); if(!host) return;
+  const max = 90.6, total = CIRCUITS.reduce((s,c) => s+c.val, 0);
+  const fmt = v => v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  host.innerHTML = CIRCUITS.map(c => `<div class="circuit-row">
+    <span class="cname">${esc(c.name)}</span>
+    <span class="ctrack"><i style="width:${(c.val/max*100).toFixed(1)}%"></i></span>
+    <b>${fmt(c.val)} kW</b>
+  </div>`).join('') + `<div class="circuit-row" style="margin-top:2px;padding-top:8px;border-top:1px dashed var(--line)">
+    <span class="cname" style="color:#ffc98a">分路合计 / 进线</span>
+    <span class="ctrack"><i style="width:100%;background:repeating-linear-gradient(90deg,rgba(255,180,92,.35) 0 5px,transparent 5px 9px);box-shadow:none"></i></span>
+    <b>${total.toFixed(1)} / 162.4</b>
+  </div>`;
+}
+
+function setView(v){
+  const energy = v === 'energy';
+  $$('.rel-view').forEach(x => x.classList.toggle('on', x.id === (energy ? 'view-energy' : 'view-devices')));
+  $$('.rel-switch button').forEach(b => b.classList.toggle('on', b.dataset.relView === (energy ? 'energy' : 'devices')));
+  if(location.hash !== (energy ? '#energy' : '#devices')) history.replaceState(null, '', energy ? '#energy' : '#devices');
+}
+$$('.rel-switch button').forEach(b => b.addEventListener('click', () => setView(b.dataset.relView)));
+window.addEventListener('hashchange', () => setView(location.hash === '#energy' ? 'energy' : 'devices'));
+
+/* ---------- 初始化 ---------- */
+buildSna();
+renderSankey();
+renderGauge();
+renderCircuits();
+setView(location.hash === '#energy' ? 'energy' : 'devices');
+fetch('data/snapshot.json', {cache:'no-store'})
+  .then(r => r.text())
+  .then(txt => JSON.parse(txt.replace(/^\uFEFF/, '')))
+  .then(d => {
+    const m = d?.energy?.datacenter?.meter_24h;
+    if(m && Array.isArray(m.values) && Array.isArray(m.times)) renderHeat(m.values, m.times);
+    else $('#heatReadout').textContent = '快照缺少 meter_24h';
+  })
+  .catch(err => { const r = $('#heatReadout'); if(r) r.textContent = '无法读取 meter_24h 快照'; console.warn(err); });
+</script>
+</body>
+</html>

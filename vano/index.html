@@ -949,6 +949,59 @@ button{font:inherit;cursor:pointer}
 }
 @media (max-width:980px){.home-viz{grid-template-columns:1fr}.hv-chart{height:150px}}
 @media (max-width:560px){.hv-card{padding:16px 15px 12px}.hv-chart{height:128px}.hv-val{font-size:21px}}
+
+/* ===== 05 运行环境 · 算力设备 ===== */
+.compute-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;align-items:stretch}
+.compute-main{display:flex;flex-direction:column;gap:16px}
+.compute-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.compute-head h3{margin:8px 0 4px;font-size:26px;letter-spacing:-.02em}
+.compute-head h3 small{font:500 11px var(--mono);color:var(--cyan);letter-spacing:.08em;margin-left:6px}
+.compute-head p{margin:0;color:#88a1b0;font-size:12px}
+.compute-vram{padding:14px 16px;border:1px solid rgba(125,205,235,.13);border-radius:14px;background:rgba(7,19,31,.5)}
+.cv-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}
+.cv-top span{font:500 10px var(--mono);letter-spacing:.1em;color:#6f8da0}
+.cv-top b{font:600 24px Bahnschrift,monospace;color:#e8f6fd}
+.cv-top b small{font-size:11px;color:#7f9eb1;margin-left:2px}
+.cv-bar{display:flex;height:12px;border-radius:99px;background:rgba(125,178,208,.12);overflow:hidden;position:relative}
+.cv-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb45c,#ff8a55);box-shadow:0 0 16px rgba(255,180,92,.35)}
+.cv-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:9px;font-size:10px;color:#7f9aad}
+.cv-legend span{display:flex;align-items:center;gap:6px}
+.cv-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.cv-legend .used{background:#ffb45c}.cv-legend .free{background:#65e4ff}
+.compute-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
+.compute-specs>div{padding:10px 11px;border:1px solid rgba(125,178,208,.1);border-radius:12px;background:rgba(7,17,28,.5);min-width:0}
+.compute-specs span{display:block;font-size:9px;color:#6f8b9d;letter-spacing:.06em;margin-bottom:5px}
+.compute-specs b{display:block;font:600 12px var(--mono);color:#d6e8f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compute-specs b.warm{color:#ffc98a}
+.compute-side{display:flex;flex-direction:column;gap:16px}
+.compute-verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cv-col h4{margin:0 0 8px;font-size:12px;display:flex;align-items:center;gap:7px}
+.cv-col h4 i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.cv-col.ok h4 i{background:#65e4ff;box-shadow:0 0 9px rgba(101,228,255,.7)}
+.cv-col.no h4 i{background:#ff6f91;box-shadow:0 0 9px rgba(255,111,145,.55)}
+.cv-col ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cv-col li{font-size:10.5px;line-height:1.45;color:#9db4c3;padding:7px 9px;border-radius:9px;border:1px solid rgba(125,178,208,.09);background:rgba(7,17,28,.46)}
+.cv-col.ok li{border-left:2px solid rgba(101,228,255,.55)}
+.cv-col.no li{border-left:2px solid rgba(255,111,145,.45)}
+.thresh-chart{padding:13px 14px;border:1px solid rgba(125,178,208,.1);border-radius:14px;background:rgba(7,17,28,.46);margin-top:auto}
+.tc-head{display:flex;justify-content:space-between;font:500 9px var(--mono);letter-spacing:.06em;color:#6f8b9d;margin-bottom:10px}
+.tc-head span:last-child{color:#65e4ff}
+.tc-row{display:grid;grid-template-columns:96px 1fr 50px;align-items:center;gap:8px;margin-bottom:9px}
+.tc-row>span{font-size:9.5px;color:#8aa3b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-row>b{font:600 10px var(--mono);color:#d7e8f3;text-align:right}
+.tc-track{position:relative;height:9px;border-radius:4px;background:rgba(125,178,208,.1);overflow:hidden}
+.tc-track i{position:absolute;top:0;height:100%;border-radius:4px}
+.tc-track i.avail{left:0;background:linear-gradient(90deg,#2c9fc5,#65e4ff);box-shadow:0 0 10px rgba(101,228,255,.35)}
+.tc-track i.req{background:linear-gradient(90deg,rgba(255,180,92,.55),rgba(255,180,92,.22));border-left:1px solid #ffb45c}
+.tc-track i.req.warm{background:linear-gradient(90deg,rgba(255,111,145,.6),rgba(255,111,145,.22));border-left-color:#ff6f91}
+.tc-track .tc-cut{position:absolute;top:0;bottom:0;left:11.7%;width:1px;background:rgba(101,228,255,.7);z-index:2}
+.tc-axis{display:flex;justify-content:space-between;margin:2px 58px 0 104px;font:500 8px var(--mono);color:#5e7b8e}
+.compute-note{display:flex;align-items:center;gap:14px;margin-top:14px;padding:13px 16px;border:1px solid rgba(255,180,92,.2);border-radius:14px;background:linear-gradient(90deg,rgba(255,180,92,.08),rgba(7,17,28,.35))}
+.compute-note>span:first-child{font:600 10px var(--mono);letter-spacing:.1em;color:#ffb45c;flex:none}
+.compute-note p{margin:0;flex:1;font-size:11.5px;line-height:1.6;color:#b8cbd7}
+.compute-note .pill{flex:none}
+@media(max-width:900px){.compute-layout{grid-template-columns:1fr}.compute-specs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.compute-verdict{grid-template-columns:1fr}.compute-head{display:block}.compute-head .pill{display:inline-block;margin-top:10px}.compute-note{display:block}.compute-note p{margin:7px 0 10px}.tc-row{grid-template-columns:82px 1fr 44px}}
 </style>
 </head>
 <body>
@@ -969,6 +1022,7 @@ button{font:inherit;cursor:pointer}
           <button class="tab" data-tab="observe">02 观察台</button>
           <a class="tab tab-link" href="capability.html">能力画像</a>
           <a class="tab tab-link" href="explore.html">探索空间</a>
+          <a class="tab tab-link" href="relations.html">关系图谱</a>
           <a class="tab tab-link" href="000.html">000 门户</a>
         </nav>
       </div>
@@ -1344,6 +1398,69 @@ button{font:inherit;cursor:pointer}
           <div class="api-foot">
             <span>边界：只观察 · 只研判 · 不控制设备 · 提醒与正式报警分开 · 不擅自判断风险已排除</span>
             <code>ruleset yutai.rules.v0.1 · local 127.0.0.1:8765</code>
+          </div>
+        </section>
+
+
+        <section class="section" id="compute">
+          <div class="section-top">
+            <div class="section-title"><span class="section-index">05</span><h3>运行环境 · 算力设备</h3></div>
+            <div class="section-note">本工作台运行机的本地 GPU 状态；不属于宇泰 PEMS 数据，也不改变园区观察口径。</div>
+          </div>
+          <div class="compute-layout">
+            <div class="panel panel-pad compute-main">
+              <div class="compute-head">
+                <div>
+                  <div class="kicker">LOCAL COMPUTE <span class="slash">/</span> 当前运行机</div>
+                  <h3>A40-4Q <small>4GB vGPU 切片</small></h3>
+                  <p>从 A40 一块 48GB 物理卡上切出的 4GB 小切片，不是整卡。</p>
+                </div>
+                <span class="pill review">低显存 · 可用</span>
+              </div>
+              <div class="compute-vram">
+                <div class="cv-top"><span>显存切片 / VRAM SLICE</span><b>4.0 <small>GB</small></b></div>
+                <div class="cv-bar" role="img" aria-label="显存约 1.3GB 被桌面占用，约 2.8GB 可用"><i style="width:32.5%"></i></div>
+                <div class="cv-legend"><span><i class="used"></i>Windows 桌面 / 浏览器占用 ≈ 1.3 GB</span><span><i class="free"></i>真正可用 ≈ 2.8 GB</span></div>
+              </div>
+              <div class="compute-specs">
+                <div><span>GPU 配置</span><b>A40-4Q · 4096 MiB</b></div>
+                <div><span>驱动版本</span><b>461.33</b></div>
+                <div><span>CUDA 级别</span><b>11.x</b></div>
+                <div><span>验证状态</span><b class="warm">待部署验证</b></div>
+              </div>
+            </div>
+            <div class="panel panel-pad compute-side">
+              <div class="compute-verdict">
+                <div class="cv-col ok">
+                  <h4><i></i>能跑</h4>
+                  <ul>
+                    <li>SD1.5 级别文生图（512×512，开 low-vram）</li>
+                    <li>小模型推理（现有 Ollama 那批）</li>
+                    <li>图片小工具（超分、抠图）</li>
+                  </ul>
+                </div>
+                <div class="cv-col no">
+                  <h4><i></i>跑不动</h4>
+                  <ul>
+                    <li>SDXL 高清、Flux、Qwen-Image、Z-Image（要 8–24GB）</li>
+                    <li>Wan2.2 5B、HunyuanVideo 及正经视频模型（要 8–14GB+）</li>
+                    <li>长篇高清视频</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="thresh-chart">
+                <div class="tc-head"><span>显存门槛 / VRAM GATE</span><span>本机可用 2.8 GB</span></div>
+                <div class="tc-row"><span>本机可用</span><div class="tc-track"><i class="avail" style="width:11.7%"></i><span class="tc-cut"></span></div><b>2.8</b></div>
+                <div class="tc-row"><span>SDXL / Flux / Qwen</span><div class="tc-track"><i class="req" style="left:33.3%;width:66.7%"></i><span class="tc-cut"></span></div><b>8–24</b></div>
+                <div class="tc-row"><span>视频模型</span><div class="tc-track"><i class="req warm" style="left:33.3%;width:25%"></i><span class="tc-cut"></span></div><b>8–14+</b></div>
+                <div class="tc-axis"><span>0</span><span>8</span><span>16</span><span>24 GB</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="compute-note">
+            <span>判断</span>
+            <p>“有 GPU”和“够用”是两回事：4GB 切片能玩最低配生图，但封面、真人像、视频这些都出不来效果。若要验证这台机能到哪一步，需装 Python 3.11 + torch cu118 实测。</p>
+            <span class="pill missing">部署验证未执行</span>
           </div>
         </section>
 
