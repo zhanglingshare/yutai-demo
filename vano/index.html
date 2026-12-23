@@ -594,6 +594,290 @@ button{font:inherit;cursor:pointer}
   .api-foot{display:block}
   .api-foot code{display:block;margin-top:7px}
 }
+
+/* ===== 00 首页 · 2026 电影级视觉升级 ===== */
+#view-home{position:relative}
+#view-home .home-hero{
+  position:relative;margin:-42px -34px 0;padding:0;display:block;
+  height:clamp(640px,78vh,760px);min-height:0;overflow:hidden;
+  border-bottom:1px solid rgba(125,205,235,.16);
+  background:#03070d;
+  isolation:isolate;
+}
+#view-home .hero-film{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  opacity:.78;filter:saturate(1.12) contrast(1.06) brightness(.86);
+  transform:scale(1.04);
+}
+#view-home .hero-film.fallback{opacity:.64}
+#view-home .hero-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(3,7,13,.96) 0%,rgba(3,7,13,.90) 24%,rgba(3,8,14,.62) 48%,rgba(3,8,14,.14) 72%,rgba(3,7,13,.42) 100%),
+    linear-gradient(180deg,rgba(3,7,13,.58) 0%,transparent 26%,transparent 62%,rgba(3,7,13,.96) 100%),
+    radial-gradient(ellipse 48% 65% at 74% 42%,rgba(80,205,255,.16),transparent 70%);
+}
+#view-home .hero-scan{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(180deg,rgba(190,235,255,.035) 0 1px,transparent 1px 4px);
+  mix-blend-mode:overlay;
+}
+#view-home .hero-canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+#view-home .hero-watermark{
+  position:absolute;right:-18px;bottom:-26px;z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--mono);font-weight:800;font-size:clamp(120px,15vw,230px);line-height:.8;
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(140,215,240,.12);
+  white-space:nowrap;transform:translateZ(0);
+}
+#view-home .hero-grid{
+  position:relative;z-index:4;height:100%;max-width:1500px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:stretch;
+  padding:clamp(34px,5vh,62px) clamp(28px,4.6vw,68px) 66px;
+}
+#view-home .home-copy{padding:0;align-self:center;max-width:680px}
+#view-home .hero-overline{
+  display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);
+  font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8dc8dc;
+}
+#view-home .hero-overline:before{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+#view-home .home-copy h1{
+  margin:22px 0 22px;font-size:clamp(56px,7.6vw,112px);line-height:.96;letter-spacing:-.055em;
+  font-weight:680;color:#f5fcff;
+  text-shadow:0 6px 44px rgba(0,0,0,.55);
+}
+#view-home .home-copy h1 em{
+  color:transparent;background:linear-gradient(110deg,#9ff1ff 0%,#63dffb 38%,#f3c784 106%);
+  -webkit-background-clip:text;background-clip:text;text-shadow:0 0 60px rgba(101,228,255,.18);
+}
+#view-home .home-lead{max-width:600px;color:#b8ccd8;font-size:clamp(15px,1.3vw,18px);line-height:1.85}
+#view-home .home-lead strong{color:#f0fbff;font-weight:600}
+#view-home .home-tags{margin-top:24px}
+#view-home .home-tag{
+  padding:7px 13px;border-color:rgba(125,205,235,.24);background:rgba(5,14,24,.58);
+  color:#a9c6d5;backdrop-filter:blur(10px);
+}
+#view-home .home-cta{margin-top:30px;gap:12px}
+#view-home .home-btn{
+  min-height:46px;padding:0 22px;font-size:12.5px;letter-spacing:.01em;
+  border-color:rgba(125,205,235,.28);background:rgba(6,16,28,.6);backdrop-filter:blur(12px);
+}
+#view-home .home-btn.primary{
+  background:linear-gradient(120deg,#6be7ff,#b2f4ff 62%,#ffe0ae);
+  box-shadow:0 14px 40px rgba(55,196,235,.28),inset 0 1px 0 rgba(255,255,255,.75);
+}
+#view-home .home-btn.primary:hover{box-shadow:0 18px 52px rgba(55,196,235,.40),inset 0 1px 0 #fff}
+#view-home .home-quote{
+  margin-top:30px;padding-left:18px;border-left:1px solid rgba(101,228,255,.5);color:#88a2b2;font-size:12.5px;
+}
+#view-home .hero-stage{position:relative;align-self:stretch;min-height:0}
+#view-home .hero-orbit{
+  position:absolute;left:50%;top:52%;width:min(74%,660px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(101,228,255,.16);
+  box-shadow:0 0 90px rgba(45,178,220,.10),inset 0 0 90px rgba(45,178,220,.07);
+  pointer-events:none;
+}
+#view-home .hero-orbit:before,#view-home .hero-orbit:after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(101,228,255,.14)}
+#view-home .hero-orbit:before{inset:9%}
+#view-home .hero-orbit:after{inset:20%;border-style:solid;border-color:rgba(255,180,92,.13)}
+#view-home .hero-halo{
+  position:absolute;left:52%;top:46%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(50,182,222,.26),rgba(20,100,150,.10) 44%,transparent 70%);
+  filter:blur(8px);pointer-events:none;animation:haloBreath 6s ease-in-out infinite;
+}
+@keyframes haloBreath{50%{opacity:.72;transform:translate(-50%,-50%) scale(1.06)}}
+#view-home .hero-portrait{
+  position:absolute;inset:0;z-index:2;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;
+  display:flex;align-items:flex-end;justify-content:flex-end;
+}
+#view-home .hero-portrait:before,#view-home .hero-portrait:after{display:none}
+#view-home .hero-portrait img{
+  position:relative;right:auto;bottom:auto;width:min(92%,640px);height:100%;object-fit:contain;object-position:right bottom;
+  filter:drop-shadow(0 30px 46px rgba(0,0,0,.62)) drop-shadow(0 0 34px rgba(90,210,255,.14)) saturate(.92) contrast(1.05);
+  mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%);
+  animation:portraitFloat 8s ease-in-out infinite;
+}
+@keyframes portraitFloat{50%{transform:translateY(-7px)}}
+#view-home .p-badge{
+  position:absolute;left:auto;right:6%;top:12%;z-index:5;padding:8px 13px;border-color:rgba(101,228,255,.36);
+  background:rgba(4,13,23,.68);color:#c4edf8;letter-spacing:.12em;
+}
+#view-home .p-name{
+  position:absolute;left:auto;right:0;bottom:16px;width:290px;text-align:right;z-index:7;
+  padding-left:0;border:0;
+}
+#view-home .p-name b{display:block;font-size:34px;letter-spacing:-.03em;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+#view-home .p-name span{display:block;margin-top:7px;color:#b9d2de;font-size:12px}
+#view-home .p-name small{display:block;margin-top:8px;color:#7d9cae;font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+#view-home .hero-chip{
+  position:absolute;z-index:6;display:flex;align-items:center;gap:9px;padding:10px 14px;
+  border:1px solid rgba(125,205,235,.24);border-radius:12px;background:rgba(4,14,24,.6);
+  backdrop-filter:blur(16px);box-shadow:0 18px 46px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06);
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:#a9c9d7;animation:chipFloat 7s ease-in-out infinite;
+}
+#view-home .hero-chip i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+#view-home .hero-chip b{font-size:17px;letter-spacing:-.02em;color:#f2fbff;font-weight:600}
+#view-home .hero-chip small{display:block;margin-top:2px;font-size:9px;color:#6f92a6;letter-spacing:.09em}
+#view-home .hero-chip.c1{left:0;top:24%;animation-delay:-2s}
+#view-home .hero-chip.c2{right:0;bottom:39%;animation-delay:-4.4s}
+#view-home .hero-chip.c2 i{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+@keyframes chipFloat{50%{transform:translateY(-6px)}}
+#view-home .hero-scroll{
+  position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;
+  display:flex;flex-direction:column;align-items:center;gap:7px;color:#6e8ea2;font-family:var(--mono);
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;
+}
+#view-home .hero-scroll:after{content:"";width:1px;height:26px;background:linear-gradient(180deg,var(--cyan),transparent);animation:scrollPulse 2.2s ease-in-out infinite}
+@keyframes scrollPulse{50%{opacity:.25;transform:scaleY(.7)}}
+#view-home .hero-ticker{
+  position:absolute;left:0;right:0;bottom:0;z-index:8;overflow:hidden;
+  border-top:1px solid rgba(125,205,235,.14);
+  background:linear-gradient(90deg,rgba(4,11,19,.92),rgba(6,18,29,.78),rgba(4,11,19,.92));
+  backdrop-filter:blur(14px);
+}
+#view-home .hero-ticker-track{display:flex;width:max-content;gap:0;animation:tickerMove 34s linear infinite}
+#view-home .hero-ticker:hover .hero-ticker-track{animation-play-state:paused}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+#view-home .ticker-group{display:flex;align-items:center;flex-shrink:0}
+#view-home .ticker-item{
+  display:flex;align-items:center;gap:10px;padding:12px 26px;white-space:nowrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:#7fa0b3;
+  border-right:1px solid rgba(125,205,235,.09);
+}
+#view-home .ticker-item b{font-size:13px;letter-spacing:-.01em;color:#d8f2fb;font-weight:600}
+#view-home .ticker-item i{width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+#view-home .ticker-item.warm b{color:#ffd49c}
+#view-home .ticker-item.warm i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+#view-home .home-body{position:relative;padding:34px 34px 0}
+#view-home .home-facts{gap:14px;margin-top:0;position:relative;z-index:5}
+#view-home .home-fact{
+  padding:22px 24px 20px;border-color:rgba(125,205,235,.16);border-radius:18px;
+  background:linear-gradient(150deg,rgba(15,34,52,.88),rgba(6,14,24,.78));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 20px 50px rgba(0,0,0,.18);
+}
+#view-home .home-fact:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(101,228,255,.55),transparent);opacity:.5}
+#view-home .home-fact .hf-val{font-size:38px}
+#view-home .home-section{margin-top:48px}
+#view-home .home-section-head{margin-bottom:18px;align-items:flex-end}
+#view-home .home-section-head .kicker{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em;color:#79b5ca}
+#view-home .home-section-head .kicker:before{content:"";width:18px;height:1px;background:var(--cyan)}
+#view-home .home-section-head h2{margin-top:12px;font-size:clamp(24px,2.5vw,34px);letter-spacing:-.035em;font-weight:620;line-height:1.18}
+#view-home .home-section-head p{max-width:380px;font-size:12px;line-height:1.7;color:#7993a4}
+#view-home .cap-section{
+  position:relative;padding:28px;border:1px solid rgba(125,205,235,.14);border-radius:28px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 28%,rgba(25,103,138,.20),transparent 68%),
+    radial-gradient(ellipse 45% 60% at 84% 76%,rgba(178,117,50,.11),transparent 70%),
+    linear-gradient(155deg,rgba(8,19,31,.84),rgba(4,10,18,.92));
+  box-shadow:0 30px 80px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+#view-home .cap-section:before{
+  content:"";position:absolute;right:-8%;top:-14%;width:56%;height:90%;pointer-events:none;
+  background:url("assets/portal/data-nebula.jpg") center/cover no-repeat;opacity:.22;mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
+  animation:nebulaDrift 26s ease-in-out infinite alternate;
+}
+@keyframes nebulaDrift{to{transform:translate3d(-18px,12px,0) scale(1.05);opacity:.30}}
+#view-home .cap-section .home-section-head,#view-home .cap-section .cap-layout{position:relative;z-index:1}
+#view-home .cap-map{
+  border-color:rgba(125,205,235,.18);
+  background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(22,70,96,.34),rgba(4,11,19,.84) 72%);
+  box-shadow:inset 0 0 70px rgba(40,150,195,.09);
+}
+#view-home .explore-section{
+  position:relative;padding:28px;border:1px solid rgba(125,205,235,.13);border-radius:28px;
+  background:linear-gradient(160deg,rgba(9,21,34,.78),rgba(4,10,17,.88));
+  box-shadow:0 30px 80px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.03);
+}
+#view-home .home-q{
+  border-color:rgba(125,205,235,.14);border-radius:20px;padding:24px 24px 20px;
+  background:linear-gradient(158deg,rgba(13,29,45,.9),rgba(6,13,22,.82));
+  box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+}
+#view-home .home-q:hover{transform:translateY(-4px);border-color:rgba(101,228,255,.36);box-shadow:0 26px 60px rgba(0,0,0,.28)}
+#view-home .home-q h3{font-size:17px}
+#view-home .home-entry{
+  border-color:rgba(125,205,235,.14);border-radius:22px;min-height:200px;
+  background:linear-gradient(155deg,rgba(13,30,47,.86),rgba(5,12,21,.8));
+  box-shadow:0 18px 44px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+}
+#view-home .home-entry:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(0,0,0,.28)}
+#view-home .home-entry:before{
+  content:"";position:absolute;right:-46px;bottom:-72px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(101,228,255,.12),transparent 68%);pointer-events:none;
+}
+#view-home .home-entry.portal:before{background:radial-gradient(circle,rgba(255,180,92,.14),transparent 68%)}
+#view-home .home-entry h3{font-size:20px}
+#view-home .home-boundary{
+  margin-top:38px;border-color:rgba(125,205,235,.14);border-radius:20px;
+  background:rgba(125,205,235,.11);
+}
+#view-home .home-boundary div{background:rgba(5,13,23,.92)}
+#view-home .home-foot{margin-top:26px;border-top-color:rgba(125,205,235,.12)}
+
+/* 滚动进入的轻微电影层次（支持时生效，不支持时保持可见） */
+@supports (animation-timeline: view()){
+  #view-home .home-facts,#view-home .home-section,#view-home .home-boundary{
+    animation:homeReveal linear both;animation-timeline:view();animation-range:entry 0% entry 42%;
+  }
+  @keyframes homeReveal{from{opacity:.35;transform:translateY(26px) scale(.992)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  #view-home *{animation:none!important;scroll-behavior:auto}
+}
+
+@media (max-width:1180px){
+  #view-home .home-hero{height:auto;min-height:0}
+  #view-home .hero-grid{grid-template-columns:1fr;gap:26px;padding:38px 34px 78px}
+  #view-home .home-copy{max-width:760px}
+  #view-home .hero-stage{height:480px}
+  #view-home .hero-portrait img{width:auto;max-width:78%;margin-left:auto}
+  #view-home .hero-orbit{width:min(70%,420px)}
+  #view-home .hero-chip.c1{left:6%}
+  #view-home .hero-chip.c2{right:6%}
+  #view-home .hero-watermark{font-size:150px;bottom:-6px}
+  #view-home .p-name{right:8%}
+  #view-home .p-badge{right:8%;top:6%}
+}
+@media (max-width:900px){
+  #view-home .home-hero{margin:-28px -18px 0}
+  #view-home .home-body{padding:26px 18px 0}
+  #view-home .cap-section,#view-home .explore-section{padding:20px 16px;border-radius:22px}
+  #view-home .hero-grid{padding:30px 20px 76px}
+  #view-home .hero-stage{height:420px}
+  #view-home .home-copy h1{font-size:clamp(46px,12vw,72px)}
+}
+@media (max-width:560px){
+  #view-home .hero-grid{padding:24px 18px 70px;gap:16px}
+  #view-home .home-copy h1{font-size:50px;margin:18px 0 16px}
+  #view-home .home-lead{font-size:14.5px}
+  #view-home .home-tags{gap:6px}
+  #view-home .home-tag{font-size:10px;padding:6px 9px}
+  #view-home .home-cta{gap:8px;margin-top:24px}
+  #view-home .home-btn{padding:0 15px;min-height:42px;font-size:11.5px}
+  #view-home .home-quote{margin-top:22px;font-size:11.5px}
+  #view-home .hero-stage{height:360px}
+  #view-home .hero-portrait img{max-width:88%}
+  #view-home .hero-orbit{width:84%}
+  #view-home .hero-chip{padding:8px 10px;font-size:9px}
+  #view-home .hero-chip b{font-size:14px}
+  #view-home .hero-chip.c1{left:0;top:18%}
+  #view-home .hero-chip.c2{right:0;bottom:24%}
+  #view-home .p-name{display:none}
+  #view-home .hero-chip.c2{right:2%;bottom:8%}
+  #view-home .p-badge{right:2%;top:2%}
+  #view-home .hero-watermark{font-size:92px;bottom:8px;right:-8px}
+  #view-home .hero-scroll{display:none}
+  #view-home .home-fact .hf-val{font-size:31px}
+  #view-home .home-section{margin-top:34px}
+  #view-home .home-section-head h2{font-size:23px}
+  #view-home .ticker-item{padding:10px 18px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -625,34 +909,76 @@ button{font:inherit;cursor:pointer}
     <div class="page">
       <!-- ===== 视图：00 首页 ===== -->
       <section id="view-home" class="view active">
-        <div class="home-hero">
-          <div class="home-copy">
-            <div class="kicker">002 <span class="slash">/</span> 董事长工作台 <span class="slash">/</span> 宇泰高科云谷</div>
-            <h1>你好，我是<br><em>李国强</em>。</h1>
-            <p class="home-lead">把复杂的园区运行，收进一个<strong>看得懂、能核实、能追问</strong>的界面。</p>
-            <div class="home-tags">
-              <span class="home-tag">002 现场</span>
-              <span class="home-tag">只读观察</span>
-              <span class="home-tag warm">不控制设备</span>
+        <div class="home-hero" id="homeHero">
+          <video class="hero-film" id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/portal/hero-night-poster.jpg">
+            <source src="assets/video/hero-night.mp4" type="video/mp4">
+          </video>
+          <div class="hero-veil"></div>
+          <div class="hero-scan"></div>
+          <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+          <div class="hero-watermark" aria-hidden="true">LI GUOQIANG</div>
+
+          <div class="hero-grid">
+            <div class="home-copy">
+              <div class="hero-overline">002 / PERSONAL WORLD / UOTEK</div>
+              <h1>你好，我是<br><em>李国强</em>。</h1>
+              <p class="home-lead">把复杂的园区运行，收进一个<strong>看得懂、能核实、能追问</strong>的界面。</p>
+              <div class="home-tags">
+                <span class="home-tag">002 现场</span>
+                <span class="home-tag">只读观察</span>
+                <span class="home-tag warm">不控制设备</span>
+              </div>
+              <div class="home-cta">
+                <button class="home-btn primary" data-home-jump="brief" type="button">看今天的晨报 <span>→</span></button>
+                <button class="home-btn" data-home-jump="observe" type="button">进观察台 <span>→</span></button>
+                <a class="home-btn" href="000.html">看 000 门户 <span>↗</span></a>
+              </div>
+              <p class="home-quote">这不是把 PEMS 仪表盘搬过来。先把事实、口径和边界说清，再决定今天要问哪三个问题。</p>
             </div>
-            <div class="home-cta">
-              <button class="home-btn primary" data-home-jump="brief" type="button">看今天的晨报 <span>→</span></button>
-              <button class="home-btn" data-home-jump="observe" type="button">进观察台 <span>→</span></button>
-              <a class="home-btn" href="000.html">看 000 门户 <span>↗</span></a>
+
+            <div class="hero-stage">
+              <div class="hero-halo"></div>
+              <div class="hero-orbit"></div>
+              <figure class="hero-portrait">
+                <span class="p-badge"><i></i>002 / 李国强</span>
+                <img src="assets/people/li-guoqiang-cutout.webp" alt="李国强，宇泰科技董事长">
+                <figcaption class="p-name">
+                  <b>李国强</b>
+                  <span>宇泰科技董事长</span>
+                  <small>宇泰高科云谷 · 董事长工作台</small>
+                </figcaption>
+              </figure>
+              <div class="hero-chip c1"><i></i><div><b id="heroOnline">24 / 24</b><small>设备在线 · LIVE</small></div></div>
+              <div class="hero-chip c2"><i></i><div><b id="heroPoints">11,635</b><small>只读点位 · SNAPSHOT</small></div></div>
             </div>
-            <p class="home-quote">这不是把 PEMS 仪表盘搬过来。先把事实、口径和边界说清，再决定今天要问哪三个问题。</p>
           </div>
-          <figure class="home-portrait">
-            <span class="p-badge"><i></i>002 / 李国强</span>
-            <img src="assets/people/li-guoqiang-cutout.webp" alt="李国强，宇泰科技董事长">
-            <figcaption class="p-name">
-              <b>李国强</b>
-              <span>宇泰科技董事长</span>
-              <small>宇泰高科云谷 · 董事长工作台</small>
-            </figcaption>
-          </figure>
+
+          <div class="hero-ticker" aria-label="当前只读快照摘要">
+            <div class="hero-ticker-track" id="heroTicker">
+              <div class="ticker-group">
+                <span class="ticker-item"><i></i>8F 微模块 <b>5.09 kW</b></span>
+                <span class="ticker-item"><i></i>PUE <b>1.65</b></span>
+                <span class="ticker-item"><i></i>冷通道 <b>23.0 ℃</b></span>
+                <span class="ticker-item warm"><i></i>1F 1P01 进线 <b>162.4 kW</b></span>
+                <span class="ticker-item"><i></i>24 / 24 设备在线</span>
+                <span class="ticker-item"><i></i>只读点位 <b>11,635</b></span>
+                <span class="ticker-item warm"><i></i>告警总数 <b>500</b> · 待确认 <b>1</b></span>
+              </div>
+              <div class="ticker-group" aria-hidden="true">
+                <span class="ticker-item"><i></i>8F 微模块 <b>5.09 kW</b></span>
+                <span class="ticker-item"><i></i>PUE <b>1.65</b></span>
+                <span class="ticker-item"><i></i>冷通道 <b>23.0 ℃</b></span>
+                <span class="ticker-item warm"><i></i>1F 1P01 进线 <b>162.4 kW</b></span>
+                <span class="ticker-item"><i></i>24 / 24 设备在线</span>
+                <span class="ticker-item"><i></i>只读点位 <b>11,635</b></span>
+                <span class="ticker-item warm"><i></i>告警总数 <b>500</b> · 待确认 <b>1</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-scroll" aria-hidden="true">SCROLL</div>
         </div>
 
+        <div class="home-body">
         <div class="home-facts" id="homeFacts">
           <div class="home-fact"><div class="hf-label">8F 微模块 · UPS/IT 侧</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
           <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
@@ -803,6 +1129,7 @@ button{font:inherit;cursor:pointer}
           <div><b>规则可解释</b>规则解释器与跨客户规则库留在凌哥侧。</div>
         </div>
         <p class="home-foot" id="homeFoot">数据来源：PEMS 只读快照（普通成员视角），已脱敏；工作台仅用于观察与核对建议。</p>
+        </div>
       </section>
 
       <!-- ===== 视图：01 晨报 ===== -->
@@ -1199,6 +1526,23 @@ function renderHome(){
     <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">${fmt(e.power_room.p_total_kw,1)}<small>kW</small></div><div class="hf-sub">${esc(e.power_room.devices_online)} / ${esc(e.power_room.devices_total)} 表在线 · 瞬时值会波动</div></div>
     <div class="home-fact"><div class="hf-label">规则评估 · ${esc(ev.rules.length)} 条</div><div class="hf-val">${esc(ev.overall_state)}</div><div class="hf-sub">${esc(snap.summary.online_devices)} / ${esc(snap.summary.total_devices)} 设备在线 · ${Number(snap.summary.points_count).toLocaleString()} 点位</div></div>`;
 
+  // 首屏电影感数据层
+  const online = `${snap.summary.online_devices} / ${snap.summary.total_devices}`;
+  const points = Number(snap.summary.points_count).toLocaleString();
+  if($('#heroOnline')) $('#heroOnline').textContent = online;
+  if($('#heroPoints')) $('#heroPoints').textContent = points;
+  const tick = [
+    [`8F 微模块 <b>${fmt(e.datacenter.total_power_kw,2)} kW</b>`,''],
+    [`PUE <b>${fmt(e.datacenter.pue,2)}</b>`,''],
+    [`冷通道 <b>${fmt(dc.cold_temp,1)} ℃</b>`,''],
+    [`1F 1P01 进线 <b>${fmt(e.power_room.p_total_kw,1)} kW</b>`,'warm'],
+    [`<b>${esc(snap.summary.online_devices)} / ${esc(snap.summary.total_devices)}</b> 设备在线`,''],
+    [`只读点位 <b>${points}</b>`,''],
+    [`告警总数 <b>${esc(alarms.total)}</b> · 待确认 <b>${Number(alarms.stats?.pending ?? 0)}</b>`,'warm']
+  ].map(([t,cls]) => `<span class="ticker-item${cls?' '+cls:''}"><i></i>${t}</span>`).join('');
+  const ticker = $('#heroTicker');
+  if(ticker) ticker.innerHTML = `<div class="ticker-group">${tick}</div><div class="ticker-group" aria-hidden="true">${tick}</div>`;
+
   const activeAlarms = Array.isArray(alarms.active) ? alarms.active.length : 0;
   const pendingAlarms = Number(alarms.stats?.pending ?? activeAlarms);
   const questions = [
@@ -1418,6 +1762,104 @@ const initialRoute = location.hash.replace('#/','');
 state.route = (initialRoute === 'brief' || initialRoute === 'observe') ? initialRoute : 'home';
 renderExplore(0);
 loadData();
+
+/* ===== 00 首页：电影感层（粒子网络 / 鼠标视差 / 视频兜底） ===== */
+(function initHomeCinema(){
+  const hero = document.getElementById('homeHero');
+  const canvas = document.getElementById('heroCanvas');
+  const film = document.getElementById('heroFilm');
+  if(!hero) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 背景视频不可用时退回电影感海报
+  if(film){
+    const fallback = () => {
+      film.classList.add('fallback');
+      hero.style.backgroundImage = 'linear-gradient(180deg,rgba(3,7,13,.2),rgba(3,7,13,.2)),url("assets/portal/hero-night-poster.jpg")';
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center';
+    };
+    film.addEventListener('error', fallback, true);
+    const src = film.querySelector('source');
+    if(src) src.addEventListener('error', fallback);
+  }
+
+  // 粒子关系网：让「连接」成为可感知的空气
+  if(canvas && !reduced){
+    const ctx = canvas.getContext('2d');
+    let w=0,h=0,dpr=1,nodes=[],raf=null;
+    const N = 54;
+    function resize(){
+      const r = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+      canvas.style.width = w+'px'; canvas.style.height = h+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      nodes = Array.from({length:N}, (_,i) => ({
+        x: Math.random()*w, y: Math.random()*h,
+        vx: (Math.random()-.5)*0.22, vy: (Math.random()-.5)*0.22,
+        r: Math.random()*1.4+0.5, gold: i%6===0,
+        a: Math.random()*Math.PI*2
+      }));
+    }
+    function frame(){
+      if(state.route !== 'home' || document.hidden){ raf = null; return; }
+      ctx.clearRect(0,0,w,h);
+      for(const n of nodes){
+        n.x += n.vx; n.y += n.vy; n.a += 0.008;
+        if(n.x<-20) n.x=w+20; if(n.x>w+20) n.x=-20;
+        if(n.y<-20) n.y=h+20; if(n.y>h+20) n.y=-20;
+      }
+      for(let i=0;i<N;i++){
+        const a=nodes[i];
+        for(let j=i+1;j<N;j++){
+          const b=nodes[j], dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
+          if(d2 < 148*148){
+            const o = (1 - Math.sqrt(d2)/148) * 0.17;
+            ctx.strokeStyle = (a.gold||b.gold) ? `rgba(255,190,120,${o})` : `rgba(110,220,255,${o})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+        const tw = 0.55 + Math.sin(a.a)*0.35;
+        ctx.fillStyle = a.gold ? `rgba(255,196,128,${tw})` : `rgba(150,236,255,${tw})`;
+        ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+        if(a.r>1.25){
+          ctx.strokeStyle = a.gold ? 'rgba(255,196,128,.18)' : 'rgba(150,236,255,.18)';
+          ctx.beginPath(); ctx.arc(a.x,a.y,a.r*4,0,Math.PI*2); ctx.stroke();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start(){ if(!raf){ raf = requestAnimationFrame(frame); } }
+    resize();
+    start();
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt=setTimeout(()=>{ resize(); }, 180); });
+    document.addEventListener('visibilitychange', start);
+    const origSetRoute = setRoute;
+    // 其他标签返回首页时恢复粒子
+    document.querySelectorAll('.tab[data-tab], [data-home-jump]').forEach(el => el.addEventListener('click', () => setTimeout(start, 60)));
+  }
+
+  // 鼠标驱动的肖像视差与光斑跟随
+  if(!reduced){
+    const stage = hero.querySelector('.hero-stage');
+    const halo = hero.querySelector('.hero-halo');
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - .5;
+      const py = (e.clientY - r.top)/r.height - .5;
+      if(stage) stage.style.transform = `translate3d(${px*-11}px,${py*-7}px,0)`;
+      if(halo) halo.style.marginLeft = `${px*26}px`;
+    });
+    hero.addEventListener('pointerleave', () => {
+      if(stage) stage.style.transform = '';
+      if(halo) halo.style.marginLeft = '';
+    });
+  }
+})();
 </script>
 </body>
 </html>
