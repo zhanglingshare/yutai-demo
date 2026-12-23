@@ -601,7 +601,7 @@ button{font:inherit;cursor:pointer}
   position:relative;margin:-42px -34px 0;padding:0;display:block;
   height:clamp(640px,78vh,760px);min-height:0;overflow:hidden;
   border-bottom:1px solid rgba(125,205,235,.16);
-  background:#03070d;
+  background:#03070d url("assets/portal/campus-night.jpg") center/cover no-repeat;
   isolation:isolate;
 }
 #view-home .hero-film{
@@ -774,12 +774,8 @@ button{font:inherit;cursor:pointer}
 }
 #view-home .cap-section:before{
   content:"";position:absolute;right:-8%;top:-14%;width:56%;height:90%;pointer-events:none;
-  background:url("assets/portal/data-nebula.jpg") center/cover no-repeat;opacity:.22;mix-blend-mode:screen;
-  mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
-  -webkit-mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
-  animation:nebulaDrift 26s ease-in-out infinite alternate;
+  background:radial-gradient(ellipse at 62% 45%,rgba(80,205,255,.12),transparent 66%);
 }
-@keyframes nebulaDrift{to{transform:translate3d(-18px,12px,0) scale(1.05);opacity:.30}}
 #view-home .cap-section .home-section-head,#view-home .cap-section .cap-layout{position:relative;z-index:1}
 #view-home .cap-map{
   border-color:rgba(125,205,235,.18);
@@ -818,6 +814,25 @@ button{font:inherit;cursor:pointer}
 }
 #view-home .home-boundary div{background:rgba(5,13,23,.92)}
 #view-home .home-foot{margin-top:26px;border-top-color:rgba(125,205,235,.12)}
+
+
+#view-home .home-copy > *{animation:heroIn .95s cubic-bezier(.16,1,.3,1) both}
+#view-home .home-copy > *:nth-child(1){animation-delay:.05s}
+#view-home .home-copy > *:nth-child(2){animation-delay:.12s}
+#view-home .home-copy > *:nth-child(3){animation-delay:.22s}
+#view-home .home-copy > *:nth-child(4){animation-delay:.30s}
+#view-home .home-copy > *:nth-child(5){animation-delay:.38s}
+#view-home .home-copy > *:nth-child(6){animation-delay:.46s}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#view-home .hero-portrait{animation:stageIn 1.3s cubic-bezier(.16,1,.3,1) both;animation-delay:.16s}
+@keyframes stageIn{from{opacity:0;transform:translateX(34px) scale(1.03)}to{opacity:1;transform:none}}
+#view-home .hero-chip{animation:chipIn .9s cubic-bezier(.16,1,.3,1) both,chipFloat 7s ease-in-out 1s infinite}
+@keyframes chipIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#view-home .hero-chip.c1{animation-delay:.55s,1.55s}
+#view-home .hero-chip.c2{animation-delay:.72s,1.72s}
+#view-home .hero-ticker{animation:tickerIn 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:.6s}
+@keyframes tickerIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#view-home .home-copy>*,#view-home .hero-portrait,#view-home .hero-chip,#view-home .hero-ticker{animation:none!important}}
 
 /* 滚动进入的轻微电影层次（支持时生效，不支持时保持可见） */
 @supports (animation-timeline: view()){
@@ -910,9 +925,6 @@ button{font:inherit;cursor:pointer}
       <!-- ===== 视图：00 首页 ===== -->
       <section id="view-home" class="view active">
         <div class="home-hero" id="homeHero">
-          <video class="hero-film" id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/portal/hero-night-poster.jpg">
-            <source src="assets/video/hero-night.mp4" type="video/mp4">
-          </video>
           <div class="hero-veil"></div>
           <div class="hero-scan"></div>
           <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
