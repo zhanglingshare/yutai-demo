@@ -183,6 +183,107 @@ button{font:inherit;cursor:pointer}
 .home-boundary b{display:block;margin-bottom:4px;color:#d8edf5;font-size:12px;font-weight:600}
 .home-foot{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);color:#60798a;font-size:11px;line-height:1.7}
 
+/* ===== 企业核心能力画像 ===== */
+.cap-section{margin-top:30px}
+.cap-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:16px;align-items:stretch}
+.cap-map{position:relative;width:100%;max-width:600px;height:460px;margin:0 auto;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(25,69,94,.34),rgba(6,13,22,.72) 72%);overflow:hidden}
+.cap-map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(101,228,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(101,228,255,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 82%)}
+.cap-svg{position:absolute;inset:0;width:100%;height:100%}
+.cap-svg line{stroke:rgba(101,228,255,.26);stroke-width:1.1;stroke-dasharray:3 5}
+.cap-svg circle{fill:#091724;stroke:rgba(101,228,255,.65);stroke-width:1.4}
+.cap-svg circle:first-of-type{fill:none;stroke:rgba(101,228,255,.12);stroke-width:1;stroke-dasharray:2 7}
+.cap-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:184px;padding:17px 14px;text-align:center;border:1px solid rgba(101,228,255,.34);border-radius:18px;background:linear-gradient(155deg,rgba(18,52,73,.96),rgba(7,18,28,.94));box-shadow:0 0 46px rgba(101,228,255,.12),inset 0 1px 0 rgba(255,255,255,.05);z-index:2}
+.cap-hub span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan)}
+.cap-hub b{display:block;margin-top:6px;font-size:16px;letter-spacing:-.01em;color:#effbff}
+.cap-hub small{display:block;margin-top:4px;color:#7f9bac;font-size:10px}
+.cap-node{position:absolute;width:170px;padding:11px 13px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(8,19,31,.9);backdrop-filter:blur(10px);z-index:2}
+.cap-node b{display:block;font-size:12px;color:#dff3fa}
+.cap-node span{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:#7f99aa}
+.cap-node em{display:inline-block;margin-bottom:4px;font-family:var(--mono);font-size:9px;font-style:normal;letter-spacing:.09em;color:#5f8094}
+.cap-node.n1{left:16px;top:22px}
+.cap-node.n2{right:16px;top:18px}
+.cap-node.n3{right:0;top:288px}
+.cap-node.n4{left:50%;bottom:0;transform:translateX(-50%)}
+.cap-node.n5{left:0;top:276px}
+.cap-side{display:flex;flex-direction:column;gap:11px;min-width:0}
+.cap-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cap-metric{padding:18px 17px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(12,27,42,.86),rgba(6,13,22,.78))}
+.cap-metric b{display:block;font-family:var(--mono);font-size:32px;line-height:1;letter-spacing:-.04em;color:#eaf9ff}
+.cap-metric b small{margin-left:3px;font-size:12px;letter-spacing:0;color:#85a2b4}
+.cap-metric span{display:block;margin-top:8px;color:#8299aa;font-size:11px;line-height:1.5}
+.cap-quote{padding:18px 20px;border-left:2px solid rgba(232,201,160,.42);border-radius:0 14px 14px 0;background:linear-gradient(90deg,rgba(232,201,160,.075),rgba(232,201,160,.01));color:#aebfca;font-size:13px;line-height:1.82}
+.cap-source{margin-top:auto;color:#5d7688;font-size:10px;line-height:1.65}
+.cap-mobile{display:none}
+
+/* ===== 李国强的探索空间 ===== */
+.explore-section{margin-top:34px}
+.explore-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:12px;padding:13px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(9,21,34,.72),rgba(5,11,18,.66))}
+.explore-nav{display:flex;flex-direction:column;gap:5px;min-width:0}
+.explore-tab{display:flex;align-items:center;gap:11px;width:100%;padding:13px 13px;border:1px solid transparent;border-radius:14px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:.2s}
+.explore-tab:hover{background:rgba(12,26,40,.62)}
+.explore-tab.active{border-color:rgba(101,228,255,.26);background:linear-gradient(135deg,rgba(15,42,61,.9),rgba(8,19,31,.82));box-shadow:inset 2px 0 0 var(--cyan)}
+.et-no{flex:none;font-family:var(--mono);font-size:11px;color:#5f7f92}
+.explore-tab.active .et-no{color:var(--cyan)}
+.et-copy{flex:1;min-width:0}
+.et-copy b{display:block;font-size:13.5px;line-height:1.35;color:#dff3fa;font-weight:600}
+.et-copy small{display:block;margin-top:3px;color:#7892a3;font-size:10.5px;line-height:1.45}
+.et-status{flex:none;font-style:normal;font-size:9.5px;padding:3px 7px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:#8fa8b7;background:rgba(8,17,28,.5)}
+.et-status.built{color:#7fe3b6;border-color:rgba(88,228,168,.24);background:rgba(88,228,168,.055)}
+.et-status.concept{color:#ffc98a;border-color:rgba(255,180,92,.24);background:rgba(255,180,92,.055)}
+.et-status.todo{color:#a9c7ff;border-color:rgba(139,183,255,.24);background:rgba(139,183,255,.055)}
+.et-status.plan{color:#9db3c0;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.025)}
+.explore-panel{min-height:372px;display:flex;flex-direction:column;padding:23px 24px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(12,28,44,.88),rgba(6,13,22,.84));min-width:0}
+.ep-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#6f92a6}
+.explore-panel h3{margin:9px 0 10px;font-size:clamp(20px,2vw,25px);line-height:1.28;letter-spacing:-.025em;color:#effaff;font-weight:600}
+.explore-panel > p{margin:0;color:#93abba;font-size:12.5px;line-height:1.82}
+.ep-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}
+.ep-col h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#7f9aab;font-weight:500}
+.ep-col ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ep-col li{position:relative;padding-left:13px;color:#a8becc;font-size:11.5px;line-height:1.65}
+.ep-col li:before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;background:var(--cyan);opacity:.72}
+.ep-col.ask li:before{background:var(--amber)}
+.ep-foot{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;color:#738d9e;font-size:11px;line-height:1.65}
+.ep-foot b{color:#b9d2df;font-weight:600}
+.ep-foot .ep-state{flex:none;color:#8fa8b7;white-space:nowrap}
+
+@media (max-width:1040px){
+  .cap-layout{grid-template-columns:1fr}
+  .cap-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cap-metrics{grid-column:1 / -1}
+  .cap-source{margin-top:0}
+}
+@media (max-width:820px){
+  .explore-layout{grid-template-columns:1fr}
+  .explore-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+  .explore-tab{flex:none;width:auto;align-items:flex-start;flex-direction:column;gap:5px;padding:12px 12px 11px}
+  .et-status{align-self:flex-start}
+}
+@media (max-width:700px){
+  .cap-map{display:none}
+  .cap-mobile{display:grid;gap:7px}
+  .cap-mobile-hub{padding:15px 16px;border:1px solid rgba(101,228,255,.3);border-radius:16px;background:linear-gradient(155deg,rgba(18,52,73,.9),rgba(7,18,28,.88))}
+  .cap-mobile-hub span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan)}
+  .cap-mobile-hub b{display:block;margin-top:5px;font-size:16px;color:#effbff}
+  .cap-mobile-hub small{display:block;margin-top:3px;color:#7f9bac;font-size:10px}
+  .cap-mobile-item{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,19,31,.82)}
+  .cap-mobile-item em{display:block;font-family:var(--mono);font-size:9px;font-style:normal;letter-spacing:.09em;color:#5f8094}
+  .cap-mobile-item b{display:block;margin-top:3px;font-size:13px;color:#dff3fa}
+  .cap-mobile-item span{display:block;margin-top:2px;font-size:11px;color:#7f99aa}
+  .cap-side{display:flex}
+  .cap-metrics{grid-template-columns:1fr 1fr}
+  .ep-grid{grid-template-columns:1fr}
+  .explore-panel{padding:19px 17px 17px;min-height:0}
+  .ep-foot{flex-direction:column;gap:7px}
+  .cap-section{margin-top:24px}
+}
+@media (max-width:440px){
+  .cap-metrics{grid-template-columns:1fr 1fr}
+  .cap-metric{padding:14px 13px}
+  .cap-metric b{font-size:26px}
+  .et-copy small{display:none}
+  .et-copy b{font-size:13px}
+}
+
 /* ===== 01 晨报 ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:36px;align-items:end;padding:16px 0 34px}
 .hero h1{margin:14px 0 18px;font-size:clamp(42px,5.6vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:650;color:#f3fbff}
@@ -515,6 +616,90 @@ button{font:inherit;cursor:pointer}
           <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
           <div class="home-fact"><div class="hf-label">规则评估</div><div class="hf-val">—</div><div class="hf-sub">正在读取规则服务</div></div>
         </div>
+
+        <section class="home-section cap-section">
+          <div class="home-section-head">
+            <div>
+              <div class="kicker">ENTERPRISE PROFILE <span class="slash">/</span> 企业核心能力画像</div>
+              <h2>宇泰的底座，不是一台设备。</h2>
+            </div>
+            <p>工业通信、设备联网、边缘计算、远程 I/O 与研发制造，五条能力线围绕同一个现场。</p>
+          </div>
+          <div class="cap-layout">
+            <div class="cap-map" aria-label="宇泰核心能力关系图">
+              <svg class="cap-svg" viewBox="0 0 600 460" aria-hidden="true">
+                <line x1="300" y1="230" x2="101" y2="63" />
+                <line x1="300" y1="230" x2="499" y2="59" />
+                <line x1="300" y1="230" x2="515" y2="329" />
+                <line x1="300" y1="230" x2="300" y2="419" />
+                <line x1="300" y1="230" x2="85" y2="317" />
+                <circle cx="300" cy="230" r="72" />
+                <circle cx="101" cy="63" r="4" /><circle cx="499" cy="59" r="4" />
+                <circle cx="515" cy="329" r="4" /><circle cx="300" cy="419" r="4" />
+                <circle cx="85" cy="317" r="4" />
+              </svg>
+              <div class="cap-hub"><span>UOTEK</span><b>工业通信底座</b><small>2003 · 深圳</small></div>
+              <div class="cap-node n1"><em>01 / NETWORK</em><b>工业以太网</b><span>交换机 · 环网冗余 · TSN/PTP</span></div>
+              <div class="cap-node n2"><em>02 / CONNECT</em><b>设备联网</b><span>串口服务器 · Modbus · 协议转换</span></div>
+              <div class="cap-node n3"><em>03 / EDGE</em><b>边缘计算</b><span>DCC · 工业网关 · UT-Node</span></div>
+              <div class="cap-node n4"><em>04 / SENSE</em><b>远程 I/O</b><span>采集 · 温湿度 · 水浸</span></div>
+              <div class="cap-node n5"><em>05 / R&amp;D</em><b>研发与制造</b><span>自研 ASIC · 30+ 专利与软著</span></div>
+            </div>
+            <div class="cap-mobile">
+              <div class="cap-mobile-hub"><span>UOTEK</span><b>工业通信底座</b><small>2003 · 深圳</small></div>
+              <div class="cap-mobile-item"><em>01 / NETWORK</em><b>工业以太网</b><span>交换机 · 环网冗余 · TSN/PTP</span></div>
+              <div class="cap-mobile-item"><em>02 / CONNECT</em><b>设备联网</b><span>串口服务器 · Modbus · 协议转换</span></div>
+              <div class="cap-mobile-item"><em>03 / EDGE</em><b>边缘计算</b><span>DCC · 工业网关 · UT-Node</span></div>
+              <div class="cap-mobile-item"><em>04 / SENSE</em><b>远程 I/O</b><span>采集 · 温湿度 · 水浸</span></div>
+              <div class="cap-mobile-item"><em>05 / R&amp;D</em><b>研发与制造</b><span>自研 ASIC · 30+ 专利与软著</span></div>
+            </div>
+            <div class="cap-side">
+              <div class="cap-metrics">
+                <div class="cap-metric"><b>2003</b><span>成立 · 国家高新技术企业</span></div>
+                <div class="cap-metric"><b>30<small>+</small></b><span>发明专利与软件著作</span></div>
+                <div class="cap-metric"><b>5000<small>+</small></b><span>客户与合作伙伴</span></div>
+                <div class="cap-metric"><b>5000<small>万+</small></b><span>累计链接设备</span></div>
+              </div>
+              <div class="cap-quote">“宇泰，让链接更智能。” 核心不是把设备连上，而是让现场的数据变成可理解、可判断、可行动的世界。</div>
+              <div class="cap-source">公开信息：宇泰科技官网、官方产品资料，截至 2026-12；国家级专精特新“小巨人”企业。能力画像只描述企业底座，不代表本工作台已接入全部产品系统。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-section explore-section">
+          <div class="home-section-head">
+            <div>
+              <div class="kicker">EXPLORATION SPACE <span class="slash">/</span> 李国强的探索空间</div>
+              <h2>不急着给答案，先把值得探索的问题摆出来。</h2>
+            </div>
+            <p>四个方向，对应四种可能的下一步；状态只按已确认的事实标注。</p>
+          </div>
+          <div class="explore-layout">
+            <div class="explore-nav" role="tablist" aria-label="探索方向">
+              <button class="explore-tab active" data-explore="0" type="button" role="tab" aria-selected="true">
+                <span class="et-no">01</span>
+                <span class="et-copy"><b>园区运行理解</b><small>从设备在线，到管理结论</small></span>
+                <i class="et-status built">本地原型</i>
+              </button>
+              <button class="explore-tab" data-explore="1" type="button" role="tab" aria-selected="false">
+                <span class="et-no">02</span>
+                <span class="et-copy"><b>设备数据服务化</b><small>从卖设备，到卖可核验的洞察</small></span>
+                <i class="et-status concept">概念探索</i>
+              </button>
+              <button class="explore-tab" data-explore="2" type="button" role="tab" aria-selected="false">
+                <span class="et-no">03</span>
+                <span class="et-copy"><b>工业现场边缘智能</b><small>让判断发生在离设备最近的地方</small></span>
+                <i class="et-status todo">待验证</i>
+              </button>
+              <button class="explore-tab" data-explore="3" type="button" role="tab" aria-selected="false">
+                <span class="et-no">04</span>
+                <span class="et-copy"><b>跨厂与产业链协同</b><small>一个园区，能不能长出多个世界</small></span>
+                <i class="et-status plan">规划中</i>
+              </button>
+            </div>
+            <div class="explore-panel" id="explorePanel" role="tabpanel"></div>
+          </div>
+        </section>
 
         <section class="home-section">
           <div class="home-section-head">
@@ -849,6 +1034,65 @@ function toast(msg){
   clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
+const EXPLORE = [
+  {
+    no: '01', name: '园区运行理解', status: '本地原型 · 已可演示', tone: 'built',
+    kicker: 'EXPLORE 01 / 园区运行理解',
+    title: '把 11,635 个点位，翻译成董事长敢追问的三句话。',
+    desc: '先不接控制，也不做全园区总能耗。只把 8F 微模块、1F 配电房、A 栋办公三套边界分开，给结论、给证据、给需要确认的问题。',
+    now: ['00 首页 / 01 晨报 / 02 观察台本地原型', '5 条可解释规则与只读快照', '能区分“看到什么”和“还不能下什么结论”'],
+    ask: ['哪些结论可以直接给董事会，哪些必须先补计量？', '跨系统数据怎样在不离开内网的前提下形成管理摘要？', '从“每天看一次”到“主动提醒”，边界放在哪？'],
+    need: 'PEMS 只读接口的长期稳定授权、更多历史周期数据、宇泰确认的告警策略。'
+  },
+  {
+    no: '02', name: '设备数据服务化', status: '概念探索 · 未对外收费', tone: 'concept',
+    kicker: 'EXPLORE 02 / 设备数据服务化',
+    title: '从卖通信设备，到卖可核验的运行洞察。',
+    desc: '宇泰已经连接大量现场设备。下一步不是把客户数据集中上来，而是把“什么算异常、什么算正常、什么需要人工确认”的规则，做成可交付、可解释、可留在内网的服务。',
+    now: ['5000万+ 累计链接设备、5000+ 客户与合作伙伴（官网公开口径）', '工业以太网、串口服务器、网关、远程 I/O 全链路产品', '本地原型已验证“只观察、不控制”的交付边界'],
+    ask: ['客户愿意为“判断”付费，还是只为“联网”付费？', '规则库如何跨客户复用，又不泄露任何一家的原始数据？', '服务合同里，谁对“误判”和“漏判”负责？'],
+    need: '3–5 家客户授权的小样本场景、可对外披露的服务口径、法务与数据边界确认。'
+  },
+  {
+    no: '03', name: '工业现场边缘智能', status: '待验证 · 需硬件与现场', tone: 'todo',
+    kicker: 'EXPLORE 03 / 工业现场边缘智能',
+    title: '让判断发生在离设备最近的地方。',
+    desc: '如果每次异常都要上云再回来，现场等不起。可以在宇泰的网关 / 数字化集中控制器侧做本地规则与异常识别，只观察、只建议，不直接执行控制。',
+    now: ['数字化集中控制器（DCC）与工业网关产品线', '远程 I/O、温湿度、水浸等现场感知能力', '规则“可解释、可反馈、可校准”的原型思路'],
+    ask: ['哪些判断必须在边缘完成，哪些可以放到中央？', '边缘规则怎样升级、留痕、回滚？', '和正式告警系统如何分工，避免互相打架？'],
+    need: '一套真实网关/控制器的测试环境、现场协议清单、宇泰对边缘算力与功耗的约束。'
+  },
+  {
+    no: '04', name: '跨厂与产业链协同', status: '规划中 · 未承诺交付', tone: 'plan',
+    kicker: 'EXPLORE 04 / 跨厂与产业链协同',
+    title: '把一个园区的理解，变成多个世界的模板。',
+    desc: '宇泰服务 12 个细分行业。真正可复用的不是界面，而是“事实层—关系层—判断层—界面层”的底座，以及按行业沉淀的规则与案例库。',
+    now: ['智能制造、智慧交通、智慧城市、智慧能源等 12 个细分领域经验', '一套 VANO 底座、001/002 两个不同世界的产品结构', '每个客户独立部署、独立权限、独立规则的边界'],
+    ask: ['哪些行业规则可以复用，哪些必须重新长出来？', '多客户之间怎样做到“同一底座、不同世界”而不互相污染？', '谁负责行业规则的最后裁决？'],
+    need: '第二个可验证的客户实例、跨行业规则清单、独立部署与权限方案的技术验证。'
+  }
+];
+
+function renderExplore(i){
+  const d = EXPLORE[i] || EXPLORE[0];
+  $$('.explore-tab').forEach((b, idx) => {
+    const active = idx === i;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const panel = $('#explorePanel');
+  if(!panel) return;
+  panel.innerHTML = `
+    <div class="ep-kicker">${esc(d.kicker)}</div>
+    <h3>${esc(d.title)}</h3>
+    <p>${esc(d.desc)}</p>
+    <div class="ep-grid">
+      <div class="ep-col"><h4>已经有的起点</h4><ul>${d.now.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="ep-col ask"><h4>还可以继续问</h4><ul>${d.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="ep-foot"><span><b>需要补的证据：</b>${esc(d.need)}</span><span class="ep-state">${esc(d.status)}</span></div>`;
+}
+
 function renderHome(){
   const snap = state.snapshot, ev = state.evaluation;
   if(!snap || !ev) return;
@@ -1042,6 +1286,7 @@ async function loadData(manual=false){
 }
 
 $$('.tab[data-tab]').forEach(tab => tab.addEventListener('click', () => setRoute(tab.dataset.tab)));
+$$('.explore-tab').forEach(tab => tab.addEventListener('click', () => renderExplore(Number(tab.dataset.explore))));
 document.addEventListener('click', (e) => {
   const jump = e.target.closest('[data-home-jump]');
   if(jump) setRoute(jump.dataset.homeJump);
@@ -1063,6 +1308,7 @@ $('#copyRules').addEventListener('click', async () => {
 
 const initialRoute = location.hash.replace('#/','');
 state.route = (initialRoute === 'brief' || initialRoute === 'observe') ? initialRoute : 'home';
+renderExplore(0);
 loadData();
 </script>
 </body>
