@@ -601,9 +601,16 @@ button{font:inherit;cursor:pointer}
   position:relative;margin:-42px -34px 0;padding:0;display:block;
   height:clamp(640px,78vh,760px);min-height:0;overflow:hidden;
   border-bottom:1px solid rgba(125,205,235,.16);
-  background:#03070d url("assets/portal/campus-night.jpg") center/cover no-repeat;
+  background:#03070d;
   isolation:isolate;
 }
+#view-home .home-hero:before{
+  content:"";position:absolute;inset:-2%;z-index:0;pointer-events:none;
+  background:url("assets/portal/hero-night-poster.jpg") center/cover no-repeat;
+  opacity:.86;filter:saturate(1.12) contrast(1.06) brightness(.86);
+  transform:scale(1.04);animation:heroDrift 26s ease-in-out infinite alternate;
+}
+@keyframes heroDrift{to{transform:scale(1.12) translate3d(-1.4%,-.8%,0)}}
 #view-home .hero-film{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
   opacity:.78;filter:saturate(1.12) contrast(1.06) brightness(.86);
@@ -774,8 +781,12 @@ button{font:inherit;cursor:pointer}
 }
 #view-home .cap-section:before{
   content:"";position:absolute;right:-8%;top:-14%;width:56%;height:90%;pointer-events:none;
-  background:radial-gradient(ellipse at 62% 45%,rgba(80,205,255,.12),transparent 66%);
+  background:url("assets/portal/data-nebula.jpg") center/cover no-repeat;opacity:.25;mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at 62% 45%,#000 0%,transparent 68%);
+  animation:nebulaDrift 26s ease-in-out infinite alternate;
 }
+@keyframes nebulaDrift{to{transform:translate3d(-18px,12px,0) scale(1.05);opacity:.32}}
 #view-home .cap-section .home-section-head,#view-home .cap-section .cap-layout{position:relative;z-index:1}
 #view-home .cap-map{
   border-color:rgba(125,205,235,.18);
