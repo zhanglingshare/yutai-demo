@@ -60,10 +60,19 @@
             <div class="em-head"><span>探索关系图</span><span>纵轴：单园区 → 跨客户 / 产业</span></div>
             <div class="em-canvas">
               <svg class="em-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <g opacity=".42" fill="none" stroke="rgba(101,228,255,.16)" stroke-width=".3" stroke-dasharray="1 2">
+                  <circle cx="50" cy="50" r="32" /><circle cx="50" cy="50" r="46" />
+                </g>
                 <path data-link="0-1" d="M24 64 Q22 40 33 28" />
                 <path data-link="0-2" d="M24 64 Q48 74 68 60" />
                 <path data-link="1-3" d="M33 28 Q56 14 78 22" />
                 <path data-link="2-3" d="M68 60 Q82 44 78 22" />
+                <g fill="#65e4ff">
+                  <circle r=".9" opacity=".9"><animateMotion dur="3.8s" repeatCount="indefinite" path="M24 64 Q22 40 33 28" /></circle>
+                  <circle r=".7" opacity=".7"><animateMotion dur="4.6s" begin=".8s" repeatCount="indefinite" path="M24 64 Q48 74 68 60" /></circle>
+                  <circle r=".8" opacity=".8"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite" path="M33 28 Q56 14 78 22" /></circle>
+                  <circle r=".7" opacity=".65"><animateMotion dur="3.4s" begin=".4s" repeatCount="indefinite" path="M68 60 Q82 44 78 22" /></circle>
+                </g>
               </svg>
               <button class="explore-node active" data-explore="0" style="--x:24%;--y:64%" type="button">
                 <span class="en-top"><i class="en-no">01</i><i class="et-status built">本地原型</i></span>
@@ -86,6 +95,36 @@
             <div class="em-legend"><span><i></i> 节点 = 探索方向</span><span><i class="line"></i> 连线 = 演化依赖，不是时间承诺</span></div>
           </div>
           <div class="explore-panel" id="explorePanel" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <section class="explore-viz" aria-label="探索数据视图">
+        <div class="viz-panel">
+          <div class="vp-head">
+            <div class="vp-title">
+              <div class="kicker">STAGE MAP <span class="slash">/</span> 阶段定位</div>
+              <h3>四个方向，各自处在哪一阶段</h3>
+            </div>
+            <div class="vp-badge">1 : 1 : 1 : 1</div>
+          </div>
+          <div class="stage-band" id="stageBand"></div>
+          <div class="stage-wrap">
+            <div class="stage-head"><span>探索方向</span><span>01 本地原型</span><span>02 概念探索</span><span>03 待验证</span><span>04 规划中</span></div>
+            <div id="stageRows"></div>
+          </div>
+          <div class="vp-legend"><span>每行只标记该方向当前所处阶段；点击行同步关系图与右侧详情。</span></div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="vp-head">
+            <div class="vp-title">
+              <div class="kicker">EVIDENCE TABLE <span class="slash">/</span> 证据清单</div>
+              <h3>探索证据一览</h3>
+            </div>
+            <div class="vp-badge">4 个方向</div>
+          </div>
+          <div class="evidence-wrap"><table class="evidence-table" id="evidenceTable"></table></div>
+          <div class="vp-legend"><span>“已有起点”与“需要补的证据”按当前确认口径整理；点击行同步上方关系图。</span></div>
         </div>
       </section>
 
@@ -148,6 +187,7 @@ function renderExplore(i){
     b.classList.toggle('active', active);
     b.setAttribute('aria-selected', active ? 'true' : 'false');
   });
+  $$('[data-explore-row]').forEach(el => el.classList.toggle('active', Number(el.dataset.exploreRow) === i));
   const links = $('.em-links');
   if(links) links.classList.toggle('dim', true);
   $$('.em-links path').forEach(p => {
@@ -179,6 +219,35 @@ $$('.explore-node').forEach(b => b.addEventListener('click', () => {
 }));
 window.addEventListener('hashchange', () => renderExplore(exploreFromHash()));
 renderExplore(exploreFromHash());
+
+const SHORT_NOW = [
+  '本地原型 + 5 条可解释规则',
+  '5000万+ 设备、全链路产品',
+  'DCC / 网关 / 远程 I/O 产品线',
+  '12 个细分行业经验 + VANO 底座'
+];
+const SHORT_NEED = [
+  'PEMS 长期授权与历史周期数据',
+  '3–5 家客户小样本场景与法务边界',
+  '真实网关 / 控制器测试环境与协议清单',
+  '第二个可验证客户与跨行业规则清单'
+];
+const STAGE_NAMES = ['本地原型', '概念探索', '待验证', '规划中'];
+const STAGE_TONES = ['built', 'concept', 'todo', 'plan'];
+
+function buildExploreViz(){
+  const band = $('#stageBand'), rows = $('#stageRows'), table = $('#evidenceTable');
+  if(!band || !rows || !table) return;
+  band.innerHTML = EXPLORE.map((d, i) => `<div class="stage-band-seg ${STAGE_TONES[i]}"><b>0${i + 1}</b><span>${esc(d.name)}</span></div>`).join('');
+  rows.innerHTML = EXPLORE.map((d, i) => `<button class="stage-row" data-explore-row="${i}" data-tone="${STAGE_TONES[i]}" type="button"><span class="stage-name"><i>${d.no}</i><b>${esc(d.name)}</b></span>${STAGE_NAMES.map((_, j) => `<span class="stage-cell ${i === j ? 'on' : ''}"></span>`).join('')}</button>`).join('');
+  table.innerHTML = `<thead><tr><th>方向</th><th>阶段</th><th>已有起点</th><th>关键待补证据</th></tr></thead><tbody>${EXPLORE.map((d, i) => `<tr data-explore-row="${i}"><td data-label="方向"><span class="ev-name"><i>${d.no}</i><b>${esc(d.name)}</b></span></td><td data-label="阶段"><i class="et-status ${d.tone}">${esc(STAGE_NAMES[i])}</i></td><td data-label="已有起点">${esc(SHORT_NOW[i])}</td><td data-label="关键待补证据" class="ev-need">${esc(SHORT_NEED[i])}</td></tr>`).join('')}</tbody>`;
+  $$('[data-explore-row]').forEach(el => el.addEventListener('click', () => {
+    const i = Number(el.dataset.exploreRow);
+    const isCurrent = el.classList.contains('active');
+    if(!isCurrent){ renderExplore(i); history.replaceState(null, '', '#explore-' + i); }
+  }));
+}
+buildExploreViz();
 </script>
 </body>
 </html>

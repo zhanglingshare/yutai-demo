@@ -921,6 +921,34 @@ button{font:inherit;cursor:pointer}
 .wc-arrow{position:relative;z-index:1;display:inline-flex;align-self:flex-start;margin-top:22px;padding:7px 12px;border:1px solid rgba(101,228,255,.28);border-radius:999px;background:rgba(101,228,255,.06);color:#b9e9f6;font-size:11px;transition:.25s}
 .world-card:hover .wc-arrow{background:rgba(101,228,255,.14);border-color:rgba(101,228,255,.55);color:#e9fcff}
 @media (max-width:760px){.home-worlds{grid-template-columns:1fr}.world-card{min-height:164px;padding:20px 18px}.wc-arrow{margin-top:16px}}
+
+/* ===== 00 首页 · 24H 数据视图 ===== */
+.home-viz{display:grid;grid-template-columns:1.22fr .88fr;gap:14px;margin-top:14px}
+.hv-card{position:relative;min-width:0;padding:18px 20px 14px;border:1px solid rgba(125,205,235,.14);border-radius:18px;background:radial-gradient(ellipse 70% 90% at 15% 0%,rgba(36,125,164,.14),transparent 68%),linear-gradient(155deg,rgba(12,28,44,.84),rgba(5,12,20,.84));box-shadow:0 18px 46px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035);overflow:hidden}
+.hv-card:before{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(101,228,255,.42),transparent);opacity:.55}
+.hv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hv-head .kicker{font-size:8.5px;letter-spacing:.16em;color:#6f9db3}
+.hv-head h3{margin:6px 0 0;font-size:16px;line-height:1.15;letter-spacing:-.02em;color:#eaf9ff;font-weight:620}
+.hv-val{flex:none;font-family:var(--mono);font-size:24px;line-height:1;letter-spacing:-.03em;color:#eafcff;white-space:nowrap}
+.hv-val small{margin-left:3px;font-size:10px;color:#7e9cad;letter-spacing:0}
+.hv-chart{margin-top:10px;height:142px;position:relative}
+.hv-chart svg{width:100%;height:100%;display:block}
+.hv-chart path[fill="none"]{stroke-dasharray:1;stroke-dashoffset:1;animation:hvDraw 1.7s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.hv-chart path[fill^="url"]{animation:hvFade 1.4s ease .7s both}
+@keyframes hvDraw{to{stroke-dashoffset:0}}
+.hv-chart path[fill="none"]{vector-effect:non-scaling-stroke}
+@keyframes hvFade{from{opacity:0}to{opacity:1}}
+.hv-axis{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#5f7c8e;font-family:var(--mono);font-size:9px;letter-spacing:.03em}
+.hv-legend{display:flex;align-items:center;gap:12px;margin-top:7px;color:#7894a6;font-size:9.5px}
+.hv-legend span{display:inline-flex;align-items:center;gap:5px}
+.hv-legend i{display:inline-block;width:12px;height:2px;border-radius:99px;background:var(--cyan)}
+.hv-legend i.c2{background:var(--amber)}
+.hv-legend .hv-range{margin-left:auto;color:#617d8f;font-family:var(--mono);font-size:9px}
+@supports (animation-timeline: view()){
+  #view-home .home-viz{animation:homeReveal linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+}
+@media (max-width:980px){.home-viz{grid-template-columns:1fr}.hv-chart{height:150px}}
+@media (max-width:560px){.hv-card{padding:16px 15px 12px}.hv-chart{height:128px}.hv-val{font-size:21px}}
 </style>
 </head>
 <body>
@@ -1026,6 +1054,26 @@ button{font:inherit;cursor:pointer}
           <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">—</div><div class="hf-sub">正在读取只读快照</div></div>
           <div class="home-fact"><div class="hf-label">规则评估</div><div class="hf-val">—</div><div class="hf-sub">正在读取规则服务</div></div>
         </div>
+
+        <section class="home-viz" id="homeViz" aria-label="24小时运行数据视图">
+          <div class="hv-card hv-power">
+            <div class="hv-head">
+              <div><div class="kicker">POWER PULSE <span class="slash">/</span> 8F 微模块 · 24H</div><h3>功率脉冲</h3></div>
+              <div class="hv-val" id="hvPowerNow">—<small>kW</small></div>
+            </div>
+            <div class="hv-chart" id="hvPowerChart"></div>
+            <div class="hv-axis"><span id="hvPowerStart">—</span><span id="hvPowerMid">—</span><span id="hvPowerEnd">—</span></div>
+          </div>
+          <div class="hv-card hv-temp">
+            <div class="hv-head">
+              <div><div class="kicker">THERMAL <span class="slash">/</span> 冷通道 · 24H</div><h3>温度脉冲</h3></div>
+              <div class="hv-val" id="hvTempNow">—<small>℃</small></div>
+            </div>
+            <div class="hv-chart" id="hvTempChart"></div>
+            <div class="hv-axis"><span id="hvTempStart">—</span><span id="hvTempMid">—</span><span id="hvTempEnd">—</span></div>
+            <div class="hv-legend"><span><i class="c1"></i>前部</span><span><i class="c2"></i>后部</span><span class="hv-range" id="hvTempRange">—</span></div>
+          </div>
+        </section>
 
         <section class="home-section home-worlds" aria-label="两个独立页面入口">
           <a class="world-card world-cap" href="capability.html">
@@ -1490,6 +1538,30 @@ function renderHome(){
     <div class="home-fact"><div class="hf-label">8F 微模块 · UPS/IT 侧</div><div class="hf-val">${fmt(e.datacenter.total_power_kw,2)}<small>kW</small></div><div class="hf-sub">IT ${fmt(e.datacenter.it_power_kw,2)} kW · PUE ${fmt(e.datacenter.pue,2)} · 冷通道 ${fmt(dc.cold_temp,1)}℃</div></div>
     <div class="home-fact"><div class="hf-label">1F 配电房 · 1P01 进线</div><div class="hf-val">${fmt(e.power_room.p_total_kw,1)}<small>kW</small></div><div class="hf-sub">${esc(e.power_room.devices_online)} / ${esc(e.power_room.devices_total)} 表在线 · 瞬时值会波动</div></div>
     <div class="home-fact"><div class="hf-label">规则评估 · ${esc(ev.rules.length)} 条</div><div class="hf-val">${esc(ev.overall_state)}</div><div class="hf-sub">${esc(snap.summary.online_devices)} / ${esc(snap.summary.total_devices)} 设备在线 · ${Number(snap.summary.points_count).toLocaleString()} 点位</div></div>`;
+
+  // 24H 数据视图（全部 SVG 代码绘制）
+  const m24 = e.datacenter.meter_24h, t24 = dc.temp_24h;
+  if(m24 && Array.isArray(m24.values) && m24.values.length && $('#hvPowerChart')){
+    $('#hvPowerChart').innerHTML = chartSvg([{values:m24.values, color:'#65e4ff', width:2.1}], {width:760,height:170,padT:14,padB:8,padL:2,padR:4});
+    $('#hvPowerNow').innerHTML = `${fmt(e.datacenter.total_power_kw,2)}<small>kW</small>`;
+    $('#hvPowerStart').textContent = m24.times?.[0] || '—';
+    $('#hvPowerMid').textContent = m24.times?.[Math.floor(m24.times.length/2)] || '—';
+    $('#hvPowerEnd').textContent = m24.times?.[m24.times.length-1] || '—';
+  }
+  if(t24 && Array.isArray(t24.front) && t24.front.length && $('#hvTempChart')){
+    $('#hvTempChart').innerHTML = chartSvg([
+      {values:t24.front, color:'#65e4ff', width:1.9},
+      {values:t24.rear, color:'#ffb45c', width:1.7}
+    ], {width:620,height:170,padT:14,padB:8,padL:2,padR:4});
+    const lastFront = Number(t24.front[t24.front.length-1]);
+    const lastRear = Number(t24.rear?.[t24.rear.length-1]);
+    $('#hvTempNow').innerHTML = `${Number.isFinite(lastFront) ? lastFront.toFixed(1) : '—'}<small>℃</small>`;
+    $('#hvTempStart').textContent = t24.times?.[0] || '—';
+    $('#hvTempMid').textContent = t24.times?.[Math.floor(t24.times.length/2)] || '—';
+    $('#hvTempEnd').textContent = t24.times?.[t24.times.length-1] || '—';
+    if(Number.isFinite(lastFront) && Number.isFinite(lastRear)) $('#hvTempRange').textContent = `前部 ${lastFront.toFixed(1)} / 后部 ${lastRear.toFixed(1)} ℃`;
+  }
+  document.querySelectorAll('#homeViz .hv-chart path[fill="none"]').forEach(path => path.setAttribute('pathLength','1'));
 
   // 首屏电影感数据层
   const online = `${snap.summary.online_devices} / ${snap.summary.total_devices}`;

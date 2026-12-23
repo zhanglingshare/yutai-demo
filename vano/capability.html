@@ -103,6 +103,73 @@
         </div>
       </section>
 
+      <section class="viz-section" aria-label="能力数据视图">
+        <div class="viz-panel matrix-panel">
+          <div class="vp-head">
+            <div class="vp-title">
+              <div class="kicker">MATRIX <span class="slash">/</span> 能力 × 探索</div>
+              <h3>能力 × 探索支撑矩阵</h3>
+            </div>
+            <div class="vp-badge">5 × 4</div>
+          </div>
+          <div class="matrix-wrap"><table class="cap-matrix" id="capMatrix"></table></div>
+          <div class="vp-legend">
+            <span><i class="on"></i> 已列关联</span>
+            <span><i></i> 未列关联</span>
+            <span>点击能力行同步上方关系图；点击列标题进入探索空间</span>
+          </div>
+        </div>
+
+        <div class="viz-panel assoc-panel">
+          <div class="vp-head">
+            <div class="vp-title">
+              <div class="kicker">DENSITY <span class="slash">/</span> 关联密度</div>
+              <h3>能力—探索关联密度</h3>
+            </div>
+            <div class="vp-badge">15 / 20</div>
+          </div>
+          <div class="assoc-layout">
+            <div class="assoc-donut">
+              <div id="capDonut"></div>
+              <div class="donut-center"><b>15<small>/20</small></b><span>关联密度 75%</span></div>
+            </div>
+            <div class="assoc-bars" id="capBars"></div>
+          </div>
+          <div class="assoc-foot"><span>口径：<b>5 条能力线 × 4 个探索方向</b>；由已列关系直接计算，不代表营收或技术份额。</span></div>
+        </div>
+
+        <div class="viz-panel wide">
+          <div class="vp-head">
+            <div class="vp-title">
+              <div class="kicker">PUBLIC BASE <span class="slash">/</span> 公开基数</div>
+              <h3>12 个细分领域，共用一套工业通信底座</h3>
+            </div>
+            <div class="vp-badge">官网公开口径</div>
+          </div>
+          <div class="industry-grid">
+            <span class="industry-chip"><i>01</i>智能制造</span>
+            <span class="industry-chip"><i>02</i>智慧交通</span>
+            <span class="industry-chip"><i>03</i>智慧城市</span>
+            <span class="industry-chip"><i>04</i>智慧能源</span>
+            <span class="industry-chip"><i>05</i>电力系统</span>
+            <span class="industry-chip"><i>06</i>工业自动化</span>
+            <span class="industry-chip"><i>07</i>动力环境</span>
+            <span class="industry-chip"><i>08</i>矿产能源</span>
+            <span class="industry-chip"><i>09</i>安防系统</span>
+            <span class="industry-chip"><i>10</i>智慧水务</span>
+            <span class="industry-chip"><i>11</i>智能楼宇</span>
+            <span class="industry-chip"><i>12</i>轨道交通</span>
+          </div>
+          <div class="base-stats">
+            <div><b>5<small>+</small></b><span>研发中心 / 产研中心</span></div>
+            <div><b>21<small>省</small></b><span>营销中心覆盖</span></div>
+            <div><b>50<small>+</small></b><span>分销机构及办事处</span></div>
+            <div><b>30<small>%+</small></b><span>技术研发人员占比</span></div>
+          </div>
+          <div class="vp-legend"><span>公开信息：宇泰科技官网及公开产品资料（szutek.com / uotek.com），截至 2026-12；数据口径以官网为准。</span></div>
+        </div>
+      </section>
+
       <div class="page-foot">
         <span>CAPABILITY PROFILE · 企业核心能力画像 / 002 李国强工作台</span>
         <span><a href="explore.html">继续看：李国强的探索空间 →</a></span>
@@ -136,6 +203,7 @@ function renderCap(i){
   const wrap = $('.cap-map'), mobile = $('.cap-mobile'), svg = $('.cap-svg'), r = $('#capReadout');
   if(!r) return;
   $$('.cap-node, .cap-mobile-item').forEach(b => b.classList.toggle('active', Number(b.dataset.cap) === i));
+  syncCapViz(i);
   if(wrap) wrap.classList.toggle('has-active', i >= 0);
   if(mobile) mobile.classList.toggle('has-active', i >= 0);
   if(svg){
@@ -164,6 +232,55 @@ $$('.cap-node, .cap-mobile-item').forEach(b => b.addEventListener('click', () =>
   const i = Number(b.dataset.cap);
   renderCap(capSel === i ? -1 : i);
 }));
+
+function buildCapViz(){
+  const matrix = $('#capMatrix'), donut = $('#capDonut'), bars = $('#capBars');
+  if(!matrix || !donut || !bars) return;
+  const MX_SHORT = ['园区', '设备', '边缘', '协同'];
+  const cols = EXPLORE.map((e, j) => `<th><button class="mx-col" data-explore-link="${j}" type="button"><span class="mx-long">${esc(e.name)}</span><span class="mx-short">${MX_SHORT[j]}</span><small>方向 0${j + 1}</small></button></th>`).join('');
+  const rows = CAPS.map((d, i) => {
+    const cells = EXPLORE.map((_, j) => `<td class="mx-cell ${d.links.includes(j) ? 'on' : ''}"><span class="mx-dot"></span></td>`).join('');
+    return `<tr data-cap-row="${i}"><td><span class="mx-name"><i>${d.no}</i><b>${esc(d.name)}</b></span></td>${cells}<td class="mx-count"><b>${d.links.length}</b>/4</td></tr>`;
+  }).join('');
+  matrix.innerHTML = `<thead><tr><th>能力线</th>${cols}<th>关联</th></tr></thead><tbody>${rows}</tbody>`;
+
+  const total = 20, active = [];
+  CAPS.forEach((d, i) => d.links.forEach(j => active.push(i * 4 + j)));
+  const seg = 360 / total, cx = 96, cy = 96, r = 74;
+  const paths = Array.from({length: total}, (_, k) => {
+    const on = active.includes(k);
+    const a0 = (k * seg - 90 + 3) * Math.PI / 180, a1 = (k * seg - 90 + seg - 3) * Math.PI / 180;
+    const x0 = (cx + r * Math.cos(a0)).toFixed(1), y0 = (cy + r * Math.sin(a0)).toFixed(1);
+    const x1 = (cx + r * Math.cos(a1)).toFixed(1), y1 = (cy + r * Math.sin(a1)).toFixed(1);
+    const d = `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`;
+    return `<path d="${d}" fill="none" stroke="${on ? 'url(#donutGrad)' : 'rgba(125,178,208,.14)'}" stroke-width="${on ? 8 : 5}" stroke-linecap="round" class="${on ? 'on' : ''}" style="animation-delay:${k * 32}ms"${on ? ' filter="url(#glow)"' : ''}/>`;
+  }).join('');
+  const ticks = Array.from({length: total}, (_, k) => {
+    const a = (k * seg - 90 + seg / 2) * Math.PI / 180;
+    return `<circle cx="${(cx + 86 * Math.cos(a)).toFixed(1)}" cy="${(cy + 86 * Math.sin(a)).toFixed(1)}" r="1" fill="#65e4ff"/>`;
+  }).join('');
+  donut.innerHTML = `<svg viewBox="0 0 192 192" role="img" aria-label="能力与探索关联密度 15/20"><defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(101,228,255,.12)"/><stop offset="100%" stop-color="rgba(101,228,255,0)"/></radialGradient><linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b8f7ff"/><stop offset="55%" stop-color="#65e4ff"/><stop offset="100%" stop-color="#ffc98a"/></linearGradient></defs><circle cx="96" cy="96" r="90" fill="url(#dg)"/><circle cx="96" cy="96" r="57" fill="none" stroke="rgba(125,178,208,.14)" stroke-dasharray="2 5"/><g>${paths}</g><g opacity=".45">${ticks}</g><circle cx="96" cy="96" r="36" fill="none" stroke="rgba(101,228,255,.12)"/></svg>`;
+
+  bars.innerHTML = CAPS.map((d, i) => `<button class="ab-row" data-cap-bar="${i}" type="button"><span class="ab-label">${d.no} ${esc(d.name)}</span><span class="ab-val">${d.links.length}/4</span><span class="ab-track">${[0,1,2,3].map(j => `<i class="${d.links.includes(j) ? 'on' : ''}"></i>`).join('')}</span></button>`).join('');
+
+  $$('[data-cap-row]').forEach(tr => tr.addEventListener('click', () => {
+    const i = Number(tr.dataset.capRow);
+    renderCap(capSel === i ? -1 : i);
+  }));
+  $$('[data-cap-bar]').forEach(b => b.addEventListener('click', () => {
+    const i = Number(b.dataset.capBar);
+    renderCap(capSel === i ? -1 : i);
+  }));
+  $$('[data-explore-link]').forEach(b => b.addEventListener('click', () => {
+    location.href = 'explore.html#explore-' + b.dataset.exploreLink;
+  }));
+}
+function syncCapViz(i){
+  $$('[data-cap-row]').forEach(tr => tr.classList.toggle('active', Number(tr.dataset.capRow) === i));
+  $$('[data-cap-bar]').forEach(b => b.classList.toggle('active', Number(b.dataset.capBar) === i));
+}
+
+buildCapViz();
 </script>
 </body>
 </html>
