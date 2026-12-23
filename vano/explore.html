@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李国强的探索空间 · 李国强工作台</title>
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="工作台侧边标识">
+    <div class="rail-mark">UT</div>
+    <div class="rail-word">YUTAI · CHAIRMAN WORKBENCH</div>
+    <div class="rail-bottom"><span class="rail-dot"></span><span>READ ONLY</span></div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brandline">
+        <div class="brand-copy"><b>宇泰高科云谷</b><span>/ 002 李国强工作台</span></div>
+        <nav class="tabs" aria-label="页面切换">
+          <a class="tab tab-link" href="index.html">00 首页</a>
+          <a class="tab tab-link" href="index.html#/brief">01 晨报</a>
+          <a class="tab tab-link" href="index.html#/observe">02 观察台</a>
+          <a class="tab tab-link" href="capability.html">能力画像</a>
+          <a class="tab tab-link active" href="explore.html">探索空间</a>
+          <a class="tab tab-link" href="000.html">000 门户</a>
+        </nav>
+      </div>
+      <div class="top-actions">
+        <div class="top-pill readonly"><span class="dot"></span>只读快照</div>
+        <div class="top-pill">状态按已确认事实标注</div>
+      </div>
+    </header>
+
+    <div class="page">
+      <section class="page-hero">
+        <a class="back" href="index.html">返回 00 首页</a>
+        <div class="kicker">EXPLORATION SPACE <span class="slash">/</span> 李国强的探索空间</div>
+        <h1>不急着给答案，<br><em>先把问题摆出来。</em></h1>
+        <p class="lead">四个方向，对应四种可能的下一步。这里不是路线图，也不是承诺清单；每个方向只按已确认的事实标注状态，并把“已经有的起点”和“还缺的证据”分开写清楚。</p>
+        <div class="meta">
+          <span>4 个探索方向</span>
+          <span>1 个本地原型</span>
+          <span class="warm">只观察 · 不执行控制</span>
+        </div>
+      </section>
+
+      <section class="explore-section">
+        <div class="page-section-head">
+          <div>
+            <div class="kicker">EXPLORATION MAP <span class="slash">/</span> 探索关系图</div>
+            <h2>四个方向，对应四种可能的下一步。</h2>
+          </div>
+          <p>点选节点查看：起点、还能继续问的问题、需要补的证据与当前状态。</p>
+        </div>
+
+        <div class="explore-layout">
+          <div class="explore-map" aria-label="探索方向关系图">
+            <div class="em-head"><span>探索关系图</span><span>纵轴：单园区 → 跨客户 / 产业</span></div>
+            <div class="em-canvas">
+              <svg class="em-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path data-link="0-1" d="M24 64 Q22 40 33 28" />
+                <path data-link="0-2" d="M24 64 Q48 74 68 60" />
+                <path data-link="1-3" d="M33 28 Q56 14 78 22" />
+                <path data-link="2-3" d="M68 60 Q82 44 78 22" />
+              </svg>
+              <button class="explore-node active" data-explore="0" style="--x:24%;--y:64%" type="button">
+                <span class="en-top"><i class="en-no">01</i><i class="et-status built">本地原型</i></span>
+                <b>园区运行理解</b><small>从设备在线，到管理结论</small>
+              </button>
+              <button class="explore-node" data-explore="1" style="--x:33%;--y:28%" type="button">
+                <span class="en-top"><i class="en-no">02</i><i class="et-status concept">概念探索</i></span>
+                <b>设备数据服务化</b><small>从卖设备，到卖洞察</small>
+              </button>
+              <button class="explore-node" data-explore="2" style="--x:68%;--y:60%" type="button">
+                <span class="en-top"><i class="en-no">03</i><i class="et-status todo">待验证</i></span>
+                <b>工业现场边缘智能</b><small>判断发生在设备最近处</small>
+              </button>
+              <button class="explore-node" data-explore="3" style="--x:78%;--y:22%" type="button">
+                <span class="en-top"><i class="en-no">04</i><i class="et-status plan">规划中</i></span>
+                <b>跨厂与产业链协同</b><small>一个园区，多个世界</small>
+              </button>
+            </div>
+            <div class="em-axis"><span>← 现在可演示</span><span>下一步要验证 →</span></div>
+            <div class="em-legend"><span><i></i> 节点 = 探索方向</span><span><i class="line"></i> 连线 = 演化依赖，不是时间承诺</span></div>
+          </div>
+          <div class="explore-panel" id="explorePanel" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <div class="page-foot">
+        <span>EXPLORATION SPACE · 李国强的探索空间 / 002 李国强工作台</span>
+        <span><a href="capability.html">回看：企业核心能力画像 →</a></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+const EXPLORE = [
+  {
+    no: '01', name: '园区运行理解', status: '本地原型 · 已可演示', tone: 'built',
+    kicker: 'EXPLORE 01 / 园区运行理解',
+    title: '把 11,635 个点位，翻译成董事长敢追问的三句话。',
+    desc: '先不接控制，也不做全园区总能耗。只把 8F 微模块、1F 配电房、A 栋办公三套边界分开，给结论、给证据、给需要确认的问题。',
+    now: ['00 首页 / 01 晨报 / 02 观察台本地原型', '5 条可解释规则与只读快照', '能区分“看到什么”和“还不能下什么结论”'],
+    ask: ['哪些结论可以直接给董事会，哪些必须先补计量？', '跨系统数据怎样在不离开内网的前提下形成管理摘要？', '从“每天看一次”到“主动提醒”，边界放在哪？'],
+    need: 'PEMS 只读接口的长期稳定授权、更多历史周期数据、宇泰确认的告警策略。'
+  },
+  {
+    no: '02', name: '设备数据服务化', status: '概念探索 · 未对外收费', tone: 'concept',
+    kicker: 'EXPLORE 02 / 设备数据服务化',
+    title: '从卖通信设备，到卖可核验的运行洞察。',
+    desc: '宇泰已经连接大量现场设备。下一步不是把客户数据集中上来，而是把“什么算异常、什么算正常、什么需要人工确认”的规则，做成可交付、可解释、可留在内网的服务。',
+    now: ['5000万+ 累计链接设备、5000+ 客户与合作伙伴（官网公开口径）', '工业以太网、串口服务器、网关、远程 I/O 全链路产品', '本地原型已验证“只观察、不控制”的交付边界'],
+    ask: ['客户愿意为“判断”付费，还是只为“联网”付费？', '规则库如何跨客户复用，又不泄露任何一家的原始数据？', '服务合同里，谁对“误判”和“漏判”负责？'],
+    need: '3–5 家客户授权的小样本场景、可对外披露的服务口径、法务与数据边界确认。'
+  },
+  {
+    no: '03', name: '工业现场边缘智能', status: '待验证 · 需硬件与现场', tone: 'todo',
+    kicker: 'EXPLORE 03 / 工业现场边缘智能',
+    title: '让判断发生在离设备最近的地方。',
+    desc: '如果每次异常都要上云再回来，现场等不起。可以在宇泰的网关 / 数字化集中控制器侧做本地规则与异常识别，只观察、只建议，不直接执行控制。',
+    now: ['数字化集中控制器（DCC）与工业网关产品线', '远程 I/O、温湿度、水浸等现场感知能力', '规则“可解释、可反馈、可校准”的原型思路'],
+    ask: ['哪些判断必须在边缘完成，哪些可以放到中央？', '边缘规则怎样升级、留痕、回滚？', '和正式告警系统如何分工，避免互相打架？'],
+    need: '一套真实网关/控制器的测试环境、现场协议清单、宇泰对边缘算力与功耗的约束。'
+  },
+  {
+    no: '04', name: '跨厂与产业链协同', status: '规划中 · 未承诺交付', tone: 'plan',
+    kicker: 'EXPLORE 04 / 跨厂与产业链协同',
+    title: '把一个园区的理解，变成多个世界的模板。',
+    desc: '宇泰服务 12 个细分行业。真正可复用的不是界面，而是“事实层—关系层—判断层—界面层”的底座，以及按行业沉淀的规则与案例库。',
+    now: ['智能制造、智慧交通、智慧城市、智慧能源等 12 个细分领域经验', '一套 VANO 底座、001/002 两个不同世界的产品结构', '每个客户独立部署、独立权限、独立规则的边界'],
+    ask: ['哪些行业规则可以复用，哪些必须重新长出来？', '多客户之间怎样做到“同一底座、不同世界”而不互相污染？', '谁负责行业规则的最后裁决？'],
+    need: '第二个可验证的客户实例、跨行业规则清单、独立部署与权限方案的技术验证。'
+  }
+];
+
+function renderExplore(i){
+  const d = EXPLORE[i] || EXPLORE[0];
+  $$('.explore-node').forEach((b, idx) => {
+    const active = idx === i;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const links = $('.em-links');
+  if(links) links.classList.toggle('dim', true);
+  $$('.em-links path').forEach(p => {
+    const ids = (p.dataset.link || '').split('-').map(Number);
+    p.classList.toggle('on', ids.includes(i));
+  });
+  const panel = $('#explorePanel');
+  if(!panel) return;
+  panel.innerHTML = `
+    <div class="ep-kicker">${esc(d.kicker)}</div>
+    <h3>${esc(d.title)}</h3>
+    <p>${esc(d.desc)}</p>
+    <div class="ep-grid">
+      <div class="ep-col"><h4>已经有的起点</h4><ul>${d.now.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="ep-col ask"><h4>还可以继续问</h4><ul>${d.ask.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="ep-foot"><span><b>需要补的证据：</b>${esc(d.need)}</span><span class="ep-state">${esc(d.status)}</span></div>`;
+}
+
+function exploreFromHash(){
+  const m = (location.hash || '').match(/explore-(\d+)/);
+  return m ? Math.min(3, Math.max(0, Number(m[1]))) : 0;
+}
+
+$$('.explore-node').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.explore);
+  history.replaceState(null, '', '#explore-' + i);
+  renderExplore(i);
+}));
+window.addEventListener('hashchange', () => renderExplore(exploreFromHash()));
+renderExplore(exploreFromHash());
+</script>
+</body>
+</html>

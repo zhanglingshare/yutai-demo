@@ -574,9 +574,10 @@ button{font:inherit;cursor:pointer}
   .home-portrait .p-name b{font-size:25px}
   .home-boundary{grid-template-columns:1fr}
   .home-fact .hf-val{font-size:29px}
-  .tab{padding:7px 5px;font-size:11px;flex:1;text-align:center;white-space:nowrap}
+  .tab{padding:7px 4px;font-size:10.5px;flex:1 0 auto;text-align:center;white-space:nowrap}
+  .tab-link:after{display:none}
   .brandline{flex-wrap:wrap;width:100%}
-  .tabs{width:100%;justify-content:space-between;overflow:visible}
+  .tabs{width:100%;justify-content:space-between;overflow-x:auto;gap:0;padding:3px}
   .topbar{gap:10px}
   .top-pill{padding:6px 9px;font-size:11px}
   .top-pill button{font-size:11px}
@@ -904,6 +905,22 @@ button{font:inherit;cursor:pointer}
   #view-home .ticker-item{padding:10px 18px;font-size:9px}
 }
 
+
+/* ===== 首页：两个独立页面入口 ===== */
+.home-worlds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.world-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:196px;padding:24px 26px;border:1px solid rgba(125,205,235,.16);border-radius:22px;overflow:hidden;background:#07121d;isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+.world-card:before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.42;filter:saturate(1.08) contrast(1.04);transition:transform .6s,opacity .4s}
+.world-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(4,10,17,.95) 0%,rgba(4,10,17,.80) 52%,rgba(4,10,17,.35) 100%)}
+.world-cap:before{background-image:url("assets/portal/data-nebula.jpg")}
+.world-explore:before{background-image:url("assets/portal/hero-night-poster.jpg")}
+.world-card:hover{transform:translateY(-3px);border-color:rgba(101,228,255,.48);box-shadow:0 24px 60px rgba(0,0,0,.36),0 0 34px rgba(101,228,255,.08)}
+.world-card:hover:before{transform:scale(1.06);opacity:.58}
+.wc-copy{position:relative;z-index:1;max-width:390px}
+.world-card h3{margin:12px 0 8px;font-size:clamp(22px,2.2vw,28px);line-height:1.18;letter-spacing:-.035em;color:#f2fbff;font-weight:620}
+.world-card p{margin:0;color:#93adbd;font-size:12.5px;line-height:1.75}
+.wc-arrow{position:relative;z-index:1;display:inline-flex;align-self:flex-start;margin-top:22px;padding:7px 12px;border:1px solid rgba(101,228,255,.28);border-radius:999px;background:rgba(101,228,255,.06);color:#b9e9f6;font-size:11px;transition:.25s}
+.world-card:hover .wc-arrow{background:rgba(101,228,255,.14);border-color:rgba(101,228,255,.55);color:#e9fcff}
+@media (max-width:760px){.home-worlds{grid-template-columns:1fr}.world-card{min-height:164px;padding:20px 18px}.wc-arrow{margin-top:16px}}
 </style>
 </head>
 <body>
@@ -922,6 +939,8 @@ button{font:inherit;cursor:pointer}
           <button class="tab active" data-tab="home">00 首页</button>
           <button class="tab" data-tab="brief">01 晨报</button>
           <button class="tab" data-tab="observe">02 观察台</button>
+          <a class="tab tab-link" href="capability.html">能力画像</a>
+          <a class="tab tab-link" href="explore.html">探索空间</a>
           <a class="tab tab-link" href="000.html">000 门户</a>
         </nav>
       </div>
@@ -1008,100 +1027,23 @@ button{font:inherit;cursor:pointer}
           <div class="home-fact"><div class="hf-label">规则评估</div><div class="hf-val">—</div><div class="hf-sub">正在读取规则服务</div></div>
         </div>
 
-        <section class="home-section cap-section">
-          <div class="home-section-head">
-            <div>
-              <div class="kicker">ENTERPRISE PROFILE <span class="slash">/</span> 企业核心能力画像</div>
-              <h2>宇泰的底座，不是一台设备。</h2>
+        <section class="home-section home-worlds" aria-label="两个独立页面入口">
+          <a class="world-card world-cap" href="capability.html">
+            <div class="wc-copy">
+              <div class="kicker">ENTERPRISE PROFILE <span class="slash">/</span> 独立页面</div>
+              <h3>企业核心能力画像</h3>
+              <p>五条能力线，服务同一个现场。点选关系图，查看能力与探索方向的关联。</p>
             </div>
-            <p>工业通信、设备联网、边缘计算、远程 I/O 与研发制造，五条能力线围绕同一个现场。</p>
-          </div>
-          <div class="cap-layout">
-            <div class="cap-map" aria-label="宇泰核心能力关系图">
-              <svg class="cap-svg" viewBox="0 0 600 460" aria-hidden="true">
-                <line data-cap="0" x1="300" y1="230" x2="101" y2="63" />
-                <line data-cap="1" x1="300" y1="230" x2="499" y2="59" />
-                <line data-cap="2" x1="300" y1="230" x2="515" y2="329" />
-                <line data-cap="3" x1="300" y1="230" x2="300" y2="419" />
-                <line data-cap="4" x1="300" y1="230" x2="85" y2="317" />
-                <circle cx="300" cy="230" r="72" />
-                <circle data-cap="0" cx="101" cy="63" r="4" /><circle data-cap="1" cx="499" cy="59" r="4" />
-                <circle data-cap="2" cx="515" cy="329" r="4" /><circle data-cap="3" cx="300" cy="419" r="4" />
-                <circle data-cap="4" cx="85" cy="317" r="4" />
-              </svg>
-              <div class="cap-hub"><span>UOTEK</span><b>工业通信底座</b><small>2003 · 深圳</small></div>
-              <button class="cap-node n1" data-cap="0" type="button"><em>01 / NETWORK</em><b>工业以太网</b><span>交换机 · 环网冗余 · TSN/PTP</span></button>
-              <button class="cap-node n2" data-cap="1" type="button"><em>02 / CONNECT</em><b>设备联网</b><span>串口服务器 · Modbus · 协议转换</span></button>
-              <button class="cap-node n3" data-cap="2" type="button"><em>03 / EDGE</em><b>边缘计算</b><span>DCC · 工业网关 · UT-Node</span></button>
-              <button class="cap-node n4" data-cap="3" type="button"><em>04 / SENSE</em><b>远程 I/O</b><span>采集 · 温湿度 · 水浸</span></button>
-              <button class="cap-node n5" data-cap="4" type="button"><em>05 / R&amp;D</em><b>研发与制造</b><span>自研 ASIC · 30+ 专利与软著</span></button>
+            <span class="wc-arrow">进入能力画像 →</span>
+          </a>
+          <a class="world-card world-explore" href="explore.html">
+            <div class="wc-copy">
+              <div class="kicker">EXPLORATION SPACE <span class="slash">/</span> 独立页面</div>
+              <h3>李国强的探索空间</h3>
+              <p>四个方向，四种可能的下一步。只按已确认的事实标注状态。</p>
             </div>
-            <div class="cap-mobile">
-              <div class="cap-mobile-hub"><span>UOTEK</span><b>工业通信底座</b><small>2003 · 深圳</small></div>
-              <button class="cap-mobile-item" data-cap="0" type="button"><em>01 / NETWORK</em><b>工业以太网</b><span>交换机 · 环网冗余 · TSN/PTP</span></button>
-              <button class="cap-mobile-item" data-cap="1" type="button"><em>02 / CONNECT</em><b>设备联网</b><span>串口服务器 · Modbus · 协议转换</span></button>
-              <button class="cap-mobile-item" data-cap="2" type="button"><em>03 / EDGE</em><b>边缘计算</b><span>DCC · 工业网关 · UT-Node</span></button>
-              <button class="cap-mobile-item" data-cap="3" type="button"><em>04 / SENSE</em><b>远程 I/O</b><span>采集 · 温湿度 · 水浸</span></button>
-              <button class="cap-mobile-item" data-cap="4" type="button"><em>05 / R&amp;D</em><b>研发与制造</b><span>自研 ASIC · 30+ 专利与软著</span></button>
-            </div>
-            <div class="cap-side">
-              <div class="cap-readout" id="capReadout">
-                <div class="cr-kicker">CAPABILITY GRAPH <span class="slash">/</span> 点选节点看关系</div>
-                <b>五条能力线，服务同一个现场。</b>
-                <p>点选左侧任一能力节点，查看它支撑的探索方向、公开证据与关联强度。</p>
-              </div>
-              <div class="cap-metrics">
-                <div class="cap-metric"><b>2003</b><span>成立 · 国家高新技术企业</span></div>
-                <div class="cap-metric"><b>30<small>+</small></b><span>发明专利与软件著作</span></div>
-                <div class="cap-metric"><b>5000<small>+</small></b><span>客户与合作伙伴</span></div>
-                <div class="cap-metric"><b>5000<small>万+</small></b><span>累计链接设备</span></div>
-              </div>
-              <div class="cap-quote">“宇泰，让链接更智能。” 核心不是把设备连上，而是让现场的数据变成可理解、可判断、可行动的世界。</div>
-              <div class="cap-source">公开信息：宇泰科技官网、官方产品资料，截至 2026-12；国家级专精特新“小巨人”企业。能力画像只描述企业底座，不代表本工作台已接入全部产品系统。</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="home-section explore-section">
-          <div class="home-section-head">
-            <div>
-              <div class="kicker">EXPLORATION SPACE <span class="slash">/</span> 李国强的探索空间</div>
-              <h2>不急着给答案，先把值得探索的问题摆出来。</h2>
-            </div>
-            <p>四个方向，对应四种可能的下一步；状态只按已确认的事实标注。</p>
-          </div>
-          <div class="explore-layout">
-            <div class="explore-map" aria-label="探索方向关系图">
-              <div class="em-head"><span>探索关系图</span><span>纵轴：单园区 → 跨客户 / 产业</span></div>
-              <div class="em-canvas">
-                <svg class="em-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-link="0-1" d="M24 64 Q22 40 33 28" />
-                  <path data-link="0-2" d="M24 64 Q48 74 68 60" />
-                  <path data-link="1-3" d="M33 28 Q56 14 78 22" />
-                  <path data-link="2-3" d="M68 60 Q82 44 78 22" />
-                </svg>
-                <button class="explore-node active" data-explore="0" style="--x:24%;--y:64%" type="button">
-                  <span class="en-top"><i class="en-no">01</i><i class="et-status built">本地原型</i></span>
-                  <b>园区运行理解</b><small>从设备在线，到管理结论</small>
-                </button>
-                <button class="explore-node" data-explore="1" style="--x:33%;--y:28%" type="button">
-                  <span class="en-top"><i class="en-no">02</i><i class="et-status concept">概念探索</i></span>
-                  <b>设备数据服务化</b><small>从卖设备，到卖洞察</small>
-                </button>
-                <button class="explore-node" data-explore="2" style="--x:68%;--y:60%" type="button">
-                  <span class="en-top"><i class="en-no">03</i><i class="et-status todo">待验证</i></span>
-                  <b>工业现场边缘智能</b><small>判断发生在设备最近处</small>
-                </button>
-                <button class="explore-node" data-explore="3" style="--x:78%;--y:22%" type="button">
-                  <span class="en-top"><i class="en-no">04</i><i class="et-status plan">规划中</i></span>
-                  <b>跨厂与产业链协同</b><small>一个园区，多个世界</small>
-                </button>
-              </div>
-              <div class="em-axis"><span>← 现在可演示</span><span>下一步要验证 →</span></div>
-              <div class="em-legend"><span><i></i> 节点 = 探索方向</span><span><i class="line"></i> 连线 = 演化依赖，不是时间承诺</span></div>
-            </div>
-            <div class="explore-panel" id="explorePanel" role="tabpanel"></div>
-          </div>
+            <span class="wc-arrow">进入探索空间 →</span>
+          </a>
         </section>
 
         <section class="home-section">
